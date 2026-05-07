@@ -1,0 +1,354 @@
+generator client {
+  provider = "prisma-client-js"
+ output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  CUSTOMER
+}
+
+enum VehicleType {
+  CAR
+  MOTORCYCLE
+}
+
+enum RentalStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  CANCELED
+}
+
+enum FuelType {
+  BENSIN
+  DIESEL
+  HYBRID
+}
+
+enum TransmissionType {
+  MANUAL
+  AUTOMATIC
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+  INACTIVE
+}
+
+model User {
+  id                 String    @id @default(uuid())
+  name               String
+  email              String    @unique
+  password           String
+  image              String?
+
+  /* =====================================================
+   AUTH
+  ===================================================== */
+  emailVerified      DateTime?
+  resetToken         String?   @db.VarChar(255)
+  resetTokenExpires  DateTime?
+  verifyToken        String?   @db.VarChar(255)
+  verifyTokenExpires DateTime?
+  role               Role      @default(CUSTOMER)
+
+  /* =====================================================
+   SECURITY
+  ===================================================== */
+  failedAttempts     Int       @default(0)
+  lockUntil          DateTime?
+  isActive           Boolean   @default(true)
+
+  /* =====================================================
+   AUDIT
+  ===================================================== */
+  createdAt          DateTime  @default(now())
+  createdBy          String?
+  updatedAt          DateTime  @updatedAt
+  updatedBy          String?
+  deletedAt          DateTime?
+  deletedBy          String?
+
+  /* =====================================================
+   RELATIONS
+  ===================================================== */
+  rentals            Rental[]
+  accounts           Account[]
+  sessions           Session[]
+  customerProfile    CustomerProfile?
+
+  /* =====================================================
+   INDEXES
+  ===================================================== */
+  @@index([email])
+  @@index([role])
+  @@index([isActive])
+  @@map("users")
+}
+
+model Account {
+  id                 String    @id @default(cuid())
+  userId             String
+  providerType       String
+  provider           String
+  providerAccountId  String
+  refreshToken       String?
+  accessToken        String?
+  accessTokenExpires DateTime?
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  expires      DateTime
+  sessionToken String   @unique
+  accessToken  String   @unique
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationRequest {
+  id         String   @id @default(cuid())
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  @@unique([identifier, token])
+  @@map("verification_requests")
+}
+
+model CustomerProfile {
+  id                    String  @id @default(uuid())
+  userId                String  @unique
+  identityType          String?
+  identityNumber        String?
+  photoUrl              String?
+  phoneNumber           String?
+  emergencyContact      String?
+  guarantor             String?
+  rentalAgreementNumber String?
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("customer_profiles")
+}
+
+model Vehicle {
+  id           String           @id @default(uuid())
+  slug         String           @unique
+  name         String
+  subtitle     String
+  type         VehicleType      @default(CAR)
+  location     String
+  fuel         FuelType
+  transmission TransmissionType
+  seats        Int
+  pricePerDay  Int
+  imageBanner  String
+  mileage      String?
+  overview     String           @db.Text
+  status       VehicleStatus    @default(AVAILABLE)
+  isFeatured   Boolean          @default(false)
+  isActive     Boolean          @default(true)
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  rentals   Rental[]
+  galleries VehicleGallery[]
+  terms     VehicleTerm[]
+  excluded  VehicleExcluded[]
+  faqs      VehicleFaq[]
+
+  @@index([slug])
+  @@index([status])
+  @@index([fuel])
+  @@index([transmission])
+  @@map("vehicles")
+}
+
+model VehicleGallery {
+  id        String @id @default(uuid())
+  vehicleId String
+  imageUrl  String
+  sortOrder Int    @default(0)
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@map("vehicle_galleries")
+}
+
+model VehicleTerm {
+  id        String @id @default(uuid())
+  vehicleId String
+  content   String @db.Text
+  sortOrder Int    @default(0)
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@map("vehicle_terms")
+}
+
+model VehicleExcluded {
+  id        String @id @default(uuid())
+  vehicleId String
+  content   String @db.Text
+  sortOrder Int    @default(0)
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@map("vehicle_excluded")
+}
+
+model VehicleFaq {
+  id        String @id @default(uuid())
+  vehicleId String
+  question  String @db.Text
+  answer    String @db.Text
+  sortOrder Int    @default(0)
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@map("vehicle_faqs")
+}
+
+model Rental {
+  id         String       @id @default(uuid())
+  userId     String
+  vehicleId  String
+  startDate  DateTime
+  endDate    DateTime
+  totalDays  Int?
+  totalPrice Int?
+  withDriver Boolean      @default(false)
+  notes      String?      @db.Text
+  status     RentalStatus @default(PENDING)
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  user    User    @relation(fields: [userId], references: [id])
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id])
+
+  destinations Destination[]
+
+  @@index([userId])
+  @@index([vehicleId])
+  @@index([status])
+  @@map("rentals")
+}
+
+model Destination {
+  id       String @id @default(uuid())
+  rentalId String
+  name     String
+  address  String
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  rental Rental @relation(fields: [rentalId], references: [id], onDelete: Cascade)
+
+  @@map("destinations")
+}
+
+model Hero {
+  id         String  @id @default(uuid())
+  title      String?
+  subtitle   String?
+  imageFront String?
+  imageBack  String?
+  ctaLabel   String?
+  ctaUrl     String?
+
+  createdAt DateTime  @default(now())
+  createdBy String?
+  updatedAt DateTime  @updatedAt
+  updatedBy String?
+  deletedAt DateTime?
+  deletedBy String?
+
+  @@map("heroes")
+}

@@ -1,37 +1,53 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+
   "files": {
-    "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
+    "ignore": [".next", "node_modules", "dist", "coverage", "generated"]
   },
+
   "formatter": {
     "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
+    "indentStyle": "tab",
+    "lineWidth": 300
   },
+
+  "organizeImports": {
+    "enabled": true
+  },
+
   "linter": {
     "enabled": true,
+
     "rules": {
       "recommended": true,
+
+      "style": {
+        "useTemplate": "error",
+        "useConst": "error"
+      },
+
       "suspicious": {
-        "noUnknownAtRules": "off"
+        "noExplicitAny": "off"
+      },
+
+      "correctness": {
+        "noUnusedVariables": "warn"
       }
-    },
-    "domains": {
-      "next": "recommended",
-      "react": "recommended"
     }
   },
-  "assist": {
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
+
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "es5"
+    }
+  },
+
+  "typescript": {
+    "formatter": {
+      "quoteStyle": "double"
     }
   }
 }

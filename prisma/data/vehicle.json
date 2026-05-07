@@ -1,0 +1,848 @@
+[
+  {
+    "slug": "avanza",
+    "name": "Avanza",
+    "subtitle": "Avanza pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Manual",
+    "seats": 7,
+    "price": "Rp 550.000/hari",
+    "imageBanner": "/assets/images/cars/avanza.png",
+    "gallery": [
+      "/assets/images/gallery/avanza1.png",
+      "/assets/images/gallery/avanza2.png",
+      "/assets/images/gallery/avanza3.png"
+    ],
+    "overview": "Avanza adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Avanza cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "calya",
+    "name": "Calya Facelift",
+    "subtitle": "Mobil 7-seater irit dan stylish, ideal untuk keluarga modern",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Manual",
+    "seats": 7,
+    "price": "Rp 450.000/hari",
+    "imageBanner": "/assets/images/cars/calya.png",
+    "gallery": [
+      "/assets/images/gallery/calya1.png",
+      "/assets/images/gallery/calya2.png",
+      "/assets/images/gallery/calya3.png"
+    ],
+    "overview": "Toyota Calya Facelift merupakan mobil LCGC 7-seater yang dirancang untuk efisiensi dan kenyamanan. Ditenagai mesin 1.2L dengan tenaga 88 PS pada 6000 rpm, mobil ini cocok untuk penggunaan harian maupun perjalanan luar kota bersama keluarga. Calya juga memiliki kabin lega, fitur keamanan lengkap, dan konsumsi bahan bakar yang irit.",
+    "terms": [
+      "Pembatalan maksimal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maksimal 110 kilometer",
+      "Harga tersebut untuk penggunaan maksimal 12 jam",
+      "Dilarang mengubah fungsi kendaraan menjadi mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga kebersihan kendaraan",
+      "BBM untuk jarak tempuh maksimal 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2, Tangerang, Karawang, Bogor, Serpong",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika melewati jam sewa)",
+      "Biaya tambahan untuk area tertentu (zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Toyota Calya cocok untuk perjalanan jauh?",
+        "answer": "Ya, sangat cocok untuk perjalanan luar kota dengan keluarga karena hemat BBM dan kabin luas."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, tersedia opsi tambahan untuk menyewa Calya beserta sopir berpengalaman."
+      }
+    ]
+  },
+  {
+    "slug": "xenia",
+    "name": "Xenia",
+    "subtitle": "Xenia pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Manual",
+    "seats": 7,
+    "price": "Rp 550.000/hari",
+    "imageBanner": "/assets/images/cars/xenia.png",
+    "gallery": [
+      "/assets/images/gallery/xenia1.png",
+      "/assets/images/gallery/xenia2.png",
+      "/assets/images/gallery/xenia3.png"
+    ],
+    "overview": "Xenia adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Xenia cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "ertiga",
+    "name": "Ertiga",
+    "subtitle": "Ertiga pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Manual",
+    "seats": 7,
+    "price": "Rp 550.000/hari",
+    "imageBanner": "/assets/images/cars/ertiga.png",
+    "gallery": [
+      "/assets/images/gallery/ertiga1.png",
+      "/assets/images/gallery/ertiga2.png",
+      "/assets/images/gallery/ertiga3.png"
+    ],
+    "overview": "Ertiga adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Ertiga cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "sigra",
+    "name": "Sigra",
+    "subtitle": "MPV murah, irit, dan nyaman untuk keluarga aktif",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Manual",
+    "seats": 7,
+    "price": "Rp 450.000/hari",
+    "imageBanner": "/assets/images/cars/sigra.png",
+    "gallery": [
+      "/assets/images/gallery/sigra1.png",
+      "/assets/images/gallery/sigra2.png",
+      "/assets/images/gallery/sigra3.png"
+    ],
+    "overview": "Daihatsu Sigra Facelift hadir sebagai solusi kendaraan keluarga yang ekonomis dan handal. Dilengkapi mesin 1.2L 3NR-VE bertenaga 88 PS, Sigra mampu menampung hingga 7 penumpang dengan kabin lega dan efisien dalam konsumsi BBM. Ideal untuk kebutuhan harian maupun perjalanan luar kota.",
+    "terms": [
+      "Pembatalan maksimal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maksimal 110 kilometer",
+      "Harga tersebut untuk penggunaan maksimal 12 jam",
+      "Dilarang mengubah fungsi kendaraan menjadi mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga kebersihan kendaraan",
+      "BBM untuk jarak tempuh maksimal 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2, Tangerang, Karawang, Bogor, Serpong",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika melewati jam sewa)",
+      "Biaya tambahan untuk area tertentu (zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Daihatsu Sigra cocok untuk keluarga?",
+        "answer": "Sangat cocok karena memiliki 7 kursi, kabin lega, dan sangat irit bahan bakar."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, tersedia pilihan untuk menyewa Daihatsu Sigra beserta sopir berpengalaman."
+      }
+    ]
+  },
+  {
+    "slug": "xpander",
+    "name": "Xpander",
+    "subtitle": "Xpander pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 600.000/hari",
+    "imageBanner": "/assets/images/cars/xpander.png",
+    "gallery": [
+      "/assets/images/gallery/xpander1.png",
+      "/assets/images/gallery/xpander2.png",
+      "/assets/images/gallery/xpander3.png"
+    ],
+    "overview": "Xpander adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Xpander cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "xl7",
+    "name": "XL7",
+    "subtitle": "XL7 pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 600.000/hari",
+    "imageBanner": "/assets/images/cars/xl7.png",
+    "gallery": [
+      "/assets/images/gallery/xl71.png",
+      "/assets/images/gallery/xl72.png",
+      "/assets/images/gallery/xl73.png"
+    ],
+    "overview": "XL7 adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah XL7 cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "rush",
+    "name": "Rush",
+    "subtitle": "Rush pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 600.000/hari",
+    "imageBanner": "/assets/images/cars/rush.png",
+    "gallery": [
+      "/assets/images/gallery/rush1.png",
+      "/assets/images/gallery/rush2.png",
+      "/assets/images/gallery/rush3.png"
+    ],
+    "overview": "Rush adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Rush cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "terios",
+    "name": "Terios",
+    "subtitle": "Terios pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 600.000/hari",
+    "imageBanner": "/assets/images/cars/terios.png",
+    "gallery": [
+      "/assets/images/gallery/terios1.png",
+      "/assets/images/gallery/terios2.png",
+      "/assets/images/gallery/terios3.png"
+    ],
+    "overview": "Terios adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Terios cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "veloz",
+    "name": "Veloz",
+    "subtitle": "Veloz pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 600.000/hari",
+    "imageBanner": "/assets/images/cars/veloz.png",
+    "gallery": [
+      "/assets/images/gallery/veloz1.png",
+      "/assets/images/gallery/veloz2.png",
+      "/assets/images/gallery/veloz3.png"
+    ],
+    "overview": "Veloz adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Veloz cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "innova-reborn",
+    "name": "Innova Reborn",
+    "subtitle": "Innova Reborn pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Manual",
+    "seats": 7,
+    "price": "Rp 850.000/hari",
+    "imageBanner": "/assets/images/cars/innova-reborn.png",
+    "gallery": [
+      "/assets/images/gallery/innova-reborn1.png",
+      "/assets/images/gallery/innova-reborn2.png",
+      "/assets/images/gallery/innova-reborn3.png"
+    ],
+    "overview": "Nikmati kenyamanan dan gaya maksimal bersama Toyota Innova Reborn yang siap disewa.\nSangat cocok untuk perjalanan keluarga atau rombongan, kendaraan yang luas dan andal ini akan menjadikan setiap perjalanan terasa mulus dan menyenangkan. Dengan kualitas dan performa unggulan dari Toyota, Anda bisa mempercayakan perjalanan Anda pada Innova untuk pengalaman yang lebih berkelas.\n\nBersiaplah untuk petualangan seru bersama Toyota Innova – mobil jarak jauh terbaik untuk disewa.\nDengan jangkauan luar biasa dan kabin yang lega, Innova akan membawa Anda menjelajahi pengalaman tak terlupakan. Jangan tunggu lagi, pesan sekarang juga!",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Innova Reborn cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "innova-zenix",
+    "name": "Innova Zenix",
+    "subtitle": "Innova Zenix pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 1.100.000/hari",
+    "imageBanner": "/assets/images/cars/innova-zenix.png",
+    "gallery": [
+      "/assets/images/gallery/innova-zenix1.png",
+      "/assets/images/gallery/innova-zenix2.png",
+      "/assets/images/gallery/innova-zenix3.png"
+    ],
+    "overview": "Innova Zenix adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Innova Zenix cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "innova-venturer",
+    "name": "Innova Venturer",
+    "subtitle": "Innova Venturer pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 1.250.000/hari",
+    "imageBanner": "/assets/images/cars/innova-venturer.png",
+    "gallery": [
+      "/assets/images/gallery/innova-venturer1.png",
+      "/assets/images/gallery/innova-venturer2.png",
+      "/assets/images/gallery/innova-venturer3.png"
+    ],
+    "overview": "Innova Venturer adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Innova Venturer cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "innova-zenix-hybrid-q",
+    "name": "Innova Zenix Hybrid Q",
+    "subtitle": "Innova Zenix Hybrid Q pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Hybrid",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 1.600.000/hari",
+    "imageBanner": "/assets/images/cars/innova-zenix-hybrid-q.png",
+    "gallery": [
+      "/assets/images/gallery/innova-zenix-hybrid-q1.png",
+      "/assets/images/gallery/innova-zenix-hybrid-q2.png",
+      "/assets/images/gallery/innova-zenix-hybrid-q3.png"
+    ],
+    "overview": "Innova Zenix Hybrid Q adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Innova Zenix Hybrid Q cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "hiace",
+    "name": "Hiace",
+    "subtitle": "Hiace pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Diesel",
+    "transmission": "Manual",
+    "seats": 15,
+    "price": "Rp 2.000.000/hari",
+    "imageBanner": "/assets/images/cars/hiace.png",
+    "gallery": [
+      "/assets/images/gallery/hiace1.png",
+      "/assets/images/gallery/hiace2.png",
+      "/assets/images/gallery/hiace3.png"
+    ],
+    "overview": "Hiace adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Hiace cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "fortuner",
+    "name": "Fortuner",
+    "subtitle": "Fortuner pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 2.300.000/hari",
+    "imageBanner": "/assets/images/cars/fortuner.png",
+    "gallery": [
+      "/assets/images/gallery/fortuner1.png",
+      "/assets/images/gallery/fortuner2.png",
+      "/assets/images/gallery/fortuner3.png"
+    ],
+    "overview": "Fortuner adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Fortuner cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "pajero",
+    "name": "Pajero",
+    "subtitle": "Pajero pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Diesel",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 2.300.000/hari",
+    "imageBanner": "/assets/images/cars/pajero.png",
+    "gallery": [
+      "/assets/images/gallery/pajero1.png",
+      "/assets/images/gallery/pajero2.png",
+      "/assets/images/gallery/pajero3.png"
+    ],
+    "overview": "Pajero adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Pajero cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  },
+  {
+    "slug": "alphard",
+    "name": "Alphard",
+    "subtitle": "Alphard pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+    "location": "Jakarta, Indonesia",
+    "fuel": "Bensin",
+    "transmission": "Automatic",
+    "seats": 7,
+    "price": "Rp 3.700.000/hari",
+    "imageBanner": "/assets/images/cars/alphard.png",
+    "gallery": [
+      "/assets/images/gallery/alphard1.png",
+      "/assets/images/gallery/alphard2.png",
+      "/assets/images/gallery/alphard3.png"
+    ],
+    "overview": "Alphard adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+    "terms": [
+      "Pembatalan maximal H-1 dari tanggal pemesanan",
+      "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+      "Bantuan darurat 24/7",
+      "Odometer maximal 110 kilometer",
+      "Harga Tersebut max pemakaian 12 jam",
+      "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+      "Dilarang membawa hewan peliharaan",
+      "Menjaga Kebersihan Kendaraan",
+      "BBM max 100 km",
+      "Zona 0: Jakarta",
+      "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+      "Zona 2: Serang, Purwakarta, Bandung, Subang"
+    ],
+    "excluded": [
+      "Biaya tol selama perjalanan",
+      "Biaya parkir di tempat tujuan",
+      "Biaya lembur (jika lewat jam sewa)",
+      "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah Alphard cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan."
+      },
+      {
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir."
+      }
+    ]
+  }
+]
