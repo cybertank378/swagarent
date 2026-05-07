@@ -85,8 +85,11 @@ export default function ContactSection() {
                 <div className="h-80 w-full">
                     <iframe
                         className="h-full w-full rounded border border-gray-300"
-                        src="https://www.google.com/maps?q=-6.4701736,106.8506243&z=17&output=embed"
+                        src="https://maps.google.com/maps?q=-6.4701736,106.8506243&z=17&output=embed"
                         loading="lazy"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                        style={{ border: 0 }}
                     />
                 </div>
             </div>
