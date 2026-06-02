@@ -1,4 +1,4 @@
-//Files: src/libs/seo/seo.config.ts
+// Files: src/libs/seo/seo.config.ts
 
 import type { Metadata } from "next";
 
@@ -68,13 +68,18 @@ export const baseMetadata: Metadata = {
 
     robots: {
         index: true,
+
         follow: true,
 
         googleBot: {
             index: true,
+
             follow: true,
+
             "max-video-preview": -1,
+
             "max-image-preview": "large",
+
             "max-snippet": -1,
         },
     },
@@ -141,7 +146,9 @@ export const baseMetadata: Metadata = {
         apple: [
             {
                 url: "/apple-touch-icon.png",
+
                 sizes: "180x180",
+
                 type: "image/png",
             },
         ],
@@ -157,7 +164,9 @@ export const baseMetadata: Metadata = {
 
     formatDetection: {
         email: false,
+
         address: false,
+
         telephone: false,
     },
 };
@@ -166,7 +175,7 @@ export const baseMetadata: Metadata = {
  SEO HELPERS
  ========================================================= */
 
-interface GenerateSeoParams {
+export interface GenerateSeoParams {
     title?: string;
 
     description?: string;
@@ -176,13 +185,23 @@ interface GenerateSeoParams {
     image?: string;
 
     keywords?: string[];
+
+    type?: "website" | "article";
+
+    noIndex?: boolean;
 }
 
-/**
- * =========================================================
+/* =========================================================
+ BUILD KEYWORDS
+ ========================================================= */
+
+export function buildKeywords(...keywords: Array<string | null | undefined>): string[] {
+    return keywords.filter(Boolean) as string[];
+}
+
+/* =========================================================
  GENERATE SEO
- * =========================================================
- */
+ ========================================================= */
 
 export function generateSeo(params?: GenerateSeoParams): Metadata {
     const title = params?.title ?? "Swaga Rent";
@@ -193,13 +212,13 @@ export function generateSeo(params?: GenerateSeoParams): Metadata {
 
     const image = params?.image ?? DEFAULT_OG_IMAGE;
 
+    const url = `${SITE_URL}${path}`;
+
     const keywords = [
         ...(baseMetadata.keywords as string[]),
 
         ...(params?.keywords ?? []),
     ];
-
-    const url = `${SITE_URL}${path}`;
 
     return {
         title,
@@ -208,20 +227,40 @@ export function generateSeo(params?: GenerateSeoParams): Metadata {
 
         keywords,
 
+        robots: {
+            index: !params?.noIndex,
+
+            follow: !params?.noIndex,
+
+            googleBot: {
+                index: !params?.noIndex,
+
+                follow: !params?.noIndex,
+
+                "max-video-preview": -1,
+
+                "max-image-preview": "large",
+
+                "max-snippet": -1,
+            },
+        },
+
         alternates: {
             canonical: url,
         },
 
         openGraph: {
+            type: params?.type ?? "website",
+
             title,
 
             description,
 
             url,
 
-            type: "website",
-
             siteName: SITE_NAME,
+
+            locale: "id_ID",
 
             images: [
                 {

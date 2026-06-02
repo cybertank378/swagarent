@@ -6,7 +6,9 @@ import type React from "react";
 import { useState } from "react";
 
 import { FaClock, FaMapMarkerAlt } from "react-icons/fa";
+
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
+
 import Button from "@/shared/component/Button";
 
 export default function BookingSection() {
@@ -32,7 +34,7 @@ export default function BookingSection() {
         },
     ];
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: React.SubmitEvent) => {
         e.preventDefault();
 
         const message = `
@@ -54,6 +56,22 @@ Mohon informasi ketersediaannya ya, terima kasih!
     return (
         <section className="bg-gray-200 py-3">
             <div className="mx-auto max-w-5xl rounded-lg bg-blue-50 p-6 shadow-md">
+                {/* =====================================
+                 SEO CONTENT
+                ===================================== */}
+
+                <div className="mb-6 text-center">
+                    <h2 className="text-2xl font-bold text-gray-900">
+                        Booking Rental Mobil Jakarta & Jabodetabek
+                    </h2>
+
+                    <p className="mt-2 text-gray-600">
+                        Pesan kendaraan favorit Anda dengan mudah untuk kebutuhan perjalanan harian,
+                        bisnis, wisata, maupun perjalanan luar kota di wilayah Jakarta, Bekasi,
+                        Depok, Tangerang, dan Bogor.
+                    </p>
+                </div>
+
                 <form
                     onSubmit={handleSubmit}
                     className="rounded-lg border border-blue-500 bg-white"
@@ -85,7 +103,7 @@ Mohon informasi ketersediaannya ya, terima kasih!
 
                     <div className="grid grid-cols-1 items-end gap-4 p-4 md:grid-cols-5">
                         <div>
-                            <label className="text-xs font-semibold text-gray-700">
+                            <label htmlFor="pickup" className="text-xs font-semibold text-gray-700">
                                 Lokasi Penjemputan
                             </label>
 
@@ -93,6 +111,7 @@ Mohon informasi ketersediaannya ya, terima kasih!
                                 <FaMapMarkerAlt className="mr-2 text-gray-500" />
 
                                 <input
+                                    id="pickup"
                                     type="text"
                                     placeholder="Masukkan lokasi penjemputan"
                                     value={pickup}
@@ -103,7 +122,10 @@ Mohon informasi ketersediaannya ya, terima kasih!
                         </div>
 
                         <div>
-                            <label className="text-xs font-semibold text-gray-700">
+                            <label
+                                htmlFor="dropoff"
+                                className="text-xs font-semibold text-gray-700"
+                            >
                                 Lokasi Tujuan
                             </label>
 
@@ -111,6 +133,7 @@ Mohon informasi ketersediaannya ya, terima kasih!
                                 <FaMapMarkerAlt className="mr-2 text-gray-500" />
 
                                 <input
+                                    id="dropoff"
                                     type="text"
                                     placeholder="Masukkan lokasi tujuan"
                                     value={dropoff}
@@ -121,7 +144,10 @@ Mohon informasi ketersediaannya ya, terima kasih!
                         </div>
 
                         <div>
-                            <label className="text-xs font-semibold text-gray-700">
+                            <label
+                                htmlFor="estimate"
+                                className="text-xs font-semibold text-gray-700"
+                            >
                                 Estimasi Waktu
                             </label>
 
@@ -129,6 +155,7 @@ Mohon informasi ketersediaannya ya, terima kasih!
                                 <FaClock className="mr-2 text-gray-500" />
 
                                 <input
+                                    id="estimate"
                                     type="text"
                                     placeholder="Contoh: 2 jam"
                                     value={estimate}

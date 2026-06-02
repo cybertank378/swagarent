@@ -1,3 +1,5 @@
+//Files : src/app/layout.tsx
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
@@ -7,7 +9,11 @@ import { Toaster } from "react-hot-toast";
 
 import "@/styles/globals.css";
 
-import { baseMetadata } from "@/libs/seo/seo.config";
+import { createAutoRentalSchema } from "@/libs/seo/schema/autoRentalSchema";
+import { createLocalBusinessSchema } from "@/libs/seo/schema/localBusinessSchema";
+import { createWebSiteSchema } from "@/libs/seo/schema/websiteSchema";
+import { baseMetadata, SITE_NAME, SITE_URL } from "@/libs/seo/seo.config";
+import JsonLd from "@/shared/component/JsonLd";
 
 /* =========================================================
  FONTS
@@ -35,6 +41,24 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = baseMetadata;
 
+const organizationSchema = {
+    "@context": "https://schema.org",
+
+    "@type": "Organization",
+
+    name: SITE_NAME,
+
+    url: SITE_URL,
+
+    logo: `${SITE_URL}/logo.png`,
+};
+
+const websiteSchema = createWebSiteSchema();
+
+const autoRentalSchema = createAutoRentalSchema();
+
+const localBusinessSchema = createLocalBusinessSchema();
+
 /* =========================================================
  ROOT LAYOUT
 ========================================================= */
@@ -51,6 +75,11 @@ export default function RootLayout({ children }: Props) {
             className={`${geistSans.variable} ${geistMono.variable}`}
         >
             <body className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased">
+                <JsonLd data={organizationSchema} />
+                <JsonLd data={websiteSchema} />
+                <JsonLd data={autoRentalSchema} />
+                <JsonLd data={localBusinessSchema} />
+
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"

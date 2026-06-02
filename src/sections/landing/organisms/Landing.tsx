@@ -1,8 +1,8 @@
+//File : src/sections/landing/organisms/Landing.tsx
 import AdvantagesSection from "@/sections/landing/molecules/AdvantagesSection";
 import BookingSection from "@/sections/landing/molecules/BookingSection";
 import ContactSection from "@/sections/landing/molecules/ContactSection";
 import DestinationSection from "@/sections/landing/molecules/DestinationSections";
-//File : src/sections/landing/organisms/Landing.tsx
 import HeroCarousel from "@/sections/landing/molecules/HeroSection";
 import NewsletterSection from "@/sections/landing/molecules/NewsletterSection";
 import ServicesSection from "@/sections/landing/molecules/ServicesSection";

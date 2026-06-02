@@ -6,6 +6,8 @@ import Link from "next/link";
 
 import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 
+import { COMPANY } from "@/libs/company/company.config";
+
 import Heading from "@/sections/landing/atomic/Heading";
 
 import Button from "@/shared/component/Button";
@@ -33,25 +35,27 @@ export default function ContactSection() {
                     </p>
 
                     <div className="space-y-4">
-                        <div className="flex items-center space-x-3 text-gray-600">
-                            <FaEnvelope className="text-blue-600" />
+                        {COMPANY.email && (
+                            <div className="flex items-center space-x-3 text-gray-600">
+                                <FaEnvelope className="text-blue-600" />
 
-                            <span>costumerservice@tara.com</span>
-                        </div>
+                                <span>{COMPANY.email}</span>
+                            </div>
+                        )}
 
                         <div className="flex items-center space-x-3 text-gray-600">
                             <FaPhone className="text-blue-600" />
 
-                            <span>+62 852-8102-9678</span>
+                            <span>{COMPANY.phone}</span>
                         </div>
 
                         <div className="flex items-start space-x-3 text-gray-600">
                             <FaMapMarkerAlt className="mt-1 text-blue-600" />
 
                             <div className="leading-tight">
-                                Jl H Nawawi RT 02 RW 02 No 107 Cirimekar
+                                {COMPANY.address}
                                 <br />
-                                Cibinong 16917
+                                {COMPANY.city}, {COMPANY.province} {COMPANY.postalCode}
                             </div>
                         </div>
                     </div>
@@ -67,10 +71,11 @@ export default function ContactSection() {
                     MAP
                 ===================================== */}
 
-                <div className="h-80 w-full">
+                <div className="h-80 w-full overflow-hidden rounded-lg border border-gray-300 shadow-sm">
                     <iframe
-                        className="h-full w-full rounded border border-gray-300"
-                        src="https://maps.google.com/maps?q=-6.4701736,106.8506243&z=17&output=embed"
+                        title={`${COMPANY.name} Location`}
+                        className="h-full w-full"
+                        src={COMPANY.mapEmbedUrl}
                         loading="lazy"
                         allowFullScreen
                         referrerPolicy="no-referrer-when-downgrade"

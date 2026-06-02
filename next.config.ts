@@ -36,28 +36,24 @@ const securityHeaders = [
             "frame-ancestors 'none'",
             "object-src 'none'",
 
-            // scripts
             "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
 
-            // styles
             "style-src 'self' 'unsafe-inline'",
 
-            // images
-            "img-src 'self' data: blob: https://lh3.googleusercontent.com https://swagarent.id",
+            "img-src 'self' data: blob: https:",
 
-            // fonts
             "font-src 'self' data:",
 
-            // api / websocket
             "connect-src 'self' ws: wss: https:",
 
-            // media
             "media-src 'self'",
 
-            // workers
             "worker-src 'self' blob:",
 
-            // upgrade insecure request
+            "frame-src 'self' https://www.google.com https://maps.google.com https://www.googleusercontent.com",
+            "frame-ancestors 'self' https://www.google.com https://maps.google.com https://www.googleusercontent.com",
+            "connect-src 'self' https://*.googleapis.com https:",
+
             "upgrade-insecure-requests",
         ].join("; "),
     },
@@ -129,7 +125,7 @@ const nextConfig: NextConfig = {
     },
 
     experimental: {
-        optimizePackageImports: ["react-icon"],
+        optimizePackageImports: ["react-icons"],
     },
 };
 

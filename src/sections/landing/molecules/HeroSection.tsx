@@ -5,7 +5,6 @@
 import Image from "next/image";
 
 import Carousel from "@/sections/landing/atomic/Carousel";
-
 import Heading from "@/sections/landing/atomic/Heading";
 
 import Button from "@/shared/component/Button";
@@ -16,10 +15,10 @@ import Button from "@/shared/component/Button";
 
 const slides = [
     {
-        title: "Kami Telah Menyiapkan Mobil Untuk Perjalanan Anda",
+        title: "Rental Mobil Jakarta & Jabodetabek Terpercaya",
 
         subtitle:
-            "Kami memiliki berbagai jenis mobil yang siap menemani perjalanan Anda ke mana saja.",
+            "Swaga Rent menyediakan layanan rental mobil harian, mingguan, dan bulanan dengan armada lengkap, harga transparan, serta proses booking cepat untuk wilayah Jakarta, Bekasi, Depok, Tangerang, dan Bogor.",
 
         imageFront: "/assets/images/cars/mobile1.png",
 
@@ -29,7 +28,8 @@ const slides = [
     {
         title: "Kenyamanan dan Keamanan Dalam Setiap Perjalanan",
 
-        subtitle: "Pesan kendaraan favorit Anda hanya dalam beberapa klik.",
+        subtitle:
+            "Nikmati pengalaman berkendara yang nyaman dengan armada terawat, layanan profesional, dan dukungan customer service yang siap membantu kapan saja.",
 
         imageFront: "/assets/images/cars/hero-pajero.png",
 
@@ -47,49 +47,55 @@ export default function HeroSection() {
             <Carousel>
                 {slides.map((slide, idx) => (
                     <div
-                        key={idx}
+                        key={slide.title}
                         className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2"
                     >
                         {/* =================================
-							 LEFT
-							================================= */}
+                         LEFT
+                        ================================= */}
 
-                        <div className="space-y-4">
-                            <Heading level={1} className="text-start text-gray-900">
+                        <div className="space-y-5">
+                            <Heading level={idx === 0 ? 1 : 2} className="text-start text-gray-900">
                                 {slide.title}
                             </Heading>
 
-                            <p className="text-gray-600"> {slide.subtitle} </p>
+                            <p className="max-w-2xl text-base leading-7 text-gray-600 md:text-lg">
+                                {slide.subtitle}
+                            </p>
 
-                            <div className="mt-4 flex space-x-3">
+                            <div className="mt-6 flex flex-wrap gap-3">
                                 <Button color="primary" variant="filled" size="md">
-                                    Hubungi Kami
+                                    Booking Sekarang
                                 </Button>
 
                                 <Button color="secondary" variant="outline" size="md">
-                                    Lihat Mobil
+                                    Lihat Armada
                                 </Button>
                             </div>
                         </div>
 
                         {/* =================================
-							 RIGHT
-							================================= */}
+                         RIGHT
+                        ================================= */}
 
-                        <div className="relative flex min-h-[400px] w-full items-center justify-center">
+                        <div className="relative flex min-h-100 w-full items-center justify-center">
                             <Image
                                 src={slide.imageBack}
-                                alt="Peta Latar"
+                                alt="Peta layanan rental mobil Jakarta dan Jabodetabek"
                                 fill
                                 className="rounded-lg object-contain"
                                 priority={idx === 0}
                                 sizes="(min-width: 768px) 50vw, 100vw"
                             />
 
-                            <div className="absolute bottom-0 right-10 w-[308px] md:w-[352px] lg:w-[440px]">
+                            <div className="absolute bottom-0 right-10 w-77 md:w-88 lg:w-110">
                                 <Image
                                     src={slide.imageFront}
-                                    alt="Mobil"
+                                    alt={
+                                        idx === 0
+                                            ? "Rental mobil Jakarta dan Jabodetabek"
+                                            : "Armada rental mobil premium Swaga Rent"
+                                    }
                                     width={440}
                                     height={275}
                                     className="h-auto w-full object-contain"
