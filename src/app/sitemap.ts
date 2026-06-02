@@ -1,8 +1,9 @@
+// Files: src/app/sitemap.ts
+
 import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/libs/seo/seo.config";
-
-import type { VehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import { getVehicles } from "@/modules/vehicle/presentation/server/getVehicles";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const routes = ["", "/contact", "/destination", "/vehicle"];
@@ -17,31 +18,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: route === "" ? 1 : 0.8,
     }));
 
-    try {
-        const response = await fetch(`${SITE_URL}/api/vehicle`, {
-            next: {
-                revalidate: 3600,
-            },
-        });
+    const vehicles = await getVehicles();
 
-        if (!response.ok) {
-            return staticRoutes;
-        }
+    const vehicleRoutes = vehicles.map((vehicle) => ({
+        url: `${SITE_URL}/vehicle/${vehicle.slug}`,
 
-        const vehicles = (await response.json()) as VehicleResponseDTO[];
+        lastModified: vehicle.updatedAt ? new Date(vehicle.updatedAt) : new Date(),
 
-        const vehicleRoutes = vehicles.map((vehicle) => ({
-            url: `${SITE_URL}/vehicle/${vehicle.slug}`,
+        changeFrequency: "weekly" as const,
 
-            lastModified: vehicle.updatedAt ? new Date(vehicle.updatedAt) : new Date(),
+        priority: 0.9,
+    }));
 
-            changeFrequency: "weekly" as const,
+    return [
+        ...staticRoutes,
 
-            priority: 0.9,
-        }));
-
-        return [...staticRoutes, ...vehicleRoutes];
-    } catch {
-        return staticRoutes;
-    }
+        ...vehicleRoutes,
+    ];
 }
