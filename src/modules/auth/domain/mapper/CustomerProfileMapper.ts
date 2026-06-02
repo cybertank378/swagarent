@@ -1,57 +1,38 @@
 // src/modules/auth/domain/mapper/CustomerProfileMapper.ts
 
-import {
-    CustomerProfileEntity,
-} from "@/modules/auth/domain/entity/CustomerProfileEntity";
-
-import {
-    CustomerProfilePayload,
-} from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import type { CustomerProfilePayload } from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import { CustomerProfileEntity } from "@/modules/auth/domain/entity/CustomerProfileEntity";
 
 export class CustomerProfileMapper {
     /* =====================================================
      TO ENTITY
     ===================================================== */
 
-    static toEntity(
-        payload: CustomerProfilePayload,
-    ): CustomerProfileEntity {
+    static toEntity(payload: CustomerProfilePayload): CustomerProfileEntity {
         return new CustomerProfileEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            userId:
-            payload.userId,
+            userId: payload.userId,
 
-            identityType:
-            payload.identityType,
+            identityType: payload.identityType,
 
-            identityNumber:
-            payload.identityNumber,
+            identityNumber: payload.identityNumber,
 
-            photoUrl:
-            payload.photoUrl,
+            photoUrl: payload.photoUrl,
 
-            phoneNumber:
-            payload.phoneNumber,
+            phoneNumber: payload.phoneNumber,
 
-            emergencyContact:
-            payload.emergencyContact,
+            emergencyContact: payload.emergencyContact,
 
-            guarantor:
-            payload.guarantor,
+            guarantor: payload.guarantor,
 
-            rentalAgreementNumber:
-            payload.rentalAgreementNumber,
+            rentalAgreementNumber: payload.rentalAgreementNumber,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
@@ -59,33 +40,23 @@ export class CustomerProfileMapper {
      TO OBJECT
     ===================================================== */
 
-    static toObject(
-        entity: CustomerProfileEntity,
-    ) {
+    static toObject(entity: CustomerProfileEntity) {
         return {
-            userId:
-                entity.getUserId(),
+            userId: entity.getUserId(),
 
-            identityType:
-                entity.getIdentityType(),
+            identityType: entity.getIdentityType(),
 
-            identityNumber:
-                entity.getIdentityNumber(),
+            identityNumber: entity.getIdentityNumber(),
 
-            photoUrl:
-                entity.getPhotoUrl(),
+            photoUrl: entity.getPhotoUrl(),
 
-            phoneNumber:
-                entity.getPhoneNumber(),
+            phoneNumber: entity.getPhoneNumber(),
 
-            emergencyContact:
-                entity.getEmergencyContact(),
+            emergencyContact: entity.getEmergencyContact(),
 
-            guarantor:
-                entity.getGuarantor(),
+            guarantor: entity.getGuarantor(),
 
-            rentalAgreementNumber:
-                entity.getRentalAgreementNumber(),
+            rentalAgreementNumber: entity.getRentalAgreementNumber(),
         };
     }
 }

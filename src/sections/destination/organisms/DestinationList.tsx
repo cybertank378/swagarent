@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -31,9 +31,7 @@ export default function DestinationList() {
     return (
         <section className="py-16 bg-neutral-50">
             <div className="max-w-7xl mx-auto px-4">
-                <h2 className="text-2xl font-bold text-neutral-800 mb-4">
-                    Daftar Paket Wisata
-                </h2>
+                <h2 className="text-2xl font-bold text-neutral-800 mb-4">Daftar Paket Wisata</h2>
                 <p className="text-neutral-500 mb-6">
                     Jelajahi berbagai tempat menarik dengan paket wisata pilihan kami
                 </p>
@@ -50,10 +48,7 @@ export default function DestinationList() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     {filteredPackages.map((pkg, i) => (
-                        <div
-                            key={i}
-                            className="bg-white rounded-lg overflow-hidden shadow border"
-                        >
+                        <div key={i} className="bg-white rounded-lg overflow-hidden shadow border">
                             <div className="relative h-48 w-full">
                                 <Image
                                     src={pkg.image}

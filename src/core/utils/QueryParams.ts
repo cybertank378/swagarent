@@ -5,5 +5,5 @@
  * Agar kompatibel dengan Zod optional().
  */
 export const getQueryParam = (value: string | null): string | undefined => {
-  return value ?? undefined;
+    return value ?? undefined;
 };

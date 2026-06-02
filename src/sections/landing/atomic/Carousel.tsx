@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Parallax } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import "@/styles/carousel.css"; // pastikan file CSS custom ini ada
@@ -30,9 +30,7 @@ export default function Carousel({ children }: CarouselProps) {
             className="parallax-slider"
         >
             {React.Children.map(children, (child, index) => (
-                <SwiperSlide key={index}>
-                    {child}
-                </SwiperSlide>
+                <SwiperSlide key={index}>{child}</SwiperSlide>
             ))}
         </Swiper>
     );

@@ -1,12 +1,13 @@
 //File: src/shared/ui/layout/front/Layout.tsx
-'use client';
+"use client";
 
-import React, { useEffect, useState } from "react";
-import Header from "@/shared/ui/layout/front/Header";
-import Footer from "@/shared/ui/layout/front/Footer";
-import MobileMenu from "@/shared/component/MobileMenu";
+import type React from "react";
+import { useEffect, useState } from "react";
 import BackToTop from "@/shared/component/BackToTop";
+import MobileMenu from "@/shared/component/MobileMenu";
 import WhatsAppFloatingButton from "@/shared/component/WhatsAppFloatingButton";
+import Footer from "@/shared/ui/layout/front/Footer";
+import Header from "@/shared/ui/layout/front/Header";
 
 interface LayoutProps {
     children?: React.ReactNode;
@@ -34,9 +35,7 @@ export default function Layout({ children }: LayoutProps) {
             <Header scroll={scroll} handleMobileMenuAction={handleMobileMenu} />
             <MobileMenu isOpen={isMobileMenu} onCloseAction={handleMobileMenu} />
 
-            <main className="main">
-                {children}
-            </main>
+            <main className="main">{children}</main>
 
             <Footer />
             <div className="fixed bottom-6 right-6 z-50 flex flex-row items-center gap-6">
@@ -46,4 +45,3 @@ export default function Layout({ children }: LayoutProps) {
         </>
     );
 }
-

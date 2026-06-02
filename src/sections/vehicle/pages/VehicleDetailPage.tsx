@@ -1,19 +1,10 @@
 "use client";
 
-import {
-    useEffect,
-    useState,
-} from "react";
+import { useEffect, useState } from "react";
+import type { VehicleDetailResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 
+import { useVehicleApi } from "@/modules/vehicle/presentation/hooks/useVehicleApi";
 import VehicleDetailContent from "@/sections/vehicle/organisms/VehicleDetailContent";
-
-import {
-    useVehicleApi,
-} from "@/modules/vehicle/presentation/hooks/useVehicleApi";
-
-import type {
-    VehicleDetailResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 
 /* =========================================================
  TYPES
@@ -27,63 +18,39 @@ interface Props {
  COMPONENT
 ========================================================= */
 
-export default function VehicleDetailPage({
-                                              slug,
-                                          }: Props) {
-    const {
-        findBySlug,
-        loading,
-    } = useVehicleApi();
+export default function VehicleDetailPage({ slug }: Props) {
+    const { findBySlug, loading } = useVehicleApi();
 
-    const [vehicle, setVehicle] =
-        useState<VehicleDetailResponseDTO | null>(
-            null,
-        );
+    const [vehicle, setVehicle] = useState<VehicleDetailResponseDTO | null>(null);
 
     /* =====================================================
      LOAD VEHICLE
     ===================================================== */
 
     useEffect(() => {
-        const loadVehicle =
-            async () => {
-                try {
-                    const result =
-                        await findBySlug({
-                            slug,
-                        });
+        const loadVehicle = async () => {
+            try {
+                const result = await findBySlug({
+                    slug,
+                });
 
-                    setVehicle(
-                        result,
-                    );
-                } catch (
-                    err
-                    ) {
-                    console.error(
-                        "Gagal memuat detail kendaraan:",
-                        err,
-                    );
-                }
-            };
+                setVehicle(result);
+            } catch (err) {
+                console.error("Gagal memuat detail kendaraan:", err);
+            }
+        };
 
         loadVehicle();
-    }, [
-        slug,
-    ]);
+    }, [slug]);
 
     /* =====================================================
      LOADING
     ===================================================== */
 
-    if (
-        loading ||
-        !vehicle
-    ) {
+    if (loading || !vehicle) {
         return (
             <main className="flex min-h-[50vh] items-center justify-center bg-white">
-                <p className="text-neutral-500">
-                    Memuat kendaraan...
-                </p>
+                <p className="text-neutral-500">Memuat kendaraan...</p>
             </main>
         );
     }
@@ -94,9 +61,7 @@ export default function VehicleDetailPage({
 
     return (
         <main className="bg-white py-8">
-            <VehicleDetailContent
-                vehicle={vehicle}
-            />
+            <VehicleDetailContent vehicle={vehicle} />
         </main>
     );
 }

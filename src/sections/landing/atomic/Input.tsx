@@ -1,11 +1,11 @@
-import React from "react";
+import type React from "react";
 
 export default function Input({
-                                  placeholder,
-                                  type = "text",
-                                  value,
-                                  onChange,
-                              }: {
+    placeholder,
+    type = "text",
+    value,
+    onChange,
+}: {
     placeholder: string;
     type?: string;
     value: string;

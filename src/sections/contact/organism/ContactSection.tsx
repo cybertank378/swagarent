@@ -9,7 +9,9 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
                     {/* Left: Contact Form */}
                     <div className="flex flex-col justify-between h-full">
-                        <h4 className="text-xl font-semibold text-neutral-800 mb-6">Hubungi Kami</h4>
+                        <h4 className="text-xl font-semibold text-neutral-800 mb-6">
+                            Hubungi Kami
+                        </h4>
                         <ContactForm />
                     </div>
 
@@ -23,5 +25,3 @@ export default function ContactSection() {
         </section>
     );
 }
-
-

@@ -2,43 +2,28 @@
 // src/modules/vehicle/application/use-cases/upload-banner/UploadVehicleBannerUseCase.ts
 
 import { BaseUseCase } from "@/core/base/BaseUseCase";
-
+import type { UploadVehicleBannerRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { UploadVehicleImageResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 import { UploadFolder } from "@/shared/storage";
-
-import { StorageInterface } from "@/shared/storage/interfaces/StorageInterface";
-
-import {
-    UploadVehicleBannerRequestDTO,
-} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
-
-import {
-    UploadVehicleImageResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { StorageInterface } from "@/shared/storage/interfaces/StorageInterface";
 
 export class UploadVehicleBannerUseCase extends BaseUseCase<
     UploadVehicleBannerRequestDTO,
     UploadVehicleImageResponseDTO
 > {
-    constructor(
-        private readonly storage: StorageInterface,
-    ) {
+    constructor(private readonly storage: StorageInterface) {
         super();
     }
 
     protected async handle(
-        request: UploadVehicleBannerRequestDTO,
+        request: UploadVehicleBannerRequestDTO
     ): Promise<UploadVehicleImageResponseDTO> {
-        const url =
-            await this.storage.upload(
-                request.file,
-                UploadFolder.VEHICLES,
-            );
+        const url = await this.storage.upload(request.file, UploadFolder.VEHICLES);
 
         return {
             url,
 
-            message:
-                "Banner uploaded successfully",
+            message: "Banner uploaded successfully",
         };
     }
 }

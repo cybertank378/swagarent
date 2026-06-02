@@ -1,14 +1,14 @@
 //Files: src/modules/auth/domain/dto/AuthRepositoryRequestDTO.t
 
-import { AccountEntity } from "@/modules/auth/domain/entity/AccountEntity";
+import type { AccountEntity } from "@/modules/auth/domain/entity/AccountEntity";
 
-import { CustomerProfileEntity } from "@/modules/auth/domain/entity/CustomerProfileEntity";
+import type { CustomerProfileEntity } from "@/modules/auth/domain/entity/CustomerProfileEntity";
 
-import { SessionEntity } from "@/modules/auth/domain/entity/SessionEntity";
+import type { SessionEntity } from "@/modules/auth/domain/entity/SessionEntity";
 
-import { UserEntity } from "@/modules/auth/domain/entity/UserEntity";
+import type { UserEntity } from "@/modules/auth/domain/entity/UserEntity";
 
-import { VerificationRequestEntity } from "@/modules/auth/domain/entity/VerificationRequestEntity";
+import type { VerificationRequestEntity } from "@/modules/auth/domain/entity/VerificationRequestEntity";
 
 /* =========================================================
  USER

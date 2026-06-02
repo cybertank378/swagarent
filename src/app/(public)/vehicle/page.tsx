@@ -1,6 +1,5 @@
 //Files: src/app/(public)/vehicle/page.tsx
 
-
 import VehiclePage from "@/sections/vehicle/pages/VehiclePage";
 
 /* =========================================================
@@ -8,7 +7,5 @@ import VehiclePage from "@/sections/vehicle/pages/VehiclePage";
 ========================================================= */
 
 export default function Page() {
-    return (
-        <VehiclePage />
-    );
+    return <VehiclePage />;
 }

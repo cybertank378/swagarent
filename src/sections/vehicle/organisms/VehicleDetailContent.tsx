@@ -2,26 +2,16 @@
 
 import React from "react";
 
-import {
-    FaPhone,
-} from "react-icons/fa";
-
-import ImageBanner from "@/sections/vehicle/molecules/ImageBanner";
+import { FaPhone } from "react-icons/fa";
+import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
+import type { VehicleDetailResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 import Excluded from "@/sections/vehicle/molecules/Excluded";
-import Overview from "@/sections/vehicle/molecules/Overview";
 import FAQ from "@/sections/vehicle/molecules/FAQ";
+import ImageBanner from "@/sections/vehicle/molecules/ImageBanner";
 import InfoGroup from "@/sections/vehicle/molecules/InfoGroup";
+import Overview from "@/sections/vehicle/molecules/Overview";
 import Terms from "@/sections/vehicle/molecules/Terms";
-
 import Button from "@/shared/component/Button";
-
-import {
-    sendWhatsAppMessage,
-} from "@/libs/utils/sendWhatsAppMessage";
-
-import type {
-    VehicleDetailResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 
 /* =========================================================
  TYPES
@@ -35,23 +25,12 @@ interface Props {
  COMPONENT
 ========================================================= */
 
-export default function VehicleDetailContent({
-                                                 vehicle,
-                                             }: Props) {
-    const vehicleData =
-        vehicle.vehicle;
+export default function VehicleDetailContent({ vehicle }: Props) {
+    const vehicleData = vehicle.vehicle;
 
-    const seatsAfterBaggage =
-        Math.max(
-            vehicleData.seats - 2,
-            0,
-        );
+    const seatsAfterBaggage = Math.max(vehicleData.seats - 2, 0);
 
-    const baggage =
-        Math.max(
-            vehicleData.seats - 5,
-            0,
-        );
+    const baggage = Math.max(vehicleData.seats - 5, 0);
 
     /* =====================================================
      BOOKING
@@ -69,9 +48,7 @@ export default function VehicleDetailContent({
             
             Apakah unit ini tersedia? Mohon informasinya, terima kasih.`;
 
-        sendWhatsAppMessage(
-            message,
-        );
+        sendWhatsAppMessage(message);
     };
 
     /* =====================================================
@@ -84,27 +61,17 @@ export default function VehicleDetailContent({
              BANNER
             ===================================== */}
 
-            <ImageBanner
-                image={
-                    vehicleData.imageBanner
-                }
-            />
+            <ImageBanner image={vehicleData.imageBanner} />
 
             {/* =====================================
              TITLE
             ===================================== */}
 
             <div>
-                <h1 className="text-3xl font-bold text-neutral-900">
-                    {
-                        vehicleData.name
-                    }
-                </h1>
+                <h1 className="text-3xl font-bold text-neutral-900">{vehicleData.name}</h1>
 
                 <article className="mt-2 text-lg leading-8 text-neutral-500">
-                    {
-                        vehicleData.subtitle
-                    }
+                    {vehicleData.subtitle}
                 </article>
             </div>
 
@@ -112,32 +79,18 @@ export default function VehicleDetailContent({
              OVERVIEW
             ===================================== */}
 
-            <Overview
-                overview={
-                    vehicleData.overview
-                }
-            />
+            <Overview overview={vehicleData.overview} />
 
             {/* =====================================
              INFO GROUP
             ===================================== */}
 
             <InfoGroup
-                transmission={
-                    vehicleData.transmission
-                }
-                fuel={
-                    vehicleData.fuel
-                }
-                seats={
-                    seatsAfterBaggage
-                }
-                baggage={
-                    baggage
-                }
-                location={
-                    vehicleData.location
-                }
+                transmission={vehicleData.transmission}
+                fuel={vehicleData.fuel}
+                seats={seatsAfterBaggage}
+                baggage={baggage}
+                location={vehicleData.location}
             />
 
             {/* =====================================
@@ -145,27 +98,9 @@ export default function VehicleDetailContent({
             ===================================== */}
 
             <div className="grid grid-cols-1 gap-8 rounded-xl border border-neutral-200 p-6 md:grid-cols-2">
-                <Excluded
-                    items={
-                        vehicle.excluded.map(
-                            (
-                                item,
-                            ) =>
-                                item.content,
-                        )
-                    }
-                />
+                <Excluded items={vehicle.excluded.map((item) => item.content)} />
 
-                <Terms
-                    items={
-                        vehicle.terms.map(
-                            (
-                                term,
-                            ) =>
-                                term.content,
-                        )
-                    }
-                />
+                <Terms items={vehicle.terms.map((term) => term.content)} />
             </div>
 
             {/* =====================================
@@ -173,19 +108,11 @@ export default function VehicleDetailContent({
             ===================================== */}
 
             <FAQ
-                items={
-                    vehicle.faqs.map(
-                        (
-                            item,
-                        ) => ({
-                            question:
-                            item.question,
+                items={vehicle.faqs.map((item) => ({
+                    question: item.question,
 
-                            answer:
-                            item.answer,
-                        }),
-                    )
-                }
+                    answer: item.answer,
+                }))}
             />
 
             {/* =====================================
@@ -197,12 +124,8 @@ export default function VehicleDetailContent({
                     size="lg"
                     color="primary"
                     variant="filled"
-                    leftIcon={
-                        FaPhone
-                    }
-                    onClick={
-                        handleBooking
-                    }
+                    leftIcon={FaPhone}
+                    onClick={handleBooking}
                 >
                     Booking Sekarang via WhatsApp
                 </Button>

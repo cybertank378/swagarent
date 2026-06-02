@@ -3,16 +3,15 @@
 
 import { BaseEntity } from "@/core/base/BaseEntity";
 
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
-import { Role } from "@/libs/enums";
+import type { Role } from "@/libs/enums";
 
 /* =========================================================
  USER ENTITY
  ========================================================= */
 
-export interface UserEntityProps
-    extends BaseEntityProps {
+export interface UserEntityProps extends BaseEntityProps {
     name: string;
 
     email: string;
@@ -67,58 +66,34 @@ export class UserEntity extends BaseEntity {
 
     private deletedBy?: string | null;
 
-    constructor(
-        props: UserEntityProps,
-    ) {
+    constructor(props: UserEntityProps) {
         super(props);
 
-        this.name =
-            props.name;
+        this.name = props.name;
 
-        this.email =
-            props.email;
+        this.email = props.email;
 
-        this.password =
-            props.password;
+        this.password = props.password;
 
-        this.image =
-            props.image ??
-            null;
+        this.image = props.image ?? null;
 
-        this.emailVerified =
-            props.emailVerified ??
-            null;
+        this.emailVerified = props.emailVerified ?? null;
 
-        this.resetToken =
-            props.resetToken ??
-            null;
+        this.resetToken = props.resetToken ?? null;
 
-        this.resetTokenExpires =
-            props.resetTokenExpires ??
-            null;
+        this.resetTokenExpires = props.resetTokenExpires ?? null;
 
-        this.verifyToken =
-            props.verifyToken ??
-            null;
+        this.verifyToken = props.verifyToken ?? null;
 
-        this.verifyTokenExpires =
-            props.verifyTokenExpires ??
-            null;
+        this.verifyTokenExpires = props.verifyTokenExpires ?? null;
 
-        this.role =
-            props.role;
+        this.role = props.role;
 
-        this.createdBy =
-            props.createdBy ??
-            null;
+        this.createdBy = props.createdBy ?? null;
 
-        this.updatedBy =
-            props.updatedBy ??
-            null;
+        this.updatedBy = props.updatedBy ?? null;
 
-        this.deletedBy =
-            props.deletedBy ??
-            null;
+        this.deletedBy = props.deletedBy ?? null;
     }
 
     /* =====================================================
@@ -141,66 +116,39 @@ export class UserEntity extends BaseEntity {
         return this.role;
     }
 
-    getImage():
-        | string
-        | null
-        | undefined {
+    getImage(): string | null | undefined {
         return this.image;
     }
 
-    getEmailVerified():
-        | Date
-        | null
-        | undefined {
+    getEmailVerified(): Date | null | undefined {
         return this.emailVerified;
     }
 
-    getResetToken():
-        | string
-        | null
-        | undefined {
+    getResetToken(): string | null | undefined {
         return this.resetToken;
     }
 
-    getResetTokenExpires():
-        | Date
-        | null
-        | undefined {
+    getResetTokenExpires(): Date | null | undefined {
         return this.resetTokenExpires;
     }
 
-    getVerifyToken():
-        | string
-        | null
-        | undefined {
+    getVerifyToken(): string | null | undefined {
         return this.verifyToken;
     }
 
-    getVerifyTokenExpires():
-        | Date
-        | null
-        | undefined {
+    getVerifyTokenExpires(): Date | null | undefined {
         return this.verifyTokenExpires;
     }
 
-    getCreatedBy():
-        | string
-        | null
-        | undefined {
+    getCreatedBy(): string | null | undefined {
         return this.createdBy;
     }
 
-    getUpdatedBy():
-        | string
-        | null
-        | undefined {
+    getUpdatedBy(): string | null | undefined {
         return this.updatedBy;
     }
 
-    getDeletedBy():
-        | string
-        | null
-        | undefined {
+    getDeletedBy(): string | null | undefined {
         return this.deletedBy;
     }
 
@@ -208,108 +156,74 @@ export class UserEntity extends BaseEntity {
      MUTATIONS
     ===================================================== */
 
-    updateName(
-        name: string,
-    ): void {
+    updateName(name: string): void {
         this.name = name;
     }
 
-    updateEmail(
-        email: string,
-    ): void {
+    updateEmail(email: string): void {
         this.email = email;
     }
 
-    updateImage(
-        image?: string | null,
-    ): void {
-        this.image =
-            image ?? null;
+    updateImage(image?: string | null): void {
+        this.image = image ?? null;
     }
 
-    updateRole(
-        role: Role,
-    ): void {
+    updateRole(role: Role): void {
         this.role = role;
     }
 
-    setPassword(
-        password: string,
-    ): void {
-        this.password =
-            password;
+    setPassword(password: string): void {
+        this.password = password;
     }
 
     /* =====================================================
      RESET TOKEN
     ===================================================== */
 
-    setResetToken(
-        token: string,
-        expiresAt: Date,
-    ): void {
-        this.resetToken =
-            token;
+    setResetToken(token: string, expiresAt: Date): void {
+        this.resetToken = token;
 
-        this.resetTokenExpires =
-            expiresAt;
+        this.resetTokenExpires = expiresAt;
     }
 
     clearResetToken(): void {
-        this.resetToken =
-            null;
+        this.resetToken = null;
 
-        this.resetTokenExpires =
-            null;
+        this.resetTokenExpires = null;
     }
 
     /* =====================================================
      VERIFY EMAIL
     ===================================================== */
 
-    setVerifyToken(
-        token: string,
-        expiresAt: Date,
-    ): void {
-        this.verifyToken =
-            token;
+    setVerifyToken(token: string, expiresAt: Date): void {
+        this.verifyToken = token;
 
-        this.verifyTokenExpires =
-            expiresAt;
+        this.verifyTokenExpires = expiresAt;
     }
 
     verifyEmail(): void {
-        this.emailVerified =
-            new Date();
+        this.emailVerified = new Date();
 
-        this.verifyToken =
-            null;
+        this.verifyToken = null;
 
-        this.verifyTokenExpires =
-            null;
+        this.verifyTokenExpires = null;
     }
 
     /* =====================================================
      SOFT DELETE
     ===================================================== */
 
-    softDelete(
-        deletedBy?: string,
-    ): void {
-        this.deletedAt =
-            new Date();
+    softDelete(deletedBy?: string): void {
+        this.deletedAt = new Date();
 
-        this.deletedBy =
-            deletedBy ??
-            null;
+        this.deletedBy = deletedBy ?? null;
     }
 
     restore(): void {
-        this.deletedAt =
-            null;
+        this.deletedAt = null;
 
-        this.deletedBy =
-            null;
+        this.deletedBy = null;
     }
 
     /* =====================================================
@@ -318,56 +232,39 @@ export class UserEntity extends BaseEntity {
 
     toJSON() {
         return {
-            id:
-                this.getId(),
+            id: this.getId(),
 
-            name:
-            this.name,
+            name: this.name,
 
-            email:
-            this.email,
+            email: this.email,
 
-            password:
-            this.password,
+            password: this.password,
 
-            image:
-            this.image,
+            image: this.image,
 
-            role:
-            this.role,
+            role: this.role,
 
-            emailVerified:
-            this.emailVerified,
+            emailVerified: this.emailVerified,
 
-            resetToken:
-            this.resetToken,
+            resetToken: this.resetToken,
 
-            resetTokenExpires:
-            this.resetTokenExpires,
+            resetTokenExpires: this.resetTokenExpires,
 
-            verifyToken:
-            this.verifyToken,
+            verifyToken: this.verifyToken,
 
-            verifyTokenExpires:
-            this.verifyTokenExpires,
+            verifyTokenExpires: this.verifyTokenExpires,
 
-            createdAt:
-                this.getCreatedAt(),
+            createdAt: this.getCreatedAt(),
 
-            updatedAt:
-                this.getUpdatedAt(),
+            updatedAt: this.getUpdatedAt(),
 
-            deletedAt:
-                this.getDeletedAt(),
+            deletedAt: this.getDeletedAt(),
 
-            createdBy:
-            this.createdBy,
+            createdBy: this.createdBy,
 
-            updatedBy:
-            this.updatedBy,
+            updatedBy: this.updatedBy,
 
-            deletedBy:
-            this.deletedBy,
+            deletedBy: this.deletedBy,
         };
     }
 }

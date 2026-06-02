@@ -1,15 +1,11 @@
 // src/app/api/vehicle/[id]/route.ts
 
-import { NextRequest }
-    from "next/server";
+import { NextRequest } from "next/server";
 
+import { buildVehicleController } from "@/app/api/vehicle/_factory";
+import { RouteParamHelper } from "@/core/utils/RouteParamHelper";
 
-import { buildVehicleController }
-    from "@/app/api/vehicle/_factory";
-import {RouteParamHelper} from "@/core/utils/RouteParamHelper";
-
-const controller =
-    buildVehicleController();
+const controller = buildVehicleController();
 
 /* =========================================================
  GET BY ID
@@ -24,23 +20,13 @@ export async function GET(
         params: Promise<{
             id: string;
         }>;
-    },
+    }
 ): Promise<Response> {
-    const id =
-        await RouteParamHelper.id(
-            params,
-        );
+    const id = await RouteParamHelper.id(params);
 
-    const request =
-        new NextRequest(
-            new URL(
-                `http://localhost/api/vehicle?id=${id}`,
-            ),
-        );
+    const request = new NextRequest(new URL(`http://localhost/api/vehicle?id=${id}`));
 
-    return controller.findById(
-        request,
-    );
+    return controller.findById(request);
 }
 
 /* =========================================================
@@ -56,34 +42,22 @@ export async function PUT(
         params: Promise<{
             id: string;
         }>;
-    },
+    }
 ): Promise<Response> {
-    const id =
-        await RouteParamHelper.id(
-            params,
-        );
+    const id = await RouteParamHelper.id(params);
 
-    const body =
-        await request.json();
+    const body = await request.json();
 
-    const nextRequest =
-        new NextRequest(
-            request.url,
-            {
-                method: "PUT",
+    const nextRequest = new NextRequest(request.url, {
+        method: "PUT",
 
-                body: JSON.stringify(
-                    {
-                        ...body,
-                        id,
-                    },
-                ),
-            },
-        );
+        body: JSON.stringify({
+            ...body,
+            id,
+        }),
+    });
 
-    return controller.updateVehicle(
-        nextRequest,
-    );
+    return controller.updateVehicle(nextRequest);
 }
 
 /* =========================================================
@@ -99,29 +73,17 @@ export async function DELETE(
         params: Promise<{
             id: string;
         }>;
-    },
+    }
 ): Promise<Response> {
-    const id =
-        await RouteParamHelper.id(
-            params,
-        );
+    const id = await RouteParamHelper.id(params);
 
-    const request =
-        new NextRequest(
-            "http://localhost/api/vehicle",
-            {
-                method:
-                    "DELETE",
+    const request = new NextRequest("http://localhost/api/vehicle", {
+        method: "DELETE",
 
-                body: JSON.stringify(
-                    {
-                        id,
-                    },
-                ),
-            },
-        );
+        body: JSON.stringify({
+            id,
+        }),
+    });
 
-    return controller.deleteVehicle(
-        request,
-    );
+    return controller.deleteVehicle(request);
 }

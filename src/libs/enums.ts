@@ -1,9 +1,9 @@
 //Files: src/libs/enums.ts.ts
 export {
-    Role,
-    VehicleType,
-    RentalStatus,
     FuelType,
+    RentalStatus,
+    Role,
     TransmissionType,
-    VehicleStatus
-} from "@/generated/prisma"
+    VehicleStatus,
+    VehicleType,
+} from "@/generated/prisma";

@@ -1,11 +1,6 @@
 //Files: src/modules/vehicle/domain/dto/VehicleRequestDTO.ts
 
-import {
-    FuelType,
-    TransmissionType,
-    VehicleStatus,
-    VehicleType,
-} from "@/libs/enums";
+import type { FuelType, TransmissionType, VehicleStatus, VehicleType } from "@/libs/enums";
 
 /* =========================================================
  VEHICLE

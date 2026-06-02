@@ -1,6 +1,7 @@
 //File: sections/contact/pages/ContactPage.tsx
-import HeaderBanner from "@/sections/contact/organism/HeaderBanner";
+
 import ContactSection from "@/sections/contact/organism/ContactSection";
+import HeaderBanner from "@/sections/contact/organism/HeaderBanner";
 
 export default function ContactPage() {
     return (
@@ -10,4 +11,3 @@ export default function ContactPage() {
         </main>
     );
 }
-

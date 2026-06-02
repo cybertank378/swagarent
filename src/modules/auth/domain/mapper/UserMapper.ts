@@ -1,64 +1,43 @@
 //Files: src/modules/auth/domain/mapper/UserMapper.ts
 // src/modules/auth/domain/mapper/UserMapper.ts
 
-import {
-    UserEntity,
-} from "@/modules/auth/domain/entity/UserEntity";
-
-import {
-    UserAuthPayload,
-} from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import type { UserAuthPayload } from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import { UserEntity } from "@/modules/auth/domain/entity/UserEntity";
 
 export class UserMapper {
     /* =====================================================
      TO ENTITY
     ===================================================== */
 
-    static toEntity(
-        payload: UserAuthPayload,
-    ): UserEntity {
+    static toEntity(payload: UserAuthPayload): UserEntity {
         return new UserEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            name:
-            payload.name,
+            name: payload.name,
 
-            email:
-            payload.email,
+            email: payload.email,
 
-            password:
-            payload.password,
+            password: payload.password,
 
-            image:
-            payload.image,
+            image: payload.image,
 
-            role:
-            payload.role,
+            role: payload.role,
 
-            emailVerified:
-            payload.emailVerified,
+            emailVerified: payload.emailVerified,
 
-            resetToken:
-            payload.resetToken,
+            resetToken: payload.resetToken,
 
-            resetTokenExpires:
-            payload.resetTokenExpires,
+            resetTokenExpires: payload.resetTokenExpires,
 
-            verifyToken:
-            payload.verifyToken,
+            verifyToken: payload.verifyToken,
 
-            verifyTokenExpires:
-            payload.verifyTokenExpires,
+            verifyTokenExpires: payload.verifyTokenExpires,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
@@ -66,39 +45,27 @@ export class UserMapper {
      TO OBJECT
     ===================================================== */
 
-    static toObject(
-        entity: UserEntity,
-    ) {
+    static toObject(entity: UserEntity) {
         return {
-            name:
-                entity.getName(),
+            name: entity.getName(),
 
-            email:
-                entity.getEmail(),
+            email: entity.getEmail(),
 
-            password:
-                entity.getPassword(),
+            password: entity.getPassword(),
 
-            image:
-                entity.getImage(),
+            image: entity.getImage(),
 
-            role:
-                entity.getRole(),
+            role: entity.getRole(),
 
-            emailVerified:
-                entity.getEmailVerified(),
+            emailVerified: entity.getEmailVerified(),
 
-            resetToken:
-                entity.getResetToken(),
+            resetToken: entity.getResetToken(),
 
-            resetTokenExpires:
-                entity.getResetTokenExpires(),
+            resetTokenExpires: entity.getResetTokenExpires(),
 
-            verifyToken:
-                entity.getVerifyToken(),
+            verifyToken: entity.getVerifyToken(),
 
-            verifyTokenExpires:
-                entity.getVerifyTokenExpires(),
+            verifyTokenExpires: entity.getVerifyTokenExpires(),
         };
     }
 }

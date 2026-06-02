@@ -1,15 +1,10 @@
 //Files: src/app/api/auth/logout/route.ts
-import {NextRequest} from "next/server";
+import type { NextRequest } from "next/server";
 
-import {buildAuthController} from "../_factory";
+import { buildAuthController } from "../_factory";
 
-const controller =
-    buildAuthController();
+const controller = buildAuthController();
 
-export async function POST(
-    request: NextRequest,
-) {
-    return controller.logout(
-        request,
-    );
+export async function POST(request: NextRequest) {
+    return controller.logout(request);
 }

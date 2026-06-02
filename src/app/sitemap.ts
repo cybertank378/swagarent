@@ -2,32 +2,18 @@
 
 import type { MetadataRoute } from "next";
 
-import {
-    SITE_URL,
-} from "@/libs/seo/seo.config";
+import { SITE_URL } from "@/libs/seo/seo.config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const routes = [
-        "",
-        "/login",
-        "/register",
-        "/forgot-password",
-    ];
+    const routes = ["", "/login", "/register", "/forgot-password"];
 
-    return routes.map(
-        (route) => ({
-            url: `${SITE_URL}${route}`,
+    return routes.map((route) => ({
+        url: `${SITE_URL}${route}`,
 
-            lastModified:
-                new Date(),
+        lastModified: new Date(),
 
-            changeFrequency:
-                "weekly",
+        changeFrequency: "weekly",
 
-            priority:
-                route === ""
-                    ? 1
-                    : 0.8,
-        }),
-    );
+        priority: route === "" ? 1 : 0.8,
+    }));
 }

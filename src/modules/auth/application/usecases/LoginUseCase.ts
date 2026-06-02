@@ -5,29 +5,15 @@ import { randomUUID } from "crypto";
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
-
-import { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
-
-import { HashInterface } from "@/modules/auth/domain/interfaces/HashInterfaces";
-
-import { JwtInterface } from "@/modules/auth/domain/interfaces/JwtInterfaces";
-
-import { CookieInterface } from "@/modules/auth/domain/interfaces/CookieInterfaces";
-
-import {
-    LoginRequestDTO,
-} from "@/modules/auth/domain/dto/AuthRequestDTO";
-
-import {
-    LoginResponseDTO,
-} from "@/modules/auth/domain/dto/AuthResponseDTO";
-
+import type { LoginRequestDTO } from "@/modules/auth/domain/dto/AuthRequestDTO";
+import type { LoginResponseDTO } from "@/modules/auth/domain/dto/AuthResponseDTO";
 import { SessionEntity } from "@/modules/auth/domain/entity/SessionEntity";
+import type { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
+import type { CookieInterface } from "@/modules/auth/domain/interfaces/CookieInterfaces";
+import type { HashInterface } from "@/modules/auth/domain/interfaces/HashInterfaces";
+import type { JwtInterface } from "@/modules/auth/domain/interfaces/JwtInterfaces";
 
-export class LoginUseCase extends BaseUseCase<
-    LoginRequestDTO,
-    LoginResponseDTO
-> {
+export class LoginUseCase extends BaseUseCase<LoginRequestDTO, LoginResponseDTO> {
     constructor(
         private readonly repo: AuthRepositoryInterface,
 
@@ -35,126 +21,85 @@ export class LoginUseCase extends BaseUseCase<
 
         private readonly jwtService: JwtInterface,
 
-        private readonly cookieService: CookieInterface,
+        private readonly cookieService: CookieInterface
     ) {
         super();
     }
 
-    protected async handle(
-        request: LoginRequestDTO,
-    ): Promise<LoginResponseDTO> {
-        const user =
-            await this.repo.findByEmail({
-                email: request.email,
-            });
+    protected async handle(request: LoginRequestDTO): Promise<LoginResponseDTO> {
+        const user = await this.repo.findByEmail({
+            email: request.email,
+        });
 
         if (!user) {
-            throw new AppError(
-                "Email atau password salah",
-                401,
-                "INVALID_CREDENTIALS",
-            );
+            throw new AppError("Email atau password salah", 401, "INVALID_CREDENTIALS");
         }
 
-        const validPassword =
-            await this.hashService.compare(
-                request.password,
-                user.getPassword(),
-            );
+        const validPassword = await this.hashService.compare(request.password, user.getPassword());
 
         if (!validPassword) {
             await this.repo.incrementFailedAttempts({
                 userId: user.getId(),
             });
 
-            throw new AppError(
-                "Email atau password salah",
-                401,
-                "INVALID_CREDENTIALS",
-            );
+            throw new AppError("Email atau password salah", 401, "INVALID_CREDENTIALS");
         }
 
         await this.repo.resetFailedAttempts({
             userId: user.getId(),
         });
 
-        const accessToken =
-            await this.jwtService.generateAccessToken({
-                sub: user.getId(),
-                email: user.getEmail(),
-                role: user.getRole(),
-            });
+        const accessToken = await this.jwtService.generateAccessToken({
+            sub: user.getId(),
+            email: user.getEmail(),
+            role: user.getRole(),
+        });
 
-        const refreshToken =
-            await this.jwtService.generateRefreshToken({
-                sub: user.getId(),
-                email: user.getEmail(),
-                role: user.getRole(),
-            });
+        const refreshToken = await this.jwtService.generateRefreshToken({
+            sub: user.getId(),
+            email: user.getEmail(),
+            role: user.getRole(),
+        });
 
-        const session =
-            new SessionEntity({
-                userId: user.getId(),
+        const session = new SessionEntity({
+            userId: user.getId(),
 
-                sessionToken:
-                    randomUUID(),
+            sessionToken: randomUUID(),
 
-                accessToken,
+            accessToken,
 
-                expires: new Date(
-                    Date.now() +
-                    7 *
-                    24 *
-                    60 *
-                    60 *
-                    1000,
-                ),
-            });
+            expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+        });
 
         await this.repo.createSession({
             entity: session,
         });
 
-        await this.cookieService.set(
-            "refresh_token",
-            refreshToken,
-            {
-                httpOnly: true,
-                secure: true,
-                sameSite: "strict",
-                path: "/",
-                maxAge:
-                    60 *
-                    60 *
-                    24 *
-                    7,
-            },
-        );
+        await this.cookieService.set("refresh_token", refreshToken, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            path: "/",
+            maxAge: 60 * 60 * 24 * 7,
+        });
 
         return {
             user: {
                 id: user.getId(),
 
-                name:
-                    user.getName(),
+                name: user.getName(),
 
-                email:
-                    user.getEmail(),
+                email: user.getEmail(),
 
-                role:
-                    user.getRole(),
+                role: user.getRole(),
 
-                image:
-                    user.getImage(),
+                image: user.getImage(),
 
-                emailVerified:
-                    user.getEmailVerified(),
+                emailVerified: user.getEmailVerified(),
 
-                createdAt:
-                    user.getCreatedAt(),
+                createdAt: user.getCreatedAt(),
 
-                updatedAt:
-                    user.getUpdatedAt(),
+                updatedAt: user.getUpdatedAt(),
             },
 
             token: {
@@ -162,11 +107,9 @@ export class LoginUseCase extends BaseUseCase<
 
                 refreshToken,
 
-                expiresIn:
-                    60 * 60 * 24 * 7,
+                expiresIn: 60 * 60 * 24 * 7,
 
-                tokenType:
-                    "Bearer",
+                tokenType: "Bearer",
             },
         };
     }

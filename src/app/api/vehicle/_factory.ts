@@ -1,11 +1,10 @@
 //Files: src/app/api/vehicle/_factory.ts.ts
 // src/app/api/vehicle/_factory.ts
 
-import { VehicleController }from "@/modules/vehicle/infrastructure/http/VehicleController";
-import { VehicleService }from "@/modules/vehicle/application/services/VehicleService";
+import { VehicleService } from "@/modules/vehicle/application/services/VehicleService";
+import { VehicleController } from "@/modules/vehicle/infrastructure/http/VehicleController";
 import { VehicleRepository } from "@/modules/vehicle/infrastructure/repo/VehicleRepository";
-import {LocalStorageService} from "@/shared/storage";
-
+import { LocalStorageService } from "@/shared/storage";
 
 /**
  * =========================================================
@@ -13,19 +12,16 @@ import {LocalStorageService} from "@/shared/storage";
  * =========================================================
  */
 
-export function buildVehicleController():
-    VehicleController {
+export function buildVehicleController(): VehicleController {
     /**
      * =====================================================
      * INFRASTRUCTURE
      * =====================================================
      */
 
-    const repository =
-        new VehicleRepository();
+    const repository = new VehicleRepository();
 
-    const storage =
-        new LocalStorageService();
+    const storage = new LocalStorageService();
 
     /**
      * =====================================================
@@ -33,11 +29,7 @@ export function buildVehicleController():
      * =====================================================
      */
 
-    const vehicleService =
-        new VehicleService(
-            repository,
-            storage,
-        );
+    const vehicleService = new VehicleService(repository, storage);
 
     /**
      * =====================================================
@@ -45,7 +37,5 @@ export function buildVehicleController():
      * =====================================================
      */
 
-    return new VehicleController(
-        vehicleService,
-    );
+    return new VehicleController(vehicleService);
 }

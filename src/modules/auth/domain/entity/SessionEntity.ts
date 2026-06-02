@@ -1,12 +1,10 @@
 //Files: src/modules/auth/domain/entity/SessionEntity.ts
 
-
 import { BaseEntity } from "@/core/base/BaseEntity";
 
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
-export interface SessionEntityProps
-    extends BaseEntityProps {
+export interface SessionEntityProps extends BaseEntityProps {
     userId: string;
     expires: Date;
     sessionToken: string;
@@ -31,30 +29,22 @@ export class SessionEntity extends BaseEntity {
 
     private deletedBy?: string | null;
 
-    constructor(
-        props: SessionEntityProps
-    ) {
+    constructor(props: SessionEntityProps) {
         super(props);
 
         this.userId = props.userId;
 
-        this.expires =
-            props.expires;
+        this.expires = props.expires;
 
-        this.sessionToken =
-            props.sessionToken;
+        this.sessionToken = props.sessionToken;
 
-        this.accessToken =
-            props.accessToken;
+        this.accessToken = props.accessToken;
 
-        this.createdBy =
-            props.createdBy ?? null;
+        this.createdBy = props.createdBy ?? null;
 
-        this.updatedBy =
-            props.updatedBy ?? null;
+        this.updatedBy = props.updatedBy ?? null;
 
-        this.deletedBy =
-            props.deletedBy ?? null;
+        this.deletedBy = props.deletedBy ?? null;
     }
 
     getUserId(): string {
@@ -74,8 +64,6 @@ export class SessionEntity extends BaseEntity {
     }
 
     isExpired(): boolean {
-        return (
-            new Date() > this.expires
-        );
+        return new Date() > this.expires;
     }
 }

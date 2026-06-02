@@ -1,12 +1,7 @@
 //Files: src/shared/storage/interfaces/StorageInterface.ts
 
 export interface StorageInterface {
-    upload(
-        file: File,
-        folder: string,
-    ): Promise<string>;
+    upload(file: File, folder: string): Promise<string>;
 
-    delete(
-        filepath: string,
-    ): Promise<void>;
+    delete(filepath: string): Promise<void>;
 }

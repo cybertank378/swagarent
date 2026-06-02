@@ -1,45 +1,30 @@
 //Files: src/modules/auth/domain/mapper/SessionMapper.ts
 
-import {
-    SessionEntity,
-} from "@/modules/auth/domain/entity/SessionEntity";
-
-import {
-    SessionPayload,
-} from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import type { SessionPayload } from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import { SessionEntity } from "@/modules/auth/domain/entity/SessionEntity";
 
 export class SessionMapper {
     /* =====================================================
      TO ENTITY
     ===================================================== */
 
-    static toEntity(
-        payload: SessionPayload,
-    ): SessionEntity {
+    static toEntity(payload: SessionPayload): SessionEntity {
         return new SessionEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            userId:
-            payload.userId,
+            userId: payload.userId,
 
-            expires:
-            payload.expires,
+            expires: payload.expires,
 
-            sessionToken:
-            payload.sessionToken,
+            sessionToken: payload.sessionToken,
 
-            accessToken:
-            payload.accessToken,
+            accessToken: payload.accessToken,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
@@ -47,21 +32,15 @@ export class SessionMapper {
      TO OBJECT
     ===================================================== */
 
-    static toObject(
-        entity: SessionEntity,
-    ) {
+    static toObject(entity: SessionEntity) {
         return {
-            userId:
-                entity.getUserId(),
+            userId: entity.getUserId(),
 
-            expires:
-                entity.getExpires(),
+            expires: entity.getExpires(),
 
-            sessionToken:
-                entity.getSessionToken(),
+            sessionToken: entity.getSessionToken(),
 
-            accessToken:
-                entity.getAccessToken(),
+            accessToken: entity.getAccessToken(),
         };
     }
 }

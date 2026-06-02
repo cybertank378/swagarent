@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { ReactNode, MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { FaSpinner } from "react-icons/fa";
 
 type ButtonProps = {
@@ -14,14 +14,14 @@ type ButtonProps = {
 };
 
 export default function Button({
-                                   label,
-                                   className = "",
-                                   onClickAction,
-                                   isLoading = false,
-                                   disabled = false,
-                                   fullWidth = false,
-                                   type = "button"
-                               }: ButtonProps) {
+    label,
+    className = "",
+    onClickAction,
+    isLoading = false,
+    disabled = false,
+    fullWidth = false,
+    type = "button",
+}: ButtonProps) {
     return (
         <button
             type={type}
@@ -29,8 +29,8 @@ export default function Button({
             disabled={disabled || isLoading}
             className={`
                 inline-flex items-center justify-center px-4 py-2 rounded-md font-medium text-sm transition-colors
-                ${disabled || isLoading ? 'bg-gray-300 text-gray-500 cursor-not-allowed' : 'bg-blue-500 text-white hover:bg-blue-600'}
-                ${fullWidth ? 'w-full' : ''}
+                ${disabled || isLoading ? "bg-gray-300 text-gray-500 cursor-not-allowed" : "bg-blue-500 text-white hover:bg-blue-600"}
+                ${fullWidth ? "w-full" : ""}
                 ${className}
             `}
         >

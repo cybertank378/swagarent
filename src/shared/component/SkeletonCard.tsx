@@ -1,5 +1,5 @@
 // File: src/components/common/SkeletonCard.tsx
-'use client';
+"use client";
 
 interface SkeletonBoxProps {
     className: string;

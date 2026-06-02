@@ -1,10 +1,10 @@
 //Files: src/modules/vehicle/domain/dto/VehicleRepositoryRequestDTO.ts
 
-import { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
-import { VehicleGalleryEntity } from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
-import { VehicleFaqEntity } from "@/modules/vehicle/domain/entity/VehicleFaqEntity";
-import { VehicleTermEntity } from "@/modules/vehicle/domain/entity/VehicleTermEntity";
-import { VehicleExcludedEntity } from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
+import type { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
+import type { VehicleExcludedEntity } from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
+import type { VehicleFaqEntity } from "@/modules/vehicle/domain/entity/VehicleFaqEntity";
+import type { VehicleGalleryEntity } from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
+import type { VehicleTermEntity } from "@/modules/vehicle/domain/entity/VehicleTermEntity";
 
 /* =========================================================
  VEHICLE

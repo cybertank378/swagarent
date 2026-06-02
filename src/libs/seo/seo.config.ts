@@ -6,199 +6,161 @@ import type { Metadata } from "next";
  ENV
  ========================================================= */
 
-export const SITE_NAME =
-    "Swaga Rent";
+export const SITE_NAME = "Swaga Rent";
 
-export const SITE_URL =
-    process.env
-        .NEXT_PUBLIC_SITE_URL ??
-    "https://www.swagarent.id";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.swagarent.id";
 
 export const SITE_DESCRIPTION =
     "Swaga Rent adalah platform rental mobil terpercaya di Jabodetabek dengan layanan sewa kendaraan harian, mingguan, hingga bulanan. Proses cepat, armada lengkap, harga transparan, dan dukungan customer service profesional.";
 
-export const GSC_VERIFICATION =
-    process.env
-        .NEXT_PUBLIC_GSC_VERIFICATION;
+export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
 /* =========================================================
  DEFAULT OG IMAGE
  ========================================================= */
 
-export const DEFAULT_OG_IMAGE =
-    `${SITE_URL}/og`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og`;
 
 /* =========================================================
  BASE METADATA
  ========================================================= */
 
-export const baseMetadata: Metadata =
-    {
-        metadataBase:
-            new URL(
-                SITE_URL,
-            ),
+export const baseMetadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
 
-        applicationName:
-        SITE_NAME,
+    applicationName: SITE_NAME,
 
-        title: {
-            default:
-                "Swaga Rent - Rental Mobil Jabodetabek",
+    title: {
+        default: "Swaga Rent - Rental Mobil Jabodetabek",
 
-            template:
-                "%s | Swaga Rent",
-        },
+        template: "%s | Swaga Rent",
+    },
 
-        description:
-        SITE_DESCRIPTION,
+    description: SITE_DESCRIPTION,
 
-        keywords: [
-            "Swaga Rent",
-            "Rental Mobil",
-            "Sewa Mobil",
-            "Rental Mobil Jakarta",
-            "Rental Mobil Jabodetabek",
-            "Sewa Mobil Jakarta",
-            "Rental Kendaraan",
-            "Rental Mobil Murah",
-            "Sewa Mobil Harian",
-            "Sewa Mobil Bulanan",
-            "City Car",
-            "Rental Online",
-            "Transportasi",
-            "Penyewaan Kendaraan",
-            "Rental Mobil Terpercaya",
-        ],
+    keywords: [
+        "Swaga Rent",
+        "Rental Mobil",
+        "Sewa Mobil",
+        "Rental Mobil Jakarta",
+        "Rental Mobil Jabodetabek",
+        "Sewa Mobil Jakarta",
+        "Rental Kendaraan",
+        "Rental Mobil Murah",
+        "Sewa Mobil Harian",
+        "Sewa Mobil Bulanan",
+        "City Car",
+        "Rental Online",
+        "Transportasi",
+        "Penyewaan Kendaraan",
+        "Rental Mobil Terpercaya",
+    ],
 
-        category:
-            "transportation",
+    category: "transportation",
 
-        creator:
-            "Swaga Rent",
+    creator: "Swaga Rent",
 
-        publisher:
-            "Swaga Rent",
+    publisher: "Swaga Rent",
 
-        alternates: {
-            canonical:
-            SITE_URL,
-        },
+    alternates: {
+        canonical: SITE_URL,
+    },
 
-        robots: {
+    robots: {
+        index: true,
+        follow: true,
+
+        googleBot: {
             index: true,
             follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+        },
+    },
 
-            googleBot: {
-                index: true,
-                follow: true,
-                "max-video-preview":
-                    -1,
-                "max-image-preview":
-                    "large",
-                "max-snippet":
-                    -1,
+    verification: {
+        google: GSC_VERIFICATION || undefined,
+    },
+
+    openGraph: {
+        type: "website",
+
+        url: SITE_URL,
+
+        siteName: SITE_NAME,
+
+        title: "Swaga Rent - Rental Mobil Jabodetabek",
+
+        description: SITE_DESCRIPTION,
+
+        locale: "id_ID",
+
+        countryName: "Indonesia",
+
+        images: [
+            {
+                url: DEFAULT_OG_IMAGE,
+
+                width: 1200,
+
+                height: 630,
+
+                alt: "Swaga Rent - Rental Mobil Jabodetabek",
             },
-        },
+        ],
+    },
 
-        verification: {
-            google:
-                GSC_VERIFICATION ||
-                undefined,
-        },
+    twitter: {
+        card: "summary_large_image",
 
-        openGraph: {
-            type: "website",
+        title: "Swaga Rent - Rental Mobil Jabodetabek",
 
-            url: SITE_URL,
+        description: SITE_DESCRIPTION,
 
-            siteName:
-            SITE_NAME,
+        creator: "@swagarent",
 
-            title:
-                "Swaga Rent - Rental Mobil Jabodetabek",
+        site: "@swagarent",
 
-            description:
-            SITE_DESCRIPTION,
+        images: [DEFAULT_OG_IMAGE],
+    },
 
-            locale:
-                "id_ID",
+    icons: {
+        icon: [
+            {
+                url: "/favicon.ico",
+            },
+        ],
 
-            countryName:
-                "Indonesia",
+        shortcut: [
+            {
+                url: "/favicon.ico",
+            },
+        ],
 
-            images: [
-                {
-                    url: DEFAULT_OG_IMAGE,
+        apple: [
+            {
+                url: "/apple-touch-icon.png",
+                sizes: "180x180",
+                type: "image/png",
+            },
+        ],
+    },
 
-                    width: 1200,
+    appleWebApp: {
+        title: SITE_NAME,
 
-                    height: 630,
+        statusBarStyle: "default",
 
-                    alt: "Swaga Rent - Rental Mobil Jabodetabek",
-                },
-            ],
-        },
+        capable: true,
+    },
 
-        twitter: {
-            card: "summary_large_image",
-
-            title:
-                "Swaga Rent - Rental Mobil Jabodetabek",
-
-            description:
-            SITE_DESCRIPTION,
-
-            creator:
-                "@swagarent",
-
-            site:
-                "@swagarent",
-
-            images: [
-                DEFAULT_OG_IMAGE,
-            ],
-        },
-
-        icons: {
-            icon: [
-                {
-                    url: "/favicon.ico",
-                },
-            ],
-
-            shortcut: [
-                {
-                    url: "/favicon.ico",
-                },
-            ],
-
-            apple: [
-                {
-                    url: "/apple-touch-icon.png",
-                    sizes:
-                        "180x180",
-                    type: "image/png",
-                },
-            ],
-        },
-
-        appleWebApp: {
-            title:
-            SITE_NAME,
-
-            statusBarStyle:
-                "default",
-
-            capable: true,
-        },
-
-        formatDetection: {
-            email: false,
-            address: false,
-            telephone: false,
-        },
-    };
+    formatDetection: {
+        email: false,
+        address: false,
+        telephone: false,
+    },
+};
 
 /* =========================================================
  SEO HELPERS
@@ -222,29 +184,19 @@ interface GenerateSeoParams {
  * =========================================================
  */
 
-export function generateSeo(
-    params?: GenerateSeoParams,
-): Metadata {
-    const title =
-        params?.title ??
-        "Swaga Rent";
+export function generateSeo(params?: GenerateSeoParams): Metadata {
+    const title = params?.title ?? "Swaga Rent";
 
-    const description =
-        params?.description ??
-        SITE_DESCRIPTION;
+    const description = params?.description ?? SITE_DESCRIPTION;
 
-    const path =
-        params?.path ?? "";
+    const path = params?.path ?? "";
 
-    const image =
-        params?.image ??
-        DEFAULT_OG_IMAGE;
+    const image = params?.image ?? DEFAULT_OG_IMAGE;
 
     const keywords = [
         ...(baseMetadata.keywords as string[]),
 
-        ...(params?.keywords ??
-            []),
+        ...(params?.keywords ?? []),
     ];
 
     const url = `${SITE_URL}${path}`;
@@ -257,8 +209,7 @@ export function generateSeo(
         keywords,
 
         alternates: {
-            canonical:
-            url,
+            canonical: url,
         },
 
         openGraph: {
@@ -270,8 +221,7 @@ export function generateSeo(
 
             type: "website",
 
-            siteName:
-            SITE_NAME,
+            siteName: SITE_NAME,
 
             images: [
                 {

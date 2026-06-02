@@ -3,79 +3,50 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
-
-import {
-    VehicleGalleryEntity,
-} from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
-
-import { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
-
-import {
-    CreateVehicleGalleryRequestDTO,
-} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
-
-import {
-    VehicleGalleryResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { CreateVehicleGalleryRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { VehicleGalleryResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import { VehicleGalleryEntity } from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
+import type { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
 
 export class CreateVehicleGalleryUseCase extends BaseUseCase<
     CreateVehicleGalleryRequestDTO,
     VehicleGalleryResponseDTO
 > {
-    constructor(
-        private readonly repository: VehicleRepositoryInterface,
-    ) {
+    constructor(private readonly repository: VehicleRepositoryInterface) {
         super();
     }
 
     protected async handle(
-        request: CreateVehicleGalleryRequestDTO,
+        request: CreateVehicleGalleryRequestDTO
     ): Promise<VehicleGalleryResponseDTO> {
-        const vehicle =
-            await this.repository.findById({
-                id: request.vehicleId,
-            });
+        const vehicle = await this.repository.findById({
+            id: request.vehicleId,
+        });
 
         if (!vehicle) {
-            throw new AppError(
-                "Vehicle not found",
-                404,
-            );
+            throw new AppError("Vehicle not found", 404);
         }
 
-        const gallery =
-            new VehicleGalleryEntity({
-                vehicleId:
-                request.vehicleId,
+        const gallery = new VehicleGalleryEntity({
+            vehicleId: request.vehicleId,
 
-                imageUrl:
-                request.imageUrl,
+            imageUrl: request.imageUrl,
 
-                sortOrder:
-                    request.sortOrder ??
-                    0,
-            });
+            sortOrder: request.sortOrder ?? 0,
+        });
 
-        const created =
-            await this.repository.createGallery(
-                {
-                    entity:
-                    gallery,
-                },
-            );
+        const created = await this.repository.createGallery({
+            entity: gallery,
+        });
 
         return {
             id: created.getId(),
 
-            vehicleId:
-                created.getVehicleId(),
+            vehicleId: created.getVehicleId(),
 
-            imageUrl:
-                created.getImageUrl(),
+            imageUrl: created.getImageUrl(),
 
-            sortOrder:
-                created.getSortOrder(),
+            sortOrder: created.getSortOrder(),
         };
     }
 }
-

@@ -1,7 +1,6 @@
 import Image from "next/image";
+import { useVehicleApi } from "@/modules/vehicle/presentation/hooks/useVehicleApi";
 import VehicleSearchForm from "@/sections/vehicle/molecules/VehicleSearchForm";
-import {useVehicleApi} from "@/modules/vehicle/presentation/hooks/useVehicleApi";
-
 
 // Komponen Banner Kendaraan
 export default function VehicleBanner() {
@@ -21,7 +20,7 @@ export default function VehicleBanner() {
             {/* Konten teks di atas gambar */}
             <div className="absolute inset-0 flex flex-col justify-center items-center text-white text-center px-4">
                 <div className="inline-block bg-green-100 text-green-900 px-4 py-1 rounded-md text-sm mb-4 font-semibold">
-                    Temukan mobil untuk disewakan  di area Anda
+                    Temukan mobil untuk disewakan di area Anda
                 </div>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-2">
                     Temukan Mobil yang Paling Cocok Untuk Anda

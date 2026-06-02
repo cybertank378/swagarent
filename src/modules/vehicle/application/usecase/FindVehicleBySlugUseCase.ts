@@ -1,216 +1,143 @@
 //Files: src/modules/vehicle/application/usecase/FindVehicleBySlugUseCase.ts
 
-import {BaseUseCase} from "@/core/base/BaseUseCase";
+import { BaseUseCase } from "@/core/base/BaseUseCase";
 
-import {AppError} from "@/core/errors/AppError";
-
-import {VehicleRepositoryInterface} from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
-
-import {FindVehicleBySlugRequestDTO,} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
-
-import {VehicleDetailResponseDTO,} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import { AppError } from "@/core/errors/AppError";
+import type { FindVehicleBySlugRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { VehicleDetailResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
 
 export class FindVehicleBySlugUseCase extends BaseUseCase<
     FindVehicleBySlugRequestDTO,
     VehicleDetailResponseDTO
 > {
-    constructor(
-        private readonly repository: VehicleRepositoryInterface,
-    ) {
+    constructor(private readonly repository: VehicleRepositoryInterface) {
         super();
     }
 
     protected async handle(
-        request: FindVehicleBySlugRequestDTO,
+        request: FindVehicleBySlugRequestDTO
     ): Promise<VehicleDetailResponseDTO> {
-        const vehicle =
-            await this.repository.findBySlug({
-                slug: request.slug,
-            });
+        const vehicle = await this.repository.findBySlug({
+            slug: request.slug,
+        });
 
         if (!vehicle) {
-            throw new AppError(
-                "Vehicle not found",
-                404,
-            );
+            throw new AppError("Vehicle not found", 404);
         }
 
-        const galleries =
-            await this.repository.findGalleryByVehicleId(
-                {
-                    vehicleId:
-                        vehicle.getId(),
-                },
-            );
+        const galleries = await this.repository.findGalleryByVehicleId({
+            vehicleId: vehicle.getId(),
+        });
 
-        const faqs =
-            await this.repository.findFaqByVehicleId(
-                {
-                    vehicleId:
-                        vehicle.getId(),
-                },
-            );
+        const faqs = await this.repository.findFaqByVehicleId({
+            vehicleId: vehicle.getId(),
+        });
 
-        const terms =
-            await this.repository.findTermByVehicleId(
-                {
-                    vehicleId:
-                        vehicle.getId(),
-                },
-            );
+        const terms = await this.repository.findTermByVehicleId({
+            vehicleId: vehicle.getId(),
+        });
 
-        const excluded =
-            await this.repository.findExcludedByVehicleId(
-                {
-                    vehicleId:
-                        vehicle.getId(),
-                },
-            );
+        const excluded = await this.repository.findExcludedByVehicleId({
+            vehicleId: vehicle.getId(),
+        });
 
         return {
             vehicle: {
                 id: vehicle.getId(),
 
-                name:
-                    vehicle.getName(),
+                name: vehicle.getName(),
 
-                slug:
-                    vehicle.getSlug(),
+                slug: vehicle.getSlug(),
 
-                subtitle:
-                    vehicle.getSubtitle(),
+                subtitle: vehicle.getSubtitle(),
 
-                type:
-                    vehicle.getType(),
+                type: vehicle.getType(),
 
-                location:
-                    vehicle.getLocation(),
+                location: vehicle.getLocation(),
 
-                fuel:
-                    vehicle.getFuel(),
+                fuel: vehicle.getFuel(),
 
-                transmission:
-                    vehicle.getTransmission(),
+                transmission: vehicle.getTransmission(),
 
-                seats:
-                    vehicle.getSeats(),
+                seats: vehicle.getSeats(),
 
-                pricePerDay:
-                    vehicle.getPricePerDay(),
+                pricePerDay: vehicle.getPricePerDay(),
 
-                imageBanner:
-                    vehicle.getImageBanner(),
+                imageBanner: vehicle.getImageBanner(),
 
-                mileage:
-                    vehicle.getMileage(),
+                mileage: vehicle.getMileage(),
 
-                overview:
-                    vehicle.getOverview(),
+                overview: vehicle.getOverview(),
 
-                status:
-                    vehicle.getStatus(),
+                status: vehicle.getStatus(),
 
-                isFeatured:
-                    vehicle.getIsFeatured(),
+                isFeatured: vehicle.getIsFeatured(),
 
-                isActive:
-                    vehicle.getIsActive(),
+                isActive: vehicle.getIsActive(),
 
-                createdAt:
-                    vehicle.getCreatedAt(),
+                createdAt: vehicle.getCreatedAt(),
 
-                updatedAt:
-                    vehicle.getUpdatedAt(),
+                updatedAt: vehicle.getUpdatedAt(),
             },
 
-            galleries:
-                galleries.map(
-                    (item) => ({
-                        id: item.getId(),
+            galleries: galleries.map((item) => ({
+                id: item.getId(),
 
-                        vehicleId:
-                            item.getVehicleId(),
+                vehicleId: item.getVehicleId(),
 
-                        imageUrl:
-                            item.getImageUrl(),
+                imageUrl: item.getImageUrl(),
 
-                        sortOrder:
-                            item.getSortOrder(),
+                sortOrder: item.getSortOrder(),
 
-                        createdAt:
-                            item.getCreatedAt(),
+                createdAt: item.getCreatedAt(),
 
-                        updatedAt:
-                            item.getUpdatedAt(),
-                    }),
-                ),
+                updatedAt: item.getUpdatedAt(),
+            })),
 
-            faqs: faqs.map(
-                (item) => ({
-                    id: item.getId(),
+            faqs: faqs.map((item) => ({
+                id: item.getId(),
 
-                    vehicleId:
-                        item.getVehicleId(),
+                vehicleId: item.getVehicleId(),
 
-                    question:
-                        item.getQuestion(),
+                question: item.getQuestion(),
 
-                    answer:
-                        item.getAnswer(),
+                answer: item.getAnswer(),
 
-                    sortOrder:
-                        item.getSortOrder(),
+                sortOrder: item.getSortOrder(),
 
-                    createdAt:
-                        item.getCreatedAt(),
+                createdAt: item.getCreatedAt(),
 
-                    updatedAt:
-                        item.getUpdatedAt(),
-                }),
-            ),
+                updatedAt: item.getUpdatedAt(),
+            })),
 
-            terms: terms.map(
-                (item) => ({
-                    id: item.getId(),
+            terms: terms.map((item) => ({
+                id: item.getId(),
 
-                    vehicleId:
-                        item.getVehicleId(),
+                vehicleId: item.getVehicleId(),
 
-                    content:
-                        item.getContent(),
+                content: item.getContent(),
 
-                    sortOrder:
-                        item.getSortOrder(),
+                sortOrder: item.getSortOrder(),
 
-                    createdAt:
-                        item.getCreatedAt(),
+                createdAt: item.getCreatedAt(),
 
-                    updatedAt:
-                        item.getUpdatedAt(),
-                }),
-            ),
+                updatedAt: item.getUpdatedAt(),
+            })),
 
-            excluded:
-                excluded.map(
-                    (item) => ({
-                        id: item.getId(),
+            excluded: excluded.map((item) => ({
+                id: item.getId(),
 
-                        vehicleId:
-                            item.getVehicleId(),
+                vehicleId: item.getVehicleId(),
 
-                        content:
-                            item.getContent(),
+                content: item.getContent(),
 
-                        sortOrder:
-                            item.getSortOrder(),
+                sortOrder: item.getSortOrder(),
 
-                        createdAt:
-                            item.getCreatedAt(),
+                createdAt: item.getCreatedAt(),
 
-                        updatedAt:
-                            item.getUpdatedAt(),
-                    }),
-                ),
+                updatedAt: item.getUpdatedAt(),
+            })),
         };
     }
 }

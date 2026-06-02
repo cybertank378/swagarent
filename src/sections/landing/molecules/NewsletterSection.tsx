@@ -2,9 +2,8 @@
 
 "use client";
 
-import Button from "@/shared/component/Button";
-
 import Heading from "@/sections/landing/atomic/Heading";
+import Button from "@/shared/component/Button";
 
 /* =========================================================
  COMPONENT
@@ -14,15 +13,13 @@ export default function NewsletterSection() {
     return (
         <section className="bg-white py-12">
             <div className="mx-auto max-w-4xl rounded bg-[#DDF5FA] px-6 py-12 text-center">
-                <Heading
-                    level={2}
-                    className="mb-2 text-lg font-semibold uppercase text-gray-700"
-                >
+                <Heading level={2} className="mb-2 text-lg font-semibold uppercase text-gray-700">
                     Berlangganan Berita
                 </Heading>
 
                 <p className="mb-6 text-sm text-gray-500">
-                    Dapatkan informasi terbaru dari kami kapan saja dan di mana saja langsung ke email Anda.
+                    Dapatkan informasi terbaru dari kami kapan saja dan di mana saja langsung ke
+                    email Anda.
                 </p>
 
                 <form className="mx-auto flex max-w-md flex-col items-center justify-center sm:flex-row">

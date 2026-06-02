@@ -2,25 +2,21 @@
 import "dotenv/config";
 
 import { PrismaPg } from "@prisma/adapter-pg";
-
+import { PrismaClient } from "@/generated/prisma";
 import { getCurrentUser } from "@/libs/requestContext";
-import {PrismaClient} from "@/generated/prisma";
 
 /* =========================================================
  DATABASE
  ========================================================= */
 
 const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL!,
+    connectionString: process.env.DATABASE_URL!,
 });
 
 const basePrisma = new PrismaClient({
-  adapter,
+    adapter,
 
-  log:
-    process.env.NODE_ENV === "development"
-      ? ["query", "error", "warn"]
-      : ["error"],
+    log: process.env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
 });
 
 /* =========================================================
@@ -36,19 +32,19 @@ type Where = Record<string, unknown>;
  ========================================================= */
 
 function ensureWhere(args: Args): Where {
-  if (!args.where || typeof args.where !== "object") {
-    args.where = {};
-  }
+    if (!args.where || typeof args.where !== "object") {
+        args.where = {};
+    }
 
-  return args.where as Where;
+    return args.where as Where;
 }
 
 function ensureData(args: Args): Record<string, unknown> {
-  if (!args.data || typeof args.data !== "object") {
-    args.data = {};
-  }
+    if (!args.data || typeof args.data !== "object") {
+        args.data = {};
+    }
 
-  return args.data as Record<string, unknown>;
+    return args.data as Record<string, unknown>;
 }
 
 /* =========================================================
@@ -56,11 +52,11 @@ function ensureData(args: Args): Record<string, unknown> {
  ========================================================= */
 
 function applySoftDelete(args: Args) {
-  const where = ensureWhere(args);
+    const where = ensureWhere(args);
 
-  if (!("deletedAt" in where)) {
-    where.deletedAt = null;
-  }
+    if (!("deletedAt" in where)) {
+        where.deletedAt = null;
+    }
 }
 
 /* =========================================================
@@ -68,19 +64,19 @@ function applySoftDelete(args: Args) {
  ========================================================= */
 
 function injectAudit(action: "create" | "update", args: Args) {
-  const user = getCurrentUser();
+    const user = getCurrentUser();
 
-  const userId = user?.sub ?? null;
+    const userId = user?.sub ?? null;
 
-  const data = ensureData(args);
+    const data = ensureData(args);
 
-  if (action === "create" && "createdBy" in data) {
-    data.createdBy = userId;
-  }
+    if (action === "create" && "createdBy" in data) {
+        data.createdBy = userId;
+    }
 
-  if (action === "update" && "updatedBy" in data) {
-    data.updatedBy = userId;
-  }
+    if (action === "update" && "updatedBy" in data) {
+        data.updatedBy = userId;
+    }
 }
 
 /* =========================================================
@@ -88,61 +84,61 @@ function injectAudit(action: "create" | "update", args: Args) {
  ========================================================= */
 
 const prismaExtended = basePrisma.$extends({
-  query: {
-    $allModels: {
-      async findMany({ args, query }) {
-        applySoftDelete(args as Args);
+    query: {
+        $allModels: {
+            async findMany({ args, query }) {
+                applySoftDelete(args as Args);
 
-        return query(args);
-      },
-
-      async findFirst({ args, query }) {
-        applySoftDelete(args as Args);
-
-        return query(args);
-      },
-
-      async findUnique({ args, query }) {
-        return query(args);
-      },
-
-      async create({ args, query }) {
-        injectAudit("create", args as Args);
-
-        return query(args);
-      },
-
-      async update({ args, query }) {
-        injectAudit("update", args as Args);
-
-        return query(args);
-      },
-
-      async delete({ model, args }) {
-        const user = getCurrentUser();
-
-        const userId = user?.sub ?? null;
-
-        return basePrisma.$transaction(async (tx) => {
-          const key = model.charAt(0).toLowerCase() + model.slice(1);
-
-          const delegate = (tx as Record<string, unknown>)[key] as {
-            update: (args: Args) => Promise<unknown>;
-          };
-
-          return delegate.update({
-            ...(args as object),
-
-            data: {
-              deletedAt: new Date(),
-
-              deletedBy: userId,
+                return query(args);
             },
-          });
-        });
-      },
+
+            async findFirst({ args, query }) {
+                applySoftDelete(args as Args);
+
+                return query(args);
+            },
+
+            async findUnique({ args, query }) {
+                return query(args);
+            },
+
+            async create({ args, query }) {
+                injectAudit("create", args as Args);
+
+                return query(args);
+            },
+
+            async update({ args, query }) {
+                injectAudit("update", args as Args);
+
+                return query(args);
+            },
+
+            async delete({ model, args }) {
+                const user = getCurrentUser();
+
+                const userId = user?.sub ?? null;
+
+                return basePrisma.$transaction(async (tx) => {
+                    const key = model.charAt(0).toLowerCase() + model.slice(1);
+
+                    const delegate = (tx as Record<string, unknown>)[key] as {
+                        update: (args: Args) => Promise<unknown>;
+                    };
+
+                    return delegate.update({
+                        ...(args as object),
+
+                        data: {
+                            deletedAt: new Date(),
+
+                            deletedBy: userId,
+                        },
+                    });
+                });
+            },
+        },
     },
-  },
 });
 
 /* =========================================================
@@ -152,13 +148,13 @@ const prismaExtended = basePrisma.$extends({
 type ExtendedPrismaClient = typeof prismaExtended;
 
 const globalForPrisma = globalThis as {
-  prisma?: ExtendedPrismaClient;
+    prisma?: ExtendedPrismaClient;
 };
 
 export const prisma = globalForPrisma.prisma ?? prismaExtended;
 
 if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+    globalForPrisma.prisma = prisma;
 }
 
 export default prisma;

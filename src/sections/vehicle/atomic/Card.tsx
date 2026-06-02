@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
 import Image from "next/image";
-import { MouseEvent } from "react";
-import { FaMapMarkerAlt, FaCogs, FaGasPump, FaUsers, FaPhone, FaSuitcase } from "react-icons/fa";
-import Button from '@/sections/vehicle/atomic/Button';
+import type { MouseEvent } from "react";
+import { FaCogs, FaGasPump, FaMapMarkerAlt, FaPhone, FaSuitcase, FaUsers } from "react-icons/fa";
+import Button from "@/sections/vehicle/atomic/Button";
 
 interface Vehicle {
     slug?: string;
@@ -60,9 +60,7 @@ export default function Card({ vehicle, onBookNow }: Props) {
 
             {/* 🔽 Info kendaraan */}
             <div className="p-4">
-                <h3 className="text-base font-semibold text-neutral-900 mb-1">
-                    {vehicle.name}
-                </h3>
+                <h3 className="text-base font-semibold text-neutral-900 mb-1">{vehicle.name}</h3>
                 <p className="text-xs text-neutral-500 flex items-center mb-3">
                     <FaMapMarkerAlt className="mr-1" /> {vehicle.location}
                 </p>
@@ -78,11 +76,15 @@ export default function Card({ vehicle, onBookNow }: Props) {
                     </div>
                     <div className="flex items-center gap-1">
                         <FaUsers className="text-sm" />
-                        <span><strong>{passenger}</strong> seats</span>
+                        <span>
+                            <strong>{passenger}</strong> seats
+                        </span>
                     </div>
                     <div className="flex items-center gap-1">
                         <FaSuitcase className="text-sm" />
-                        <span><strong>{bagasi}</strong> bagasi</span>
+                        <span>
+                            <strong>{bagasi}</strong> bagasi
+                        </span>
                     </div>
                 </div>
 
@@ -90,8 +92,8 @@ export default function Card({ vehicle, onBookNow }: Props) {
                     <div className="text-xs text-neutral-500">
                         From{" "}
                         <span className="text-[18px] font-bold text-neutral-800 leading-none block">
-              {vehicle.price}
-            </span>
+                            {vehicle.price}
+                        </span>
                     </div>
                     <Button
                         className="bg-blue-500 text-white text-xs rounded-lg px-4 py-2 hover:bg-blue-600 font-medium flex items-center gap-1"

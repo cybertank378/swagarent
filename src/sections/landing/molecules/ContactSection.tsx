@@ -4,11 +4,7 @@
 
 import Link from "next/link";
 
-import {
-    FaEnvelope,
-    FaMapMarkerAlt,
-    FaPhone,
-} from "react-icons/fa";
+import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 
 import Heading from "@/sections/landing/atomic/Heading";
 
@@ -27,32 +23,26 @@ export default function ContactSection() {
                         Hubungi Kami
                     </p>
 
-                    <Heading
-                        level={2}
-                        className="text-left"
-                    >
+                    <Heading level={2} className="text-left">
                         Informasi Kontak
                     </Heading>
 
                     <p className="max-w-md text-gray-500">
-                        Jika Anda memerlukan konsultasi dengan kami, silakan kirim pesan atau hubungi kami. Kami akan merespons secepat mungkin.
+                        Jika Anda memerlukan konsultasi dengan kami, silakan kirim pesan atau
+                        hubungi kami. Kami akan merespons secepat mungkin.
                     </p>
 
                     <div className="space-y-4">
                         <div className="flex items-center space-x-3 text-gray-600">
                             <FaEnvelope className="text-blue-600" />
 
-                            <span>
-                                costumerservice@tara.com
-                            </span>
+                            <span>costumerservice@tara.com</span>
                         </div>
 
                         <div className="flex items-center space-x-3 text-gray-600">
                             <FaPhone className="text-blue-600" />
 
-                            <span>
-                                +62 852-8102-9678
-                            </span>
+                            <span>+62 852-8102-9678</span>
                         </div>
 
                         <div className="flex items-start space-x-3 text-gray-600">
@@ -67,12 +57,7 @@ export default function ContactSection() {
                     </div>
 
                     <Link href="/contact">
-                        <Button
-                            variant="filled"
-                            color="primary"
-                            size="md"
-                            className="mt-6"
-                        >
+                        <Button variant="filled" color="primary" size="md" className="mt-6">
                             Lihat Lokasi Kantor
                         </Button>
                     </Link>

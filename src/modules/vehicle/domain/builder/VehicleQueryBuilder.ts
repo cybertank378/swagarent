@@ -1,6 +1,6 @@
 //Files: src/modules/vehicle/domain/builder/VehicleQueryBuilder.ts
 
-import { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma";
 
 /* =========================================================
  VEHICLE
@@ -179,45 +179,37 @@ export class VehicleQueryBuilder {
 
     static vehicleDetailSelect() {
         return {
-            ...this.vehicleSelect(),
+            ...VehicleQueryBuilder.vehicleSelect(),
 
             galleries: {
-                select:
-                    this.gallerySelect(),
+                select: VehicleQueryBuilder.gallerySelect(),
 
                 orderBy: {
-                    sortOrder:
-                        "asc",
+                    sortOrder: "asc",
                 },
             },
 
             faqs: {
-                select:
-                    this.faqSelect(),
+                select: VehicleQueryBuilder.faqSelect(),
 
                 orderBy: {
-                    sortOrder:
-                        "asc",
+                    sortOrder: "asc",
                 },
             },
 
             terms: {
-                select:
-                    this.termSelect(),
+                select: VehicleQueryBuilder.termSelect(),
 
                 orderBy: {
-                    sortOrder:
-                        "asc",
+                    sortOrder: "asc",
                 },
             },
 
             excluded: {
-                select:
-                    this.excludedSelect(),
+                select: VehicleQueryBuilder.excludedSelect(),
 
                 orderBy: {
-                    sortOrder:
-                        "asc",
+                    sortOrder: "asc",
                 },
             },
         } satisfies Prisma.VehicleSelect;
@@ -228,44 +220,26 @@ export class VehicleQueryBuilder {
  PAYLOAD TYPES
  ========================================================= */
 
-export type VehiclePayload =
-    Prisma.VehicleGetPayload<{
-        select: ReturnType<
-            typeof VehicleQueryBuilder.vehicleSelect
-        >;
-    }>;
+export type VehiclePayload = Prisma.VehicleGetPayload<{
+    select: ReturnType<typeof VehicleQueryBuilder.vehicleSelect>;
+}>;
 
-export type VehicleGalleryPayload =
-    Prisma.VehicleGalleryGetPayload<{
-        select: ReturnType<
-            typeof VehicleQueryBuilder.gallerySelect
-        >;
-    }>;
+export type VehicleGalleryPayload = Prisma.VehicleGalleryGetPayload<{
+    select: ReturnType<typeof VehicleQueryBuilder.gallerySelect>;
+}>;
 
-export type VehicleFaqPayload =
-    Prisma.VehicleFaqGetPayload<{
-        select: ReturnType<
-            typeof VehicleQueryBuilder.faqSelect
-        >;
-    }>;
+export type VehicleFaqPayload = Prisma.VehicleFaqGetPayload<{
+    select: ReturnType<typeof VehicleQueryBuilder.faqSelect>;
+}>;
 
-export type VehicleTermPayload =
-    Prisma.VehicleTermGetPayload<{
-        select: ReturnType<
-            typeof VehicleQueryBuilder.termSelect
-        >;
-    }>;
+export type VehicleTermPayload = Prisma.VehicleTermGetPayload<{
+    select: ReturnType<typeof VehicleQueryBuilder.termSelect>;
+}>;
 
-export type VehicleExcludedPayload =
-    Prisma.VehicleExcludedGetPayload<{
-        select: ReturnType<
-            typeof VehicleQueryBuilder.excludedSelect
-        >;
-    }>;
+export type VehicleExcludedPayload = Prisma.VehicleExcludedGetPayload<{
+    select: ReturnType<typeof VehicleQueryBuilder.excludedSelect>;
+}>;
 
-export type VehicleDetailPayload =
-    Prisma.VehicleGetPayload<{
-        select: ReturnType<
-            typeof VehicleQueryBuilder.vehicleDetailSelect
-        >;
-    }>;
+export type VehicleDetailPayload = Prisma.VehicleGetPayload<{
+    select: ReturnType<typeof VehicleQueryBuilder.vehicleDetailSelect>;
+}>;

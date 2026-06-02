@@ -2,68 +2,48 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
-
-import { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
-
-import { HashInterface } from "@/modules/auth/domain/interfaces/HashInterfaces";
-
-import {
-  ResetPasswordRequestDTO,
-} from "@/modules/auth/domain/dto/AuthRequestDTO";
-
-import {
-  ResetPasswordResponseDTO,
-} from "@/modules/auth/domain/dto/AuthResponseDTO";
+import type { ResetPasswordRequestDTO } from "@/modules/auth/domain/dto/AuthRequestDTO";
+import type { ResetPasswordResponseDTO } from "@/modules/auth/domain/dto/AuthResponseDTO";
+import type { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
+import type { HashInterface } from "@/modules/auth/domain/interfaces/HashInterfaces";
 
 export class ResetPasswordUseCase extends BaseUseCase<
     ResetPasswordRequestDTO,
     ResetPasswordResponseDTO
 > {
-  constructor(
-      private readonly repo: AuthRepositoryInterface,
+    constructor(
+        private readonly repo: AuthRepositoryInterface,
 
-      private readonly hashService: HashInterface,
-  ) {
-    super();
-  }
-
-  protected async handle(
-      request: ResetPasswordRequestDTO,
-  ): Promise<ResetPasswordResponseDTO> {
-    const user =
-        await this.repo.findByResetToken({
-          token: request.token,
-        });
-
-    if (!user) {
-      throw new AppError(
-          "Token reset password tidak valid",
-          400,
-          "INVALID_RESET_TOKEN",
-      );
+        private readonly hashService: HashInterface
+    ) {
+        super();
     }
 
-    const hashedPassword =
-        await this.hashService.hash(
-            request.password,
-        );
+    protected async handle(request: ResetPasswordRequestDTO): Promise<ResetPasswordResponseDTO> {
+        const user = await this.repo.findByResetToken({
+            token: request.token,
+        });
 
-    await this.repo.updatePassword({
-      userId: user.getId(),
+        if (!user) {
+            throw new AppError("Token reset password tidak valid", 400, "INVALID_RESET_TOKEN");
+        }
 
-      password:
-      hashedPassword,
-    });
+        const hashedPassword = await this.hashService.hash(request.password);
 
-    await this.repo.clearResetToken({
-      userId: user.getId(),
-    });
+        await this.repo.updatePassword({
+            userId: user.getId(),
 
-    return {
-      success: true,
+            password: hashedPassword,
+        });
 
-      message:
-          "Password berhasil direset",
-    };
-  }
+        await this.repo.clearResetToken({
+            userId: user.getId(),
+        });
+
+        return {
+            success: true,
+
+            message: "Password berhasil direset",
+        };
+    }
 }

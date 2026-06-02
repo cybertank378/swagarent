@@ -1,10 +1,9 @@
 //Files: src/modules/auth/domain/entity/VerificationRequestEntity.ts
 import { BaseEntity } from "@/core/base/BaseEntity";
 
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
-export interface VerificationRequestEntityProps
-    extends BaseEntityProps {
+export interface VerificationRequestEntityProps extends BaseEntityProps {
     identifier: string;
     token: string;
     expires: Date;
@@ -17,19 +16,14 @@ export class VerificationRequestEntity extends BaseEntity {
 
     private expires: Date;
 
-    constructor(
-        props: VerificationRequestEntityProps
-    ) {
+    constructor(props: VerificationRequestEntityProps) {
         super(props);
 
-        this.identifier =
-            props.identifier;
+        this.identifier = props.identifier;
 
-        this.token =
-            props.token;
+        this.token = props.token;
 
-        this.expires =
-            props.expires;
+        this.expires = props.expires;
     }
 
     getIdentifier(): string {

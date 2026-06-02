@@ -6,7 +6,5 @@ import ContactPage from "@/sections/contact/pages/ContactPage";
 ========================================================= */
 
 export default function Page() {
-    return (
-        <ContactPage />
-    );
+    return <ContactPage />;
 }

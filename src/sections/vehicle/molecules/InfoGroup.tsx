@@ -1,4 +1,4 @@
-import { FaMapMarkerAlt, FaCogs, FaGasPump, FaUsers, FaSuitcase } from "react-icons/fa";
+import { FaCogs, FaGasPump, FaMapMarkerAlt, FaSuitcase, FaUsers } from "react-icons/fa";
 
 interface Props {
     transmission: string;

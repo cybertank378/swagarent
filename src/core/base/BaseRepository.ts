@@ -2,30 +2,14 @@
 
 // src/core/base/BaseRepository.ts
 
-export interface BaseRepository<
-    TEntity,
-    TFindByIdDTO,
-    TCreateDTO,
-    TUpdateDTO,
-    TDeleteDTO,
-> {
-  findById(
-      dto: TFindByIdDTO
-  ): Promise<TEntity | null>;
+export interface BaseRepository<TEntity, TFindByIdDTO, TCreateDTO, TUpdateDTO, TDeleteDTO> {
+    findById(dto: TFindByIdDTO): Promise<TEntity | null>;
 
-  findAll(): Promise<
-      ReadonlyArray<TEntity>
-  >;
+    findAll(): Promise<ReadonlyArray<TEntity>>;
 
-  create(
-      dto: TCreateDTO
-  ): Promise<TEntity>;
+    create(dto: TCreateDTO): Promise<TEntity>;
 
-  update(
-      dto: TUpdateDTO
-  ): Promise<TEntity>;
+    update(dto: TUpdateDTO): Promise<TEntity>;
 
-  delete(
-      dto: TDeleteDTO
-  ): Promise<void>;
+    delete(dto: TDeleteDTO): Promise<void>;
 }

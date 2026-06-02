@@ -1,5 +1,5 @@
 //File: src/shared/ui/component/BackToTop.tsxa
-'use client';
+"use client";
 import { useEffect, useState } from "react";
 
 interface BackToTopProps {
@@ -23,7 +23,7 @@ export default function BackToTop({ target }: BackToTopProps) {
         if (el) {
             window.scrollTo({
                 top: el.getBoundingClientRect().top + window.scrollY,
-                behavior: 'smooth'
+                behavior: "smooth",
             });
         }
     };
@@ -44,6 +44,5 @@ export default function BackToTop({ target }: BackToTopProps) {
                 <path d="M256 64c-6.1 0-12.3 2.3-17 7l-176 176c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0L232 145.9V456c0 13.3 10.7 24 24 24s24-10.7 24-24V145.9l135.1 135.1c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-176-176c-4.7-4.7-10.9-7-17-7z" />
             </svg>
         </button>
-
     ) : null;
 }

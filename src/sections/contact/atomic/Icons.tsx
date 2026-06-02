@@ -10,4 +10,3 @@ interface IconProps {
 export default function Icons({ src, alt, size = 24 }: IconProps) {
     return <Image src={src} alt={alt} width={size} height={size} />;
 }
-

@@ -7,11 +7,9 @@ import classNames from "classnames";
  * the design in the end.
  */
 export const Container = ({
-                              children,
-                              className,
-                          }: {
+    children,
+    className,
+}: {
     children: React.ReactNode;
     className?: string;
 }) => <div className={classNames("flex flex-col", className)}>{children}</div>;
-
-

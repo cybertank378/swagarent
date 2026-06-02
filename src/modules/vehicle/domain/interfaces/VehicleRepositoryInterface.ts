@@ -1,6 +1,6 @@
 //Files: src/modules/vehicle/domain/interfaces/VehicleRepositoryInterface.ts
 
-import {
+import type {
     RepositoryCreateVehicleExcludedRequestDTO,
     RepositoryCreateVehicleFaqRequestDTO,
     RepositoryCreateVehicleGalleryRequestDTO,
@@ -23,126 +23,81 @@ import {
     RepositoryUpdateVehicleTermRequestDTO,
 } from "@/modules/vehicle/domain/dto/VehicleRepositoryRequestDTO";
 
-import { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
+import type { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
+import type { VehicleExcludedEntity } from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
 
-import { VehicleGalleryEntity } from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
-
-import { VehicleFaqEntity } from "@/modules/vehicle/domain/entity/VehicleFaqEntity";
-
-import { VehicleTermEntity } from "@/modules/vehicle/domain/entity/VehicleTermEntity";
-
-import { VehicleExcludedEntity } from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
+import type { VehicleFaqEntity } from "@/modules/vehicle/domain/entity/VehicleFaqEntity";
+import type { VehicleGalleryEntity } from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
+import type { VehicleTermEntity } from "@/modules/vehicle/domain/entity/VehicleTermEntity";
 
 export interface VehicleRepositoryInterface {
     /* =====================================================
      VEHICLE
     ===================================================== */
 
-    findAll(): Promise<
-        ReadonlyArray<VehicleEntity>
-    >;
+    findAll(): Promise<ReadonlyArray<VehicleEntity>>;
 
-    findById(
-        dto: RepositoryFindVehicleByIdRequestDTO,
-    ): Promise<VehicleEntity | null>;
+    findById(dto: RepositoryFindVehicleByIdRequestDTO): Promise<VehicleEntity | null>;
 
-    findBySlug(
-        dto: RepositoryFindVehicleBySlugRequestDTO,
-    ): Promise<VehicleEntity | null>;
+    findBySlug(dto: RepositoryFindVehicleBySlugRequestDTO): Promise<VehicleEntity | null>;
 
-    createVehicle(
-        dto: RepositoryCreateVehicleRequestDTO,
-    ): Promise<VehicleEntity>;
+    createVehicle(dto: RepositoryCreateVehicleRequestDTO): Promise<VehicleEntity>;
 
-    updateVehicle(
-        dto: RepositoryUpdateVehicleRequestDTO,
-    ): Promise<VehicleEntity>;
+    updateVehicle(dto: RepositoryUpdateVehicleRequestDTO): Promise<VehicleEntity>;
 
-    deleteVehicle(
-        dto: RepositoryDeleteVehicleRequestDTO,
-    ): Promise<void>;
+    deleteVehicle(dto: RepositoryDeleteVehicleRequestDTO): Promise<void>;
 
     /* =====================================================
      GALLERY
     ===================================================== */
 
-    createGallery(
-        dto: RepositoryCreateVehicleGalleryRequestDTO,
-    ): Promise<VehicleGalleryEntity>;
+    createGallery(dto: RepositoryCreateVehicleGalleryRequestDTO): Promise<VehicleGalleryEntity>;
 
-    deleteGallery(
-        dto: RepositoryDeleteVehicleGalleryRequestDTO,
-    ): Promise<void>;
+    deleteGallery(dto: RepositoryDeleteVehicleGalleryRequestDTO): Promise<void>;
 
     findGalleryByVehicleId(
-        dto: RepositoryFindVehicleGalleryRequestDTO,
-    ): Promise<
-        ReadonlyArray<VehicleGalleryEntity>
-    >;
+        dto: RepositoryFindVehicleGalleryRequestDTO
+    ): Promise<ReadonlyArray<VehicleGalleryEntity>>;
 
     /* =====================================================
      FAQ
     ===================================================== */
 
-    createFaq(
-        dto: RepositoryCreateVehicleFaqRequestDTO,
-    ): Promise<VehicleFaqEntity>;
+    createFaq(dto: RepositoryCreateVehicleFaqRequestDTO): Promise<VehicleFaqEntity>;
 
-    updateFaq(
-        dto: RepositoryUpdateVehicleFaqRequestDTO,
-    ): Promise<VehicleFaqEntity>;
+    updateFaq(dto: RepositoryUpdateVehicleFaqRequestDTO): Promise<VehicleFaqEntity>;
 
-    deleteFaq(
-        dto: RepositoryDeleteVehicleFaqRequestDTO,
-    ): Promise<void>;
+    deleteFaq(dto: RepositoryDeleteVehicleFaqRequestDTO): Promise<void>;
 
     findFaqByVehicleId(
-        dto: RepositoryFindVehicleFaqRequestDTO,
-    ): Promise<
-        ReadonlyArray<VehicleFaqEntity>
-    >;
+        dto: RepositoryFindVehicleFaqRequestDTO
+    ): Promise<ReadonlyArray<VehicleFaqEntity>>;
 
     /* =====================================================
      TERM
     ===================================================== */
 
-    createTerm(
-        dto: RepositoryCreateVehicleTermRequestDTO,
-    ): Promise<VehicleTermEntity>;
+    createTerm(dto: RepositoryCreateVehicleTermRequestDTO): Promise<VehicleTermEntity>;
 
-    updateTerm(
-        dto: RepositoryUpdateVehicleTermRequestDTO,
-    ): Promise<VehicleTermEntity>;
+    updateTerm(dto: RepositoryUpdateVehicleTermRequestDTO): Promise<VehicleTermEntity>;
 
-    deleteTerm(
-        dto: RepositoryDeleteVehicleTermRequestDTO,
-    ): Promise<void>;
+    deleteTerm(dto: RepositoryDeleteVehicleTermRequestDTO): Promise<void>;
 
     findTermByVehicleId(
-        dto: RepositoryFindVehicleTermRequestDTO,
-    ): Promise<
-        ReadonlyArray<VehicleTermEntity>
-    >;
+        dto: RepositoryFindVehicleTermRequestDTO
+    ): Promise<ReadonlyArray<VehicleTermEntity>>;
 
     /* =====================================================
      EXCLUDED
     ===================================================== */
 
-    createExcluded(
-        dto: RepositoryCreateVehicleExcludedRequestDTO,
-    ): Promise<VehicleExcludedEntity>;
+    createExcluded(dto: RepositoryCreateVehicleExcludedRequestDTO): Promise<VehicleExcludedEntity>;
 
-    updateExcluded(
-        dto: RepositoryUpdateVehicleExcludedRequestDTO,
-    ): Promise<VehicleExcludedEntity>;
+    updateExcluded(dto: RepositoryUpdateVehicleExcludedRequestDTO): Promise<VehicleExcludedEntity>;
 
-    deleteExcluded(
-        dto: RepositoryDeleteVehicleExcludedRequestDTO,
-    ): Promise<void>;
+    deleteExcluded(dto: RepositoryDeleteVehicleExcludedRequestDTO): Promise<void>;
 
     findExcludedByVehicleId(
-        dto: RepositoryFindVehicleExcludedRequestDTO,
-    ): Promise<
-        ReadonlyArray<VehicleExcludedEntity>
-    >;
+        dto: RepositoryFindVehicleExcludedRequestDTO
+    ): Promise<ReadonlyArray<VehicleExcludedEntity>>;
 }

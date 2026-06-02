@@ -1,35 +1,35 @@
 //Files: src/modules/vehicle/domain/interfaces/VehicleInterface.ts
 
-import { Result } from "@/core/base/Result";
+import type { Result } from "@/core/base/Result";
 
-import {
+import type {
+    CreateVehicleExcludedRequestDTO,
     CreateVehicleFaqRequestDTO,
     CreateVehicleGalleryRequestDTO,
     CreateVehicleRequestDTO,
     CreateVehicleTermRequestDTO,
-    CreateVehicleExcludedRequestDTO,
+    DeleteVehicleExcludedRequestDTO,
     DeleteVehicleFaqRequestDTO,
     DeleteVehicleGalleryRequestDTO,
     DeleteVehicleRequestDTO,
     DeleteVehicleTermRequestDTO,
-    DeleteVehicleExcludedRequestDTO,
     FindVehicleByIdRequestDTO,
     FindVehicleBySlugRequestDTO,
+    UpdateVehicleExcludedRequestDTO,
     UpdateVehicleFaqRequestDTO,
     UpdateVehicleFeaturedRequestDTO,
     UpdateVehicleRequestDTO,
     UpdateVehicleStatusRequestDTO,
     UpdateVehicleTermRequestDTO,
-    UpdateVehicleExcludedRequestDTO,
     UploadVehicleBannerRequestDTO,
     UploadVehicleGalleryRequestDTO,
 } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
 
-import {
+import type {
     CreateVehicleResponseDTO,
     DeleteVehicleResponseDTO,
-    UploadVehicleImageResponseDTO,
     UpdateVehicleResponseDTO,
+    UploadVehicleImageResponseDTO,
     VehicleDetailResponseDTO,
     VehicleExcludedResponseDTO,
     VehicleFaqResponseDTO,
@@ -43,145 +43,73 @@ export interface VehicleInterface {
      VEHICLE
     ===================================================== */
 
-    findAll(): Promise<
-        Result<
-            ReadonlyArray<VehicleResponseDTO>
-        >
-    >;
+    findAll(): Promise<Result<ReadonlyArray<VehicleResponseDTO>>>;
 
-    findById(
-        dto: FindVehicleByIdRequestDTO,
-    ): Promise<
-        Result<
-            VehicleDetailResponseDTO | null
-        >
-    >;
+    findById(dto: FindVehicleByIdRequestDTO): Promise<Result<VehicleDetailResponseDTO | null>>;
 
-    findBySlug(
-        dto: FindVehicleBySlugRequestDTO,
-    ): Promise<
-        Result<
-            VehicleDetailResponseDTO | null
-        >
-    >;
+    findBySlug(dto: FindVehicleBySlugRequestDTO): Promise<Result<VehicleDetailResponseDTO | null>>;
 
-    createVehicle(
-        dto: CreateVehicleRequestDTO,
-    ): Promise<
-        Result<CreateVehicleResponseDTO>
-    >;
+    createVehicle(dto: CreateVehicleRequestDTO): Promise<Result<CreateVehicleResponseDTO>>;
 
-    updateVehicle(
-        dto: UpdateVehicleRequestDTO,
-    ): Promise<
-        Result<UpdateVehicleResponseDTO>
-    >;
+    updateVehicle(dto: UpdateVehicleRequestDTO): Promise<Result<UpdateVehicleResponseDTO>>;
 
-    deleteVehicle(
-        dto: DeleteVehicleRequestDTO,
-    ): Promise<
-        Result<DeleteVehicleResponseDTO>
-    >;
+    deleteVehicle(dto: DeleteVehicleRequestDTO): Promise<Result<DeleteVehicleResponseDTO>>;
 
-    updateStatus(
-        dto: UpdateVehicleStatusRequestDTO,
-    ): Promise<
-        Result<UpdateVehicleResponseDTO>
-    >;
+    updateStatus(dto: UpdateVehicleStatusRequestDTO): Promise<Result<UpdateVehicleResponseDTO>>;
 
-    updateFeatured(
-        dto: UpdateVehicleFeaturedRequestDTO,
-    ): Promise<
-        Result<UpdateVehicleResponseDTO>
-    >;
+    updateFeatured(dto: UpdateVehicleFeaturedRequestDTO): Promise<Result<UpdateVehicleResponseDTO>>;
 
     /* =====================================================
      GALLERY
     ===================================================== */
 
-    createGallery(
-        dto: CreateVehicleGalleryRequestDTO,
-    ): Promise<
-        Result<VehicleGalleryResponseDTO>
-    >;
+    createGallery(dto: CreateVehicleGalleryRequestDTO): Promise<Result<VehicleGalleryResponseDTO>>;
 
-    deleteGallery(
-        dto: DeleteVehicleGalleryRequestDTO,
-    ): Promise<Result<void>>;
+    deleteGallery(dto: DeleteVehicleGalleryRequestDTO): Promise<Result<void>>;
 
     /* =====================================================
      FAQ
     ===================================================== */
 
-    createFaq(
-        dto: CreateVehicleFaqRequestDTO,
-    ): Promise<
-        Result<VehicleFaqResponseDTO>
-    >;
+    createFaq(dto: CreateVehicleFaqRequestDTO): Promise<Result<VehicleFaqResponseDTO>>;
 
-    updateFaq(
-        dto: UpdateVehicleFaqRequestDTO,
-    ): Promise<
-        Result<VehicleFaqResponseDTO>
-    >;
+    updateFaq(dto: UpdateVehicleFaqRequestDTO): Promise<Result<VehicleFaqResponseDTO>>;
 
-    deleteFaq(
-        dto: DeleteVehicleFaqRequestDTO,
-    ): Promise<Result<void>>;
+    deleteFaq(dto: DeleteVehicleFaqRequestDTO): Promise<Result<void>>;
 
     /* =====================================================
      TERM
     ===================================================== */
 
-    createTerm(
-        dto: CreateVehicleTermRequestDTO,
-    ): Promise<
-        Result<VehicleTermResponseDTO>
-    >;
+    createTerm(dto: CreateVehicleTermRequestDTO): Promise<Result<VehicleTermResponseDTO>>;
 
-    updateTerm(
-        dto: UpdateVehicleTermRequestDTO,
-    ): Promise<
-        Result<VehicleTermResponseDTO>
-    >;
+    updateTerm(dto: UpdateVehicleTermRequestDTO): Promise<Result<VehicleTermResponseDTO>>;
 
-    deleteTerm(
-        dto: DeleteVehicleTermRequestDTO,
-    ): Promise<Result<void>>;
+    deleteTerm(dto: DeleteVehicleTermRequestDTO): Promise<Result<void>>;
 
     /* =====================================================
      EXCLUDED
     ===================================================== */
 
     createExcluded(
-        dto: CreateVehicleExcludedRequestDTO,
-    ): Promise<
-        Result<VehicleExcludedResponseDTO>
-    >;
+        dto: CreateVehicleExcludedRequestDTO
+    ): Promise<Result<VehicleExcludedResponseDTO>>;
 
     updateExcluded(
-        dto: UpdateVehicleExcludedRequestDTO,
-    ): Promise<
-        Result<VehicleExcludedResponseDTO>
-    >;
+        dto: UpdateVehicleExcludedRequestDTO
+    ): Promise<Result<VehicleExcludedResponseDTO>>;
 
-    deleteExcluded(
-        dto: DeleteVehicleExcludedRequestDTO,
-    ): Promise<Result<void>>;
+    deleteExcluded(dto: DeleteVehicleExcludedRequestDTO): Promise<Result<void>>;
 
     /* =====================================================
      UPLOAD
     ===================================================== */
 
     uploadBanner(
-        dto: UploadVehicleBannerRequestDTO,
-    ): Promise<
-        Result<UploadVehicleImageResponseDTO>
-    >;
+        dto: UploadVehicleBannerRequestDTO
+    ): Promise<Result<UploadVehicleImageResponseDTO>>;
 
     uploadGallery(
-        dto: UploadVehicleGalleryRequestDTO,
-    ): Promise<
-        Result<UploadVehicleImageResponseDTO>
-    >;
+        dto: UploadVehicleGalleryRequestDTO
+    ): Promise<Result<UploadVehicleImageResponseDTO>>;
 }

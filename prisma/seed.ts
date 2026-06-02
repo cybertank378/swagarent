@@ -1,9 +1,8 @@
 import "dotenv/config";
 
-import { PrismaClient } from "@/generated/prisma";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-
+import { PrismaClient } from "@/generated/prisma";
 
 import { vehicleSeeder } from "./seeders/vehicle.seeder";
 
@@ -18,7 +17,6 @@ const pool = new Pool({
 const prisma = new PrismaClient({
     adapter: new PrismaPg(pool),
 });
-
 
 async function main() {
     console.log("🌱 Seeding...");

@@ -1,31 +1,17 @@
 //Files: src/shared/storage/application/usecase/UploadFileUseCase.ts
 
-import {BaseUseCase} from "@/core/base/BaseUseCase";
+import { BaseUseCase } from "@/core/base/BaseUseCase";
+import type { UploadFileRequestDTO } from "@/shared/storage/dto/UploadRequestDTO";
+import type { UploadFileResponseDTO } from "@/shared/storage/dto/UploadResponseDTO";
+import type { StorageInterface } from "@/shared/storage/interfaces/StorageInterface";
 
-import {StorageInterface} from "@/shared/storage/interfaces/StorageInterface";
-
-import {UploadFileRequestDTO,} from "@/shared/storage/dto/UploadRequestDTO";
-
-import {UploadFileResponseDTO,} from "@/shared/storage/dto/UploadResponseDTO";
-
-export class UploadFileUseCase extends BaseUseCase<
-    UploadFileRequestDTO,
-    UploadFileResponseDTO
-> {
-    constructor(
-        private readonly storage: StorageInterface,
-    ) {
+export class UploadFileUseCase extends BaseUseCase<UploadFileRequestDTO, UploadFileResponseDTO> {
+    constructor(private readonly storage: StorageInterface) {
         super();
     }
 
-    protected async handle(
-        request: UploadFileRequestDTO,
-    ): Promise<UploadFileResponseDTO> {
-        const url =
-            await this.storage.upload(
-                request.file,
-                request.folder,
-            );
+    protected async handle(request: UploadFileRequestDTO): Promise<UploadFileResponseDTO> {
+        const url = await this.storage.upload(request.file, request.folder);
 
         return {
             url,

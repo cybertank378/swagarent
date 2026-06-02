@@ -2,77 +2,49 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
+import type { CurrentUserRequestDTO } from "@/modules/auth/domain/dto/AuthRequestDTO";
+import type { CurrentUserResponseDTO } from "@/modules/auth/domain/dto/AuthResponseDTO";
+import type { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
+import type { JwtInterface } from "@/modules/auth/domain/interfaces/JwtInterfaces";
 
-import { JwtInterface } from "@/modules/auth/domain/interfaces/JwtInterfaces";
+export class CurrentUserUseCase extends BaseUseCase<CurrentUserRequestDTO, CurrentUserResponseDTO> {
+    constructor(
+        private readonly jwtService: JwtInterface,
 
-import { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
-
-import {
-  CurrentUserRequestDTO,
-} from "@/modules/auth/domain/dto/AuthRequestDTO";
-
-import {
-  CurrentUserResponseDTO,
-} from "@/modules/auth/domain/dto/AuthResponseDTO";
-
-export class CurrentUserUseCase extends BaseUseCase<
-    CurrentUserRequestDTO,
-    CurrentUserResponseDTO
-> {
-  constructor(
-      private readonly jwtService: JwtInterface,
-
-      private readonly repo: AuthRepositoryInterface,
-  ) {
-    super();
-  }
-
-  protected async handle(
-      request: CurrentUserRequestDTO,
-  ): Promise<CurrentUserResponseDTO> {
-    const decoded =
-        await this.jwtService.verifyAccessToken(
-            request.accessToken,
-        );
-
-    const user =
-        await this.repo.findById({
-          id: decoded.payload.sub,
-        });
-
-    if (!user) {
-      throw new AppError(
-          "User tidak ditemukan",
-          404,
-          "USER_NOT_FOUND",
-      );
+        private readonly repo: AuthRepositoryInterface
+    ) {
+        super();
     }
 
-    return {
-      user: {
-        id: user.getId(),
+    protected async handle(request: CurrentUserRequestDTO): Promise<CurrentUserResponseDTO> {
+        const decoded = await this.jwtService.verifyAccessToken(request.accessToken);
 
-        name:
-            user.getName(),
+        const user = await this.repo.findById({
+            id: decoded.payload.sub,
+        });
 
-        email:
-            user.getEmail(),
+        if (!user) {
+            throw new AppError("User tidak ditemukan", 404, "USER_NOT_FOUND");
+        }
 
-        role:
-            user.getRole(),
+        return {
+            user: {
+                id: user.getId(),
 
-        image:
-            user.getImage(),
+                name: user.getName(),
 
-        emailVerified:
-            user.getEmailVerified(),
+                email: user.getEmail(),
 
-        createdAt:
-            user.getCreatedAt(),
+                role: user.getRole(),
 
-        updatedAt:
-            user.getUpdatedAt(),
-      },
-    };
-  }
+                image: user.getImage(),
+
+                emailVerified: user.getEmailVerified(),
+
+                createdAt: user.getCreatedAt(),
+
+                updatedAt: user.getUpdatedAt(),
+            },
+        };
+    }
 }

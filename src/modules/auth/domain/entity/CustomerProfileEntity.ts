@@ -2,14 +2,13 @@
 
 import { BaseEntity } from "@/core/base/BaseEntity";
 
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
 /* =========================================================
  CUSTOMER PROFILE ENTITY
  ========================================================= */
 
-export interface CustomerProfileEntityProps
-    extends BaseEntityProps {
+export interface CustomerProfileEntityProps extends BaseEntityProps {
     userId: string;
 
     identityType?: string | null;
@@ -44,41 +43,24 @@ export class CustomerProfileEntity extends BaseEntity {
 
     private rentalAgreementNumber?: string | null;
 
-    constructor(
-        props: CustomerProfileEntityProps,
-    ) {
+    constructor(props: CustomerProfileEntityProps) {
         super(props);
 
-        this.userId =
-            props.userId;
+        this.userId = props.userId;
 
-        this.identityType =
-            props.identityType ??
-            null;
+        this.identityType = props.identityType ?? null;
 
-        this.identityNumber =
-            props.identityNumber ??
-            null;
+        this.identityNumber = props.identityNumber ?? null;
 
-        this.photoUrl =
-            props.photoUrl ??
-            null;
+        this.photoUrl = props.photoUrl ?? null;
 
-        this.phoneNumber =
-            props.phoneNumber ??
-            null;
+        this.phoneNumber = props.phoneNumber ?? null;
 
-        this.emergencyContact =
-            props.emergencyContact ??
-            null;
+        this.emergencyContact = props.emergencyContact ?? null;
 
-        this.guarantor =
-            props.guarantor ??
-            null;
+        this.guarantor = props.guarantor ?? null;
 
-        this.rentalAgreementNumber =
-            props.rentalAgreementNumber ??
-            null;
+        this.rentalAgreementNumber = props.rentalAgreementNumber ?? null;
     }
 
     /* =====================================================
@@ -89,52 +71,31 @@ export class CustomerProfileEntity extends BaseEntity {
         return this.userId;
     }
 
-    getIdentityType():
-        | string
-        | null
-        | undefined {
+    getIdentityType(): string | null | undefined {
         return this.identityType;
     }
 
-    getIdentityNumber():
-        | string
-        | null
-        | undefined {
+    getIdentityNumber(): string | null | undefined {
         return this.identityNumber;
     }
 
-    getPhotoUrl():
-        | string
-        | null
-        | undefined {
+    getPhotoUrl(): string | null | undefined {
         return this.photoUrl;
     }
 
-    getPhoneNumber():
-        | string
-        | null
-        | undefined {
+    getPhoneNumber(): string | null | undefined {
         return this.phoneNumber;
     }
 
-    getEmergencyContact():
-        | string
-        | null
-        | undefined {
+    getEmergencyContact(): string | null | undefined {
         return this.emergencyContact;
     }
 
-    getGuarantor():
-        | string
-        | null
-        | undefined {
+    getGuarantor(): string | null | undefined {
         return this.guarantor;
     }
 
-    getRentalAgreementNumber():
-        | string
-        | null
-        | undefined {
+    getRentalAgreementNumber(): string | null | undefined {
         return this.rentalAgreementNumber;
     }
 
@@ -142,47 +103,28 @@ export class CustomerProfileEntity extends BaseEntity {
      METHODS
     ===================================================== */
 
-    updateIdentity(
-        type?: string | null,
-        number?: string | null,
-    ): void {
-        this.identityType =
-            type ?? null;
+    updateIdentity(type?: string | null, number?: string | null): void {
+        this.identityType = type ?? null;
 
-        this.identityNumber =
-            number ?? null;
+        this.identityNumber = number ?? null;
     }
 
-    updateContact(
-        phone?: string | null,
-        emergency?: string | null,
-    ): void {
-        this.phoneNumber =
-            phone ?? null;
+    updateContact(phone?: string | null, emergency?: string | null): void {
+        this.phoneNumber = phone ?? null;
 
-        this.emergencyContact =
-            emergency ?? null;
+        this.emergencyContact = emergency ?? null;
     }
 
-    updatePhoto(
-        photoUrl?: string | null,
-    ): void {
-        this.photoUrl =
-            photoUrl ?? null;
+    updatePhoto(photoUrl?: string | null): void {
+        this.photoUrl = photoUrl ?? null;
     }
 
-    updateGuarantor(
-        guarantor?: string | null,
-    ): void {
-        this.guarantor =
-            guarantor ?? null;
+    updateGuarantor(guarantor?: string | null): void {
+        this.guarantor = guarantor ?? null;
     }
 
-    updateRentalAgreement(
-        number?: string | null,
-    ): void {
-        this.rentalAgreementNumber =
-            number ?? null;
+    updateRentalAgreement(number?: string | null): void {
+        this.rentalAgreementNumber = number ?? null;
     }
 
     /* =====================================================
@@ -193,38 +135,27 @@ export class CustomerProfileEntity extends BaseEntity {
         return {
             id: this.getId(),
 
-            userId:
-            this.userId,
+            userId: this.userId,
 
-            identityType:
-            this.identityType,
+            identityType: this.identityType,
 
-            identityNumber:
-            this.identityNumber,
+            identityNumber: this.identityNumber,
 
-            photoUrl:
-            this.photoUrl,
+            photoUrl: this.photoUrl,
 
-            phoneNumber:
-            this.phoneNumber,
+            phoneNumber: this.phoneNumber,
 
-            emergencyContact:
-            this.emergencyContact,
+            emergencyContact: this.emergencyContact,
 
-            guarantor:
-            this.guarantor,
+            guarantor: this.guarantor,
 
-            rentalAgreementNumber:
-            this.rentalAgreementNumber,
+            rentalAgreementNumber: this.rentalAgreementNumber,
 
-            createdAt:
-                this.getCreatedAt(),
+            createdAt: this.getCreatedAt(),
 
-            updatedAt:
-                this.getUpdatedAt(),
+            updatedAt: this.getUpdatedAt(),
 
-            deletedAt:
-                this.getDeletedAt(),
+            deletedAt: this.getDeletedAt(),
         };
     }
 }

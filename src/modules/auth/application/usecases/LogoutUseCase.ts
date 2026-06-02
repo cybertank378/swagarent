@@ -1,57 +1,38 @@
 //Files: src/modules/auth/application/usecases/LogoutUseCase.ts
 import { BaseUseCase } from "@/core/base/BaseUseCase";
+import type { LogoutRequestDTO } from "@/modules/auth/domain/dto/AuthRequestDTO";
+import type { LogoutResponseDTO } from "@/modules/auth/domain/dto/AuthResponseDTO";
+import type { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
+import type { CookieInterface } from "@/modules/auth/domain/interfaces/CookieInterfaces";
 
-import { CookieInterface } from "@/modules/auth/domain/interfaces/CookieInterfaces";
+export class LogoutUseCase extends BaseUseCase<LogoutRequestDTO, LogoutResponseDTO> {
+    constructor(
+        private readonly repo: AuthRepositoryInterface,
 
-import { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
-
-import {
-  LogoutRequestDTO,
-} from "@/modules/auth/domain/dto/AuthRequestDTO";
-
-import {
-  LogoutResponseDTO,
-} from "@/modules/auth/domain/dto/AuthResponseDTO";
-
-export class LogoutUseCase extends BaseUseCase<
-    LogoutRequestDTO,
-    LogoutResponseDTO
-> {
-  constructor(
-      private readonly repo: AuthRepositoryInterface,
-
-      private readonly cookieService: CookieInterface,
-  ) {
-    super();
-  }
-
-  protected async handle(
-      request: LogoutRequestDTO,
-  ): Promise<LogoutResponseDTO> {
-    if (request.sessionToken) {
-      const session =
-          await this.repo.findSessionByToken({
-            token:
-            request.sessionToken,
-          });
-
-      if (session) {
-        await this.repo.revokeSession({
-          sessionId:
-              session.getId(),
-        });
-      }
+        private readonly cookieService: CookieInterface
+    ) {
+        super();
     }
 
-    await this.cookieService.delete(
-        "refresh_token",
-    );
+    protected async handle(request: LogoutRequestDTO): Promise<LogoutResponseDTO> {
+        if (request.sessionToken) {
+            const session = await this.repo.findSessionByToken({
+                token: request.sessionToken,
+            });
 
-    return {
-      success: true,
+            if (session) {
+                await this.repo.revokeSession({
+                    sessionId: session.getId(),
+                });
+            }
+        }
 
-      message:
-          "Logout berhasil",
-    };
-  }
+        await this.cookieService.delete("refresh_token");
+
+        return {
+            success: true,
+
+            message: "Logout berhasil",
+        };
+    }
 }

@@ -6,128 +6,81 @@ import { BaseUseCase } from "@/core/base/BaseUseCase";
 import { AppError } from "@/core/errors/AppError";
 
 import { Role } from "@/libs/enums";
-
-import { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
-
-import { HashInterface } from "@/modules/auth/domain/interfaces/HashInterfaces";
-
-import { MailInterface } from "@/modules/auth/domain/interfaces/MailInterfaces";
-
-import {
-    RegisterRequestDTO,
-} from "@/modules/auth/domain/dto/AuthRequestDTO";
-
-import {
-    RegisterResponseDTO,
-} from "@/modules/auth/domain/dto/AuthResponseDTO";
-
+import type { RegisterRequestDTO } from "@/modules/auth/domain/dto/AuthRequestDTO";
+import type { RegisterResponseDTO } from "@/modules/auth/domain/dto/AuthResponseDTO";
 import { UserEntity } from "@/modules/auth/domain/entity/UserEntity";
+import type { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
+import type { HashInterface } from "@/modules/auth/domain/interfaces/HashInterfaces";
+import type { MailInterface } from "@/modules/auth/domain/interfaces/MailInterfaces";
 
-export class RegisterUseCase extends BaseUseCase<
-    RegisterRequestDTO,
-    RegisterResponseDTO
-> {
+export class RegisterUseCase extends BaseUseCase<RegisterRequestDTO, RegisterResponseDTO> {
     constructor(
         private readonly repo: AuthRepositoryInterface,
 
         private readonly hashService: HashInterface,
 
-        private readonly mailService: MailInterface,
+        private readonly mailService: MailInterface
     ) {
         super();
     }
 
-    protected async handle(
-        request: RegisterRequestDTO,
-    ): Promise<RegisterResponseDTO> {
-        const existingUser =
-            await this.repo.findByEmail({
-                email: request.email,
-            });
+    protected async handle(request: RegisterRequestDTO): Promise<RegisterResponseDTO> {
+        const existingUser = await this.repo.findByEmail({
+            email: request.email,
+        });
 
         if (existingUser) {
-            throw new AppError(
-                "Email sudah digunakan",
-                409,
-                "EMAIL_ALREADY_EXISTS",
-            );
+            throw new AppError("Email sudah digunakan", 409, "EMAIL_ALREADY_EXISTS");
         }
 
-        const hashedPassword =
-            await this.hashService.hash(
-                request.password,
-            );
+        const hashedPassword = await this.hashService.hash(request.password);
 
-        const verifyToken =
-            randomUUID();
+        const verifyToken = randomUUID();
 
-        const user =
-            new UserEntity({
-                name: request.name,
+        const user = new UserEntity({
+            name: request.name,
 
-                email: request.email,
+            email: request.email,
 
-                password:
-                hashedPassword,
+            password: hashedPassword,
 
-                role: Role.CUSTOMER,
+            role: Role.CUSTOMER,
 
-                verifyToken,
+            verifyToken,
 
-                verifyTokenExpires:
-                    new Date(
-                        Date.now() +
-                        1000 *
-                        60 *
-                        60 *
-                        24,
-                    ),
-            });
+            verifyTokenExpires: new Date(Date.now() + 1000 * 60 * 60 * 24),
+        });
 
-        const createdUser =
-            await this.repo.createUser({
-                entity: user,
-            });
+        const createdUser = await this.repo.createUser({
+            entity: user,
+        });
 
-        await this.mailService.sendVerificationMail(
-            {
-                email:
-                    createdUser.getEmail(),
+        await this.mailService.sendVerificationMail({
+            email: createdUser.getEmail(),
 
-                token:
-                verifyToken,
-            },
-        );
+            token: verifyToken,
+        });
 
         return {
             user: {
-                id:
-                    createdUser.getId(),
+                id: createdUser.getId(),
 
-                name:
-                    createdUser.getName(),
+                name: createdUser.getName(),
 
-                email:
-                    createdUser.getEmail(),
+                email: createdUser.getEmail(),
 
-                role:
-                    createdUser.getRole(),
+                role: createdUser.getRole(),
 
-                image:
-                    createdUser.getImage(),
+                image: createdUser.getImage(),
 
-                emailVerified:
-                    createdUser.getEmailVerified(),
+                emailVerified: createdUser.getEmailVerified(),
 
-                createdAt:
-                    createdUser.getCreatedAt(),
+                createdAt: createdUser.getCreatedAt(),
 
-                updatedAt:
-                    createdUser.getUpdatedAt(),
+                updatedAt: createdUser.getUpdatedAt(),
             },
 
-            message:
-                "Registrasi berhasil",
+            message: "Registrasi berhasil",
         };
     }
 }

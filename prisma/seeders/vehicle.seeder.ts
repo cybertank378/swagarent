@@ -1,13 +1,12 @@
+import fs from "fs";
+import path from "path";
 import {
     FuelType,
-    PrismaClient,
+    type PrismaClient,
     TransmissionType,
     VehicleStatus,
     VehicleType,
 } from "@/generated/prisma";
-
-import fs from "fs";
-import path from "path";
 
 interface VehicleJson {
     slug: string;
@@ -29,8 +28,7 @@ interface VehicleJson {
     }[];
 }
 
-const parsePrice = (price: string) =>
-    Number(price.replace(/[^\d]/g, ""));
+const parsePrice = (price: string) => Number(price.replace(/[^\d]/g, ""));
 
 const fuelMap: Record<string, FuelType> = {
     BENSIN: FuelType.BENSIN,
@@ -38,41 +36,27 @@ const fuelMap: Record<string, FuelType> = {
     HYBRID: FuelType.HYBRID,
 };
 
-const transmissionMap: Record<
-    string,
-    TransmissionType
-> = {
+const transmissionMap: Record<string, TransmissionType> = {
     MANUAL: TransmissionType.MANUAL,
     AUTOMATIC: TransmissionType.AUTOMATIC,
 };
 
-export async function vehicleSeeder(
-    prisma: PrismaClient,
-) {
+export async function vehicleSeeder(prisma: PrismaClient) {
     console.log("🚗 Vehicle seeder...");
 
-    const filePath = path.join(
-        process.cwd(),
-        "prisma/data/vehicle.json",
-    );
+    const filePath = path.join(process.cwd(), "prisma/data/vehicle.json");
 
-    const vehicles: VehicleJson[] =
-        JSON.parse(
-            fs.readFileSync(filePath, "utf-8"),
-        );
+    const vehicles: VehicleJson[] = JSON.parse(fs.readFileSync(filePath, "utf-8"));
 
     for (const vehicle of vehicles) {
-        const exists =
-            await prisma.vehicle.findUnique({
-                where: {
-                    slug: vehicle.slug,
-                },
-            });
+        const exists = await prisma.vehicle.findUnique({
+            where: {
+                slug: vehicle.slug,
+            },
+        });
 
         if (exists) {
-            console.log(
-                `⚠️ ${vehicle.slug} exists`,
-            );
+            console.log(`⚠️ ${vehicle.slug} exists`);
 
             continue;
         }
@@ -87,71 +71,51 @@ export async function vehicleSeeder(
 
                 location: vehicle.location,
 
-                fuel:
-                    fuelMap[
-                        vehicle.fuel.toUpperCase()
-                        ],
+                fuel: fuelMap[vehicle.fuel.toUpperCase()],
 
-                transmission:
-                    transmissionMap[
-                        vehicle.transmission.toUpperCase()
-                        ],
+                transmission: transmissionMap[vehicle.transmission.toUpperCase()],
 
                 seats: vehicle.seats,
 
-                pricePerDay: parsePrice(
-                    vehicle.price,
-                ),
+                pricePerDay: parsePrice(vehicle.price),
 
-                imageBanner:
-                vehicle.imageBanner,
+                imageBanner: vehicle.imageBanner,
 
                 overview: vehicle.overview,
 
-                status:
-                VehicleStatus.AVAILABLE,
+                status: VehicleStatus.AVAILABLE,
 
                 galleries: {
-                    create: vehicle.gallery.map(
-                        (imageUrl, index) => ({
-                            imageUrl,
-                            sortOrder: index + 1,
-                        }),
-                    ),
+                    create: vehicle.gallery.map((imageUrl, index) => ({
+                        imageUrl,
+                        sortOrder: index + 1,
+                    })),
                 },
 
                 terms: {
-                    create: vehicle.terms.map(
-                        (content, index) => ({
-                            content,
-                            sortOrder: index + 1,
-                        }),
-                    ),
+                    create: vehicle.terms.map((content, index) => ({
+                        content,
+                        sortOrder: index + 1,
+                    })),
                 },
 
                 excluded: {
-                    create: vehicle.excluded.map(
-                        (content, index) => ({
-                            content,
-                            sortOrder: index + 1,
-                        }),
-                    ),
+                    create: vehicle.excluded.map((content, index) => ({
+                        content,
+                        sortOrder: index + 1,
+                    })),
                 },
 
                 faqs: {
-                    create: vehicle.faq.map(
-                        (faq, index) => ({
-                            question: faq.question,
-                            answer: faq.answer,
-                            sortOrder: index + 1,
-                        }),
-                    ),
+                    create: vehicle.faq.map((faq, index) => ({
+                        question: faq.question,
+                        answer: faq.answer,
+                        sortOrder: index + 1,
+                    })),
                 },
             },
         });
 
-        console.log(
-            `✅ ${vehicle.name}`,
-        );
+        console.log(`✅ ${vehicle.name}`);
     }
 }

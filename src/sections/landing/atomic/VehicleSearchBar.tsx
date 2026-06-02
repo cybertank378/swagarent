@@ -1,5 +1,5 @@
 // File: shared/ui/component/VehicleSearchBar.tsx
-'use client';
+"use client";
 
 import { FiSearch } from "react-icons/fi";
 

@@ -5,169 +5,112 @@ import slugify from "slugify";
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
+import { VehicleStatus } from "@/libs/enums";
 
-import { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
+import type { CreateVehicleRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
 
-import {
-    CreateVehicleRequestDTO,
-} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { CreateVehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 
-import {
-    CreateVehicleResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
-
-import {
-    VehicleEntity,
-} from "@/modules/vehicle/domain/entity/VehicleEntity";
-import {VehicleStatus} from "@/libs/enums";
+import { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
+import type { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
 
 export class CreateVehicleUseCase extends BaseUseCase<
     CreateVehicleRequestDTO,
     CreateVehicleResponseDTO
 > {
-    constructor(
-        private readonly repository: VehicleRepositoryInterface,
-    ) {
+    constructor(private readonly repository: VehicleRepositoryInterface) {
         super();
     }
 
-    protected async handle(
-        request: CreateVehicleRequestDTO,
-    ): Promise<CreateVehicleResponseDTO> {
-        const slug =
-            slugify(
-                request.name,
-                {
-                    lower: true,
-                    strict: true,
-                },
-            );
+    protected async handle(request: CreateVehicleRequestDTO): Promise<CreateVehicleResponseDTO> {
+        const slug = slugify(request.name, {
+            lower: true,
+            strict: true,
+        });
 
-        const existing =
-            await this.repository.findBySlug({
-                slug,
-            });
+        const existing = await this.repository.findBySlug({
+            slug,
+        });
 
         if (existing) {
-            throw new AppError(
-                "Vehicle already exists",
-                409,
-            );
+            throw new AppError("Vehicle already exists", 409);
         }
 
-        const vehicle =
-            new VehicleEntity({
-                name: request.name,
+        const vehicle = new VehicleEntity({
+            name: request.name,
 
-                slug,
+            slug,
 
-                subtitle:
-                request.subtitle,
+            subtitle: request.subtitle,
 
-                type:
-                request.type,
+            type: request.type,
 
-                location:
-                request.location,
+            location: request.location,
 
-                fuel:
-                request.fuel,
+            fuel: request.fuel,
 
-                transmission:
-                request.transmission,
+            transmission: request.transmission,
 
-                seats:
-                request.seats,
+            seats: request.seats,
 
-                pricePerDay:
-                request.pricePerDay,
+            pricePerDay: request.pricePerDay,
 
-                imageBanner:
-                request.imageBanner,
+            imageBanner: request.imageBanner,
 
-                mileage:
-                request.mileage,
+            mileage: request.mileage,
 
-                overview:
-                request.overview,
+            overview: request.overview,
 
-                status:
-                    request.status ??
-                    VehicleStatus.AVAILABLE,
+            status: request.status ?? VehicleStatus.AVAILABLE,
 
-                isFeatured:
-                    request.isFeatured ??
-                    false,
+            isFeatured: request.isFeatured ?? false,
 
-                isActive:
-                    request.isActive ??
-                    true,
-            });
+            isActive: request.isActive ?? true,
+        });
 
-        const created =
-            await this.repository.createVehicle({
-                entity:
-                vehicle,
-            });
+        const created = await this.repository.createVehicle({
+            entity: vehicle,
+        });
 
         return {
-            message:
-                "Vehicle created successfully",
+            message: "Vehicle created successfully",
 
             vehicle: {
-                id:
-                    created.getId(),
+                id: created.getId(),
 
-                name:
-                    created.getName(),
+                name: created.getName(),
 
-                slug:
-                    created.getSlug(),
+                slug: created.getSlug(),
 
-                subtitle:
-                    created.getSubtitle(),
+                subtitle: created.getSubtitle(),
 
-                type:
-                    created.getType(),
+                type: created.getType(),
 
-                location:
-                    created.getLocation(),
+                location: created.getLocation(),
 
-                fuel:
-                    created.getFuel(),
+                fuel: created.getFuel(),
 
-                transmission:
-                    created.getTransmission(),
+                transmission: created.getTransmission(),
 
-                seats:
-                    created.getSeats(),
+                seats: created.getSeats(),
 
-                pricePerDay:
-                    created.getPricePerDay(),
+                pricePerDay: created.getPricePerDay(),
 
-                imageBanner:
-                    created.getImageBanner(),
+                imageBanner: created.getImageBanner(),
 
-                mileage:
-                    created.getMileage(),
+                mileage: created.getMileage(),
 
-                overview:
-                    created.getOverview(),
+                overview: created.getOverview(),
 
-                status:
-                    created.getStatus(),
+                status: created.getStatus(),
 
-                isFeatured:
-                    created.getIsFeatured(),
+                isFeatured: created.getIsFeatured(),
 
-                isActive:
-                    created.getIsActive(),
+                isActive: created.getIsActive(),
 
-                createdAt:
-                    created.getCreatedAt(),
+                createdAt: created.getCreatedAt(),
 
-                updatedAt:
-                    created.getUpdatedAt(),
+                updatedAt: created.getUpdatedAt(),
             },
         };
     }

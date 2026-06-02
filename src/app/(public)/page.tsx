@@ -6,7 +6,5 @@ import LandingPage from "@/sections/landing/pages/LandingPage";
 ========================================================= */
 
 export default function HomePage() {
-    return (
-        <LandingPage />
-    );
+    return <LandingPage />;
 }

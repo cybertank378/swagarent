@@ -1,7 +1,7 @@
-export function formatCurrency(amount: number, locale = 'id-ID', currency = 'IDR'): string {
+export function formatCurrency(amount: number, locale = "id-ID", currency = "IDR"): string {
     return new Intl.NumberFormat(locale, {
-        style: 'currency',
+        style: "currency",
         currency,
         minimumFractionDigits: 0,
-    }).format(amount)
+    }).format(amount);
 }

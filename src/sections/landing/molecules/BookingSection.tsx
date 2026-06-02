@@ -2,65 +2,37 @@
 
 "use client";
 
-import React, {
-    useState,
-} from "react";
+import type React from "react";
+import { useState } from "react";
 
-import {
-    FaClock,
-    FaMapMarkerAlt,
-} from "react-icons/fa";
-
+import { FaClock, FaMapMarkerAlt } from "react-icons/fa";
+import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
 import Button from "@/shared/component/Button";
 
-import {
-    sendWhatsAppMessage,
-} from "@/libs/utils/sendWhatsAppMessage";
-
 export default function BookingSection() {
-    const [
-        activeTab,
-        setActiveTab,
-    ] = useState(
-        "Supir Pribadi",
-    );
+    const [activeTab, setActiveTab] = useState("Supir Pribadi");
 
-    const [
-        pickup,
-        setPickup,
-    ] = useState("");
+    const [pickup, setPickup] = useState("");
 
-    const [
-        dropoff,
-        setDropoff,
-    ] = useState("");
+    const [dropoff, setDropoff] = useState("");
 
-    const [
-        estimate,
-        setEstimate,
-    ] = useState("");
+    const [estimate, setEstimate] = useState("");
 
     const tabs = [
         {
-            key:
-                "Supir Pribadi",
+            key: "Supir Pribadi",
 
-            label:
-                "Supir Pribadi",
+            label: "Supir Pribadi",
         },
 
         {
-            key:
-                "Perjalanan Jauh",
+            key: "Perjalanan Jauh",
 
-            label:
-                "Perjalanan Jauh",
+            label: "Perjalanan Jauh",
         },
     ];
 
-    const handleSubmit = (
-        e: React.FormEvent,
-    ) => {
+    const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
         const message = `
@@ -76,18 +48,14 @@ Berikut detailnya:
 Mohon informasi ketersediaannya ya, terima kasih!
 `;
 
-        sendWhatsAppMessage(
-            message,
-        );
+        sendWhatsAppMessage(message);
     };
 
     return (
         <section className="bg-gray-200 py-3">
             <div className="mx-auto max-w-5xl rounded-lg bg-blue-50 p-6 shadow-md">
                 <form
-                    onSubmit={
-                        handleSubmit
-                    }
+                    onSubmit={handleSubmit}
                     className="rounded-lg border border-blue-500 bg-white"
                 >
                     {/* =====================================
@@ -95,33 +63,20 @@ Mohon informasi ketersediaannya ya, terima kasih!
                     ===================================== */}
 
                     <div className="flex border-b border-gray-200">
-                        {tabs.map(
-                            (
-                                tab,
-                            ) => (
-                                <button
-                                    key={
-                                        tab.key
-                                    }
-                                    onClick={() =>
-                                        setActiveTab(
-                                            tab.key,
-                                        )
-                                    }
-                                    type="button"
-                                    className={`px-4 py-2 text-sm font-medium ${
-                                        activeTab ===
-                                        tab.key
-                                            ? "border-b-2 border-blue-600 text-blue-600"
-                                            : "text-gray-500 hover:text-blue-600"
-                                    }`}
-                                >
-                                    {
-                                        tab.label
-                                    }
-                                </button>
-                            ),
-                        )}
+                        {tabs.map((tab) => (
+                            <button
+                                key={tab.key}
+                                onClick={() => setActiveTab(tab.key)}
+                                type="button"
+                                className={`px-4 py-2 text-sm font-medium ${
+                                    activeTab === tab.key
+                                        ? "border-b-2 border-blue-600 text-blue-600"
+                                        : "text-gray-500 hover:text-blue-600"
+                                }`}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
                     </div>
 
                     {/* =====================================
@@ -140,16 +95,8 @@ Mohon informasi ketersediaannya ya, terima kasih!
                                 <input
                                     type="text"
                                     placeholder="Masukkan lokasi penjemputan"
-                                    value={
-                                        pickup
-                                    }
-                                    onChange={(
-                                        e,
-                                    ) =>
-                                        setPickup(
-                                            e.target.value,
-                                        )
-                                    }
+                                    value={pickup}
+                                    onChange={(e) => setPickup(e.target.value)}
                                     className="w-full rounded border border-gray-300 px-2 py-1 text-sm placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 />
                             </div>
@@ -166,16 +113,8 @@ Mohon informasi ketersediaannya ya, terima kasih!
                                 <input
                                     type="text"
                                     placeholder="Masukkan lokasi tujuan"
-                                    value={
-                                        dropoff
-                                    }
-                                    onChange={(
-                                        e,
-                                    ) =>
-                                        setDropoff(
-                                            e.target.value,
-                                        )
-                                    }
+                                    value={dropoff}
+                                    onChange={(e) => setDropoff(e.target.value)}
                                     className="w-full rounded border border-gray-300 px-2 py-1 text-sm placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 />
                             </div>
@@ -192,16 +131,8 @@ Mohon informasi ketersediaannya ya, terima kasih!
                                 <input
                                     type="text"
                                     placeholder="Contoh: 2 jam"
-                                    value={
-                                        estimate
-                                    }
-                                    onChange={(
-                                        e,
-                                    ) =>
-                                        setEstimate(
-                                            e.target.value,
-                                        )
-                                    }
+                                    value={estimate}
+                                    onChange={(e) => setEstimate(e.target.value)}
                                     className="w-full rounded border border-gray-300 px-2 py-1 text-sm placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 />
                             </div>

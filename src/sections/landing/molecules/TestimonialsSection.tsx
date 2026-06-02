@@ -3,24 +3,11 @@
 "use client";
 
 import Image from "next/image";
-
+import { FaQuoteLeft, FaStar } from "react-icons/fa";
+import { Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
 import Heading from "@/sections/landing/atomic/Heading";
-
 import Card from "@/shared/component/Card";
-
-import {
-    FaQuoteLeft,
-    FaStar,
-} from "react-icons/fa";
-
-import {
-    Swiper,
-    SwiperSlide,
-} from "swiper/react";
-
-import {
-    Autoplay,
-} from "swiper/modules";
 
 /* =========================================================
  TESTIMONIALS
@@ -37,8 +24,7 @@ const testimonials = [
         message:
             "Pelayanannya sangat memuaskan. Proses sewa mobil cepat dan mudah, kendaraan bersih serta dalam kondisi prima.",
 
-        avatar:
-            "/assets/images/users/avatar-1.jpg",
+        avatar: "/assets/images/users/avatar-1.jpg",
     },
 
     {
@@ -51,8 +37,7 @@ const testimonials = [
         message:
             "Sangat profesional dan ramah. Sopir datang tepat waktu dan sangat membantu selama perjalanan bisnis saya.",
 
-        avatar:
-            "/assets/images/users/avatar-2.jpg",
+        avatar: "/assets/images/users/avatar-2.jpg",
     },
 
     {
@@ -65,8 +50,7 @@ const testimonials = [
         message:
             "Harga sewa yang kompetitif dengan kualitas pelayanan terbaik. Mobil selalu dalam keadaan bersih dan nyaman.",
 
-        avatar:
-            "/assets/images/users/avatar-3.jpg",
+        avatar: "/assets/images/users/avatar-3.jpg",
     },
 
     {
@@ -79,8 +63,7 @@ const testimonials = [
         message:
             "Respon cepat dan sangat membantu. Saya senang dengan kualitas pelayanan dan keramahan tim ORENN.",
 
-        avatar:
-            "/assets/images/users/avatar-4.jpg",
+        avatar: "/assets/images/users/avatar-4.jpg",
     },
 
     {
@@ -93,8 +76,7 @@ const testimonials = [
         message:
             "Pengalaman menyenangkan! Mobil yang saya sewa sangat nyaman digunakan untuk perjalanan keluarga.",
 
-        avatar:
-            "/assets/images/users/avatar-5.jpg",
+        avatar: "/assets/images/users/avatar-5.jpg",
     },
 
     {
@@ -107,8 +89,7 @@ const testimonials = [
         message:
             "Pelayanan memuaskan, proses pemesanan mudah, dan mobil dalam kondisi prima saat diterima.",
 
-        avatar:
-            "/assets/images/users/avatar-6.jpg",
+        avatar: "/assets/images/users/avatar-6.jpg",
     },
 
     {
@@ -121,8 +102,7 @@ const testimonials = [
         message:
             "Proses sewa sangat transparan tanpa biaya tersembunyi. Terima kasih sudah membantu perjalanan saya.",
 
-        avatar:
-            "/assets/images/users/avatar-7.jpg",
+        avatar: "/assets/images/users/avatar-7.jpg",
     },
 ];
 
@@ -138,10 +118,7 @@ export default function TestimonialsSection() {
                     Ulasan Kami
                 </p>
 
-                <Heading
-                    level={2}
-                    className="mb-2 text-gray-700"
-                >
+                <Heading level={2} className="mb-2 text-gray-700">
                     Apa Kata Mereka?
                 </Heading>
 
@@ -150,120 +127,80 @@ export default function TestimonialsSection() {
                 </p>
 
                 <Swiper
-                    modules={[
-                        Autoplay,
-                    ]}
-                    spaceBetween={
-                        24
-                    }
-                    slidesPerView={
-                        1
-                    }
+                    modules={[Autoplay]}
+                    spaceBetween={24}
+                    slidesPerView={1}
                     loop
                     observer
                     observeParents
                     className="mb-10"
                     autoplay={{
                         delay: 4000,
-                        disableOnInteraction:
-                            false,
+                        disableOnInteraction: false,
                     }}
                     breakpoints={{
                         640: {
-                            slidesPerView:
-                                1,
+                            slidesPerView: 1,
                         },
 
                         768: {
-                            slidesPerView:
-                                2,
+                            slidesPerView: 2,
                         },
 
                         1024: {
-                            slidesPerView:
-                                3,
+                            slidesPerView: 3,
                         },
                     }}
                 >
-                    {testimonials.map(
-                        (
-                            testimonial,
-                        ) => (
-                            <SwiperSlide
-                                key={
-                                    testimonial.name
-                                }
-                                className="flex justify-center"
-                            >
-                                <Card className="flex min-h-[320px] w-full max-w-sm flex-col text-left">
-                                    <div className="mb-4 flex items-start justify-between">
-                                        <FaQuoteLeft className="text-xl text-blue-600" />
+                    {testimonials.map((testimonial) => (
+                        <SwiperSlide key={testimonial.name} className="flex justify-center">
+                            <Card className="flex min-h-[320px] w-full max-w-sm flex-col text-left">
+                                <div className="mb-4 flex items-start justify-between">
+                                    <FaQuoteLeft className="text-xl text-blue-600" />
 
-                                        <div className="flex space-x-1">
-                                            {Array.from(
-                                                {
-                                                    length:
-                                                        5,
-                                                },
-                                            ).map(
-                                                (
-                                                    _,
-                                                    index,
-                                                ) => (
-                                                    <FaStar
-                                                        key={
-                                                            index
-                                                        }
-                                                        className={
-                                                            index <
-                                                            testimonial.rating
-                                                                ? "text-yellow-400"
-                                                                : "text-gray-300"
-                                                        }
-                                                    />
-                                                ),
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <p className="mb-6 text-sm leading-7 text-gray-600">
-                                        {
-                                            testimonial.message
-                                        }
-                                    </p>
-
-                                    <div className="mt-auto flex items-center gap-4">
-                                        <div className="relative h-12 w-12 overflow-hidden rounded-full">
-                                            <Image
-                                                src={
-                                                    testimonial.avatar
+                                    <div className="flex space-x-1">
+                                        {Array.from({
+                                            length: 5,
+                                        }).map((_, index) => (
+                                            <FaStar
+                                                key={index}
+                                                className={
+                                                    index < testimonial.rating
+                                                        ? "text-yellow-400"
+                                                        : "text-gray-300"
                                                 }
-                                                alt={
-                                                    testimonial.name
-                                                }
-                                                fill
-                                                className="object-cover"
                                             />
-                                        </div>
-
-                                        <div>
-                                            <h5 className="font-semibold text-gray-900">
-                                                {
-                                                    testimonial.name
-                                                }
-                                            </h5>
-
-                                            <p className="text-xs text-gray-500">
-                                                {
-                                                    testimonial.location
-                                                }
-                                            </p>
-                                        </div>
+                                        ))}
                                     </div>
-                                </Card>
-                            </SwiperSlide>
-                        ),
-                    )}
+                                </div>
+
+                                <p className="mb-6 text-sm leading-7 text-gray-600">
+                                    {testimonial.message}
+                                </p>
+
+                                <div className="mt-auto flex items-center gap-4">
+                                    <div className="relative h-12 w-12 overflow-hidden rounded-full">
+                                        <Image
+                                            src={testimonial.avatar}
+                                            alt={testimonial.name}
+                                            fill
+                                            className="object-cover"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <h5 className="font-semibold text-gray-900">
+                                            {testimonial.name}
+                                        </h5>
+
+                                        <p className="text-xs text-gray-500">
+                                            {testimonial.location}
+                                        </p>
+                                    </div>
+                                </div>
+                            </Card>
+                        </SwiperSlide>
+                    ))}
                 </Swiper>
             </div>
         </section>

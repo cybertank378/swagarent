@@ -13,32 +13,23 @@ export class AuthTokenEntity {
 
     private expiresIn?: number;
 
-    constructor(
-        props: AuthTokenEntityProps
-    ) {
-        this.accessToken =
-            props.accessToken;
+    constructor(props: AuthTokenEntityProps) {
+        this.accessToken = props.accessToken;
 
-        this.refreshToken =
-            props.refreshToken;
+        this.refreshToken = props.refreshToken;
 
-        this.expiresIn =
-            props.expiresIn;
+        this.expiresIn = props.expiresIn;
     }
 
     getAccessToken(): string {
         return this.accessToken;
     }
 
-    getRefreshToken():
-        | string
-        | undefined {
+    getRefreshToken(): string | undefined {
         return this.refreshToken;
     }
 
-    getExpiresIn():
-        | number
-        | undefined {
+    getExpiresIn(): number | undefined {
         return this.expiresIn;
     }
 }

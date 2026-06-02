@@ -1,8 +1,8 @@
 //Files: src/app/twitter-image.tsx
 
 export {
-    default,
-    contentType,
     alt,
+    contentType,
+    default,
     size,
 } from "./opengraph-image";

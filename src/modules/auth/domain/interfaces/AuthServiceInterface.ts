@@ -1,8 +1,11 @@
 //Files: src/modules/auth/domain/interfaces/AuthServiceInterface.ts
 
-import { Result } from "@/core/base/Result";
-
-import {
+import type { Result } from "@/core/base/Result";
+import type {
+    FindCustomerProfileByUserIdRequestDTO,
+    UpdateCustomerProfileRequestDTO,
+} from "@/modules/auth/domain/dto/AuthRepositoryRequestDTO";
+import type {
     ChangePasswordRequestDTO,
     CurrentUserRequestDTO,
     ForgotPasswordRequestDTO,
@@ -16,8 +19,7 @@ import {
     UpdateProfileRequestDTO,
     VerifyEmailRequestDTO,
 } from "@/modules/auth/domain/dto/AuthRequestDTO";
-
-import {
+import type {
     ChangePasswordResponseDTO,
     CurrentUserResponseDTO,
     CustomerProfileResponseDTO,
@@ -34,59 +36,32 @@ import {
     VerifyEmailResponseDTO,
 } from "@/modules/auth/domain/dto/AuthResponseDTO";
 
-import {
-    FindCustomerProfileByUserIdRequestDTO,
-    UpdateCustomerProfileRequestDTO,
-} from "@/modules/auth/domain/dto/AuthRepositoryRequestDTO";
-
 export interface AuthServiceInterface {
-    login(
-        dto: LoginRequestDTO
-    ): Promise<Result<LoginResponseDTO>>;
+    login(dto: LoginRequestDTO): Promise<Result<LoginResponseDTO>>;
 
-    register(
-        dto: RegisterRequestDTO
-    ): Promise<Result<RegisterResponseDTO>>;
+    register(dto: RegisterRequestDTO): Promise<Result<RegisterResponseDTO>>;
 
-    logout(
-        dto: LogoutRequestDTO
-    ): Promise<Result<LogoutResponseDTO>>;
+    logout(dto: LogoutRequestDTO): Promise<Result<LogoutResponseDTO>>;
 
-    forgotPassword(
-        dto: ForgotPasswordRequestDTO
-    ): Promise<Result<ForgotPasswordResponseDTO>>;
+    forgotPassword(dto: ForgotPasswordRequestDTO): Promise<Result<ForgotPasswordResponseDTO>>;
 
-    resetPassword(
-        dto: ResetPasswordRequestDTO
-    ): Promise<Result<ResetPasswordResponseDTO>>;
+    resetPassword(dto: ResetPasswordRequestDTO): Promise<Result<ResetPasswordResponseDTO>>;
 
-    verifyEmail(
-        dto: VerifyEmailRequestDTO
-    ): Promise<Result<VerifyEmailResponseDTO>>;
+    verifyEmail(dto: VerifyEmailRequestDTO): Promise<Result<VerifyEmailResponseDTO>>;
 
-    refreshToken(
-        dto: RefreshTokenRequestDTO
-    ): Promise<Result<RefreshTokenResponseDTO>>;
+    refreshToken(dto: RefreshTokenRequestDTO): Promise<Result<RefreshTokenResponseDTO>>;
 
-    changePassword(
-        dto: ChangePasswordRequestDTO
-    ): Promise<Result<ChangePasswordResponseDTO>>;
+    changePassword(dto: ChangePasswordRequestDTO): Promise<Result<ChangePasswordResponseDTO>>;
 
     resendVerificationEmail(
         dto: ResendVerificationEmailRequestDTO
     ): Promise<Result<ResendVerificationEmailResponseDTO>>;
 
-    currentUser(
-        dto: CurrentUserRequestDTO
-    ): Promise<Result<CurrentUserResponseDTO>>;
+    currentUser(dto: CurrentUserRequestDTO): Promise<Result<CurrentUserResponseDTO>>;
 
-    updateProfile(
-        dto: UpdateProfileRequestDTO
-    ): Promise<Result<UpdateProfileResponseDTO>>;
+    updateProfile(dto: UpdateProfileRequestDTO): Promise<Result<UpdateProfileResponseDTO>>;
 
-    getUserSessions(
-        dto: GetUserSessionsRequestDTO
-    ): Promise<Result<GetUserSessionsResponseDTO>>;
+    getUserSessions(dto: GetUserSessionsRequestDTO): Promise<Result<GetUserSessionsResponseDTO>>;
 
     updateCustomerProfile(
         dto: UpdateCustomerProfileRequestDTO

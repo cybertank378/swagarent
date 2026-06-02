@@ -2,25 +2,14 @@
 
 "use client";
 
-import {
-    useState,
-} from "react";
-
-import {
-    FaCalendarAlt,
-    FaMapMarkerAlt,
-    FaUser,
-} from "react-icons/fa";
-
+import { useState } from "react";
 import DatePicker from "react-datepicker";
+import { FaCalendarAlt, FaMapMarkerAlt, FaUser } from "react-icons/fa";
 
 import "react-datepicker/dist/react-datepicker.css";
 
+import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
 import Button from "@/sections/vehicle/atomic/Button";
-
-import {
-    sendWhatsAppMessage,
-} from "@/libs/utils/sendWhatsAppMessage";
 
 /* =========================================================
  DATA
@@ -44,43 +33,24 @@ const kotaList = [
 ========================================================= */
 
 export default function VehicleSearchForm() {
-    const [pickup, setPickup] =
-        useState("");
+    const [pickup, setPickup] = useState("");
 
-    const [dropOff, setDropOff] =
-        useState("");
+    const [dropOff, setDropOff] = useState("");
 
-    const [pickupDate, setPickupDate] =
-        useState<Date | null>(
-            null,
-        );
+    const [pickupDate, setPickupDate] = useState<Date | null>(null);
 
-    const [returnDate, setReturnDate] =
-        useState<Date | null>(
-            null,
-        );
+    const [returnDate, setReturnDate] = useState<Date | null>(null);
 
-    const [activeTab, setActiveTab] =
-        useState(
-            "Semua Mobil",
-        );
+    const [activeTab, setActiveTab] = useState("Semua Mobil");
 
     /* =====================================================
      HANDLE WHATSAPP
     ===================================================== */
 
-    const handleSendWhatsApp =
-        () => {
-            const formatDate = (
-                date: Date | null,
-            ) =>
-                date
-                    ? date.toLocaleDateString(
-                        "id-ID",
-                    )
-                    : "-";
+    const handleSendWhatsApp = () => {
+        const formatDate = (date: Date | null) => (date ? date.toLocaleDateString("id-ID") : "-");
 
-            const message = `
+        const message = `
 Halo Admin, saya ingin memesan kendaraan:
 
 • Lokasi Jemput: ${pickup || "-"}
@@ -89,10 +59,8 @@ Halo Admin, saya ingin memesan kendaraan:
 • Tanggal Kembali: ${formatDate(returnDate)}
             `.trim();
 
-            sendWhatsAppMessage(
-                message,
-            );
-        };
+        sendWhatsAppMessage(message);
+    };
 
     /* =====================================================
      RENDER
@@ -105,39 +73,21 @@ Halo Admin, saya ingin memesan kendaraan:
             ===================================== */}
 
             <div className="mb-5 flex space-x-4">
-                {[
-                    "Semua Mobil",
-                    "Mobil Baru",
-                ].map(
-                    (
-                        label,
-                    ) => (
-                        <Button
-                            key={
-                                label
-                            }
-                            label={
-                                label
-                            }
-                            onClickAction={() =>
-                                setActiveTab(
-                                    label,
-                                )
-                            }
-                            className={`rounded-full px-4 py-2 text-sm font-medium ${
-                                activeTab ===
-                                label
-                                    ? "bg-blue-500 text-white"
-                                    : "text-neutral-900 hover:text-blue-600"
-                            }`}
-                        />
-                    ),
-                )}
+                {["Semua Mobil", "Mobil Baru"].map((label) => (
+                    <Button
+                        key={label}
+                        label={label}
+                        onClickAction={() => setActiveTab(label)}
+                        className={`rounded-full px-4 py-2 text-sm font-medium ${
+                            activeTab === label
+                                ? "bg-blue-500 text-white"
+                                : "text-neutral-900 hover:text-blue-600"
+                        }`}
+                    />
+                ))}
 
                 <Button
-                    onClickAction={
-                        handleSendWhatsApp
-                    }
+                    onClickAction={handleSendWhatsApp}
                     className="ml-auto bg-transparent p-0 text-neutral-500 hover:text-green-600"
                     label={
                         <span className="flex items-center text-sm">
@@ -164,41 +114,17 @@ Halo Admin, saya ingin memesan kendaraan:
                     </label>
 
                     <select
-                        value={
-                            pickup
-                        }
-                        onChange={(
-                            e,
-                        ) =>
-                            setPickup(
-                                e.target
-                                    .value,
-                            )
-                        }
+                        value={pickup}
+                        onChange={(e) => setPickup(e.target.value)}
                         className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-black"
                     >
-                        <option value="">
-                            Pilih kota jemput
-                        </option>
+                        <option value="">Pilih kota jemput</option>
 
-                        {kotaList.map(
-                            (
-                                kota,
-                            ) => (
-                                <option
-                                    key={
-                                        kota
-                                    }
-                                    value={
-                                        kota
-                                    }
-                                >
-                                    {
-                                        kota
-                                    }
-                                </option>
-                            ),
-                        )}
+                        {kotaList.map((kota) => (
+                            <option key={kota} value={kota}>
+                                {kota}
+                            </option>
+                        ))}
                     </select>
                 </div>
 
@@ -213,41 +139,17 @@ Halo Admin, saya ingin memesan kendaraan:
                     </label>
 
                     <select
-                        value={
-                            dropOff
-                        }
-                        onChange={(
-                            e,
-                        ) =>
-                            setDropOff(
-                                e.target
-                                    .value,
-                            )
-                        }
+                        value={dropOff}
+                        onChange={(e) => setDropOff(e.target.value)}
                         className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-black"
                     >
-                        <option value="">
-                            Pilih kota kembali
-                        </option>
+                        <option value="">Pilih kota kembali</option>
 
-                        {kotaList.map(
-                            (
-                                kota,
-                            ) => (
-                                <option
-                                    key={
-                                        kota
-                                    }
-                                    value={
-                                        kota
-                                    }
-                                >
-                                    {
-                                        kota
-                                    }
-                                </option>
-                            ),
-                        )}
+                        {kotaList.map((kota) => (
+                            <option key={kota} value={kota}>
+                                {kota}
+                            </option>
+                        ))}
                     </select>
                 </div>
 
@@ -262,16 +164,8 @@ Halo Admin, saya ingin memesan kendaraan:
                     </label>
 
                     <DatePicker
-                        selected={
-                            pickupDate
-                        }
-                        onChange={(
-                            date: Date | null,
-                        ) =>
-                            setPickupDate(
-                                date,
-                            )
-                        }
+                        selected={pickupDate}
+                        onChange={(date: Date | null) => setPickupDate(date)}
                         dateFormat="dd MMMM yyyy"
                         placeholderText="Pilih tanggal jemput"
                         className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-black"
@@ -290,16 +184,8 @@ Halo Admin, saya ingin memesan kendaraan:
                     </label>
 
                     <DatePicker
-                        selected={
-                            returnDate
-                        }
-                        onChange={(
-                            date: Date | null,
-                        ) =>
-                            setReturnDate(
-                                date,
-                            )
-                        }
+                        selected={returnDate}
+                        onChange={(date: Date | null) => setReturnDate(date)}
                         dateFormat="dd MMMM yyyy"
                         placeholderText="Pilih tanggal kembali"
                         className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-black"
@@ -314,9 +200,7 @@ Halo Admin, saya ingin memesan kendaraan:
                 <div className="w-full lg:w-1/5">
                     <Button
                         label="Cari Kendaraan"
-                        onClickAction={
-                            handleSendWhatsApp
-                        }
+                        onClickAction={handleSendWhatsApp}
                         className="h-full w-full rounded-md bg-blue-500 py-3 text-sm text-white hover:bg-blue-600"
                     />
                 </div>

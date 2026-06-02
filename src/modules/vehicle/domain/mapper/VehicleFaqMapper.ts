@@ -1,59 +1,38 @@
 //Files: src/modules/vehicle/domain/mapper/VehicleFaqMapper.ts
 
-import {
-    VehicleFaqEntity,
-} from "@/modules/vehicle/domain/entity/VehicleFaqEntity";
-
-import {
-    VehicleFaqPayload,
-} from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import type { VehicleFaqPayload } from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import { VehicleFaqEntity } from "@/modules/vehicle/domain/entity/VehicleFaqEntity";
 
 export class VehicleFaqMapper {
-    static toEntity(
-        payload: VehicleFaqPayload,
-    ): VehicleFaqEntity {
+    static toEntity(payload: VehicleFaqPayload): VehicleFaqEntity {
         return new VehicleFaqEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            vehicleId:
-            payload.vehicleId,
+            vehicleId: payload.vehicleId,
 
-            question:
-            payload.question,
+            question: payload.question,
 
-            answer:
-            payload.answer,
+            answer: payload.answer,
 
-            sortOrder:
-            payload.sortOrder,
+            sortOrder: payload.sortOrder,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
-    static toObject(
-        entity: VehicleFaqEntity,
-    ) {
+    static toObject(entity: VehicleFaqEntity) {
         return {
-            vehicleId:
-                entity.getVehicleId(),
+            vehicleId: entity.getVehicleId(),
 
-            question:
-                entity.getQuestion(),
+            question: entity.getQuestion(),
 
-            answer:
-                entity.getAnswer(),
+            answer: entity.getAnswer(),
 
-            sortOrder:
-                entity.getSortOrder(),
+            sortOrder: entity.getSortOrder(),
         };
     }
 }

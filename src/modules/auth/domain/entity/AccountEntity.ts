@@ -2,14 +2,13 @@
 
 import { BaseEntity } from "@/core/base/BaseEntity";
 
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
 /* =========================================================
  ACCOUNT ENTITY
  ========================================================= */
 
-export interface AccountEntityProps
-    extends BaseEntityProps {
+export interface AccountEntityProps extends BaseEntityProps {
     userId: string;
 
     providerType: string;
@@ -40,34 +39,22 @@ export class AccountEntity extends BaseEntity {
 
     private accessTokenExpires?: Date | null;
 
-    constructor(
-        props: AccountEntityProps,
-    ) {
+    constructor(props: AccountEntityProps) {
         super(props);
 
-        this.userId =
-            props.userId;
+        this.userId = props.userId;
 
-        this.providerType =
-            props.providerType;
+        this.providerType = props.providerType;
 
-        this.provider =
-            props.provider;
+        this.provider = props.provider;
 
-        this.providerAccountId =
-            props.providerAccountId;
+        this.providerAccountId = props.providerAccountId;
 
-        this.refreshToken =
-            props.refreshToken ??
-            null;
+        this.refreshToken = props.refreshToken ?? null;
 
-        this.accessToken =
-            props.accessToken ??
-            null;
+        this.accessToken = props.accessToken ?? null;
 
-        this.accessTokenExpires =
-            props.accessTokenExpires ??
-            null;
+        this.accessTokenExpires = props.accessTokenExpires ?? null;
     }
 
     /* =====================================================
@@ -90,24 +77,15 @@ export class AccountEntity extends BaseEntity {
         return this.providerAccountId;
     }
 
-    getRefreshToken():
-        | string
-        | null
-        | undefined {
+    getRefreshToken(): string | null | undefined {
         return this.refreshToken;
     }
 
-    getAccessToken():
-        | string
-        | null
-        | undefined {
+    getAccessToken(): string | null | undefined {
         return this.accessToken;
     }
 
-    getAccessTokenExpires():
-        | Date
-        | null
-        | undefined {
+    getAccessTokenExpires(): Date | null | undefined {
         return this.accessTokenExpires;
     }
 
@@ -115,22 +93,14 @@ export class AccountEntity extends BaseEntity {
      METHODS
     ===================================================== */
 
-    updateAccessToken(
-        token?: string | null,
-        expires?: Date | null,
-    ): void {
-        this.accessToken =
-            token ?? null;
+    updateAccessToken(token?: string | null, expires?: Date | null): void {
+        this.accessToken = token ?? null;
 
-        this.accessTokenExpires =
-            expires ?? null;
+        this.accessTokenExpires = expires ?? null;
     }
 
-    updateRefreshToken(
-        token?: string | null,
-    ): void {
-        this.refreshToken =
-            token ?? null;
+    updateRefreshToken(token?: string | null): void {
+        this.refreshToken = token ?? null;
     }
 
     clearTokens(): void {
@@ -138,8 +108,7 @@ export class AccountEntity extends BaseEntity {
 
         this.accessToken = null;
 
-        this.accessTokenExpires =
-            null;
+        this.accessTokenExpires = null;
     }
 
     /* =====================================================
@@ -150,35 +119,25 @@ export class AccountEntity extends BaseEntity {
         return {
             id: this.getId(),
 
-            userId:
-            this.userId,
+            userId: this.userId,
 
-            providerType:
-            this.providerType,
+            providerType: this.providerType,
 
-            provider:
-            this.provider,
+            provider: this.provider,
 
-            providerAccountId:
-            this.providerAccountId,
+            providerAccountId: this.providerAccountId,
 
-            refreshToken:
-            this.refreshToken,
+            refreshToken: this.refreshToken,
 
-            accessToken:
-            this.accessToken,
+            accessToken: this.accessToken,
 
-            accessTokenExpires:
-            this.accessTokenExpires,
+            accessTokenExpires: this.accessTokenExpires,
 
-            createdAt:
-                this.getCreatedAt(),
+            createdAt: this.getCreatedAt(),
 
-            updatedAt:
-                this.getUpdatedAt(),
+            updatedAt: this.getUpdatedAt(),
 
-            deletedAt:
-                this.getDeletedAt(),
+            deletedAt: this.getDeletedAt(),
         };
     }
 }

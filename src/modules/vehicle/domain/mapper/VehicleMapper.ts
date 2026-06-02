@@ -1,126 +1,84 @@
 //Files: src/modules/vehicle/domain/mapper/VehicleMapper.ts
 
-
 // src/modules/vehicle/domain/mapper/VehicleMapper.ts
 
+import type { VehiclePayload } from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
 import { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
 
-import {
-    VehiclePayload,
-} from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
-
 export class VehicleMapper {
-    static toEntity(
-        payload: VehiclePayload,
-    ): VehicleEntity {
+    static toEntity(payload: VehiclePayload): VehicleEntity {
         return new VehicleEntity({
-            id:payload.id,
+            id: payload.id,
 
-            slug:payload.slug,
+            slug: payload.slug,
 
-            name:payload.name,
+            name: payload.name,
 
-            subtitle:
-            payload.subtitle,
+            subtitle: payload.subtitle,
 
-            type:
-            payload.type,
+            type: payload.type,
 
-            location:
-            payload.location,
+            location: payload.location,
 
-            fuel:
-            payload.fuel,
+            fuel: payload.fuel,
 
-            transmission:
-            payload.transmission,
+            transmission: payload.transmission,
 
-            seats:
-            payload.seats,
+            seats: payload.seats,
 
-            pricePerDay:
-            payload.pricePerDay,
+            pricePerDay: payload.pricePerDay,
 
-            imageBanner:
-            payload.imageBanner,
+            imageBanner: payload.imageBanner,
 
-            mileage:
-            payload.mileage,
+            mileage: payload.mileage,
 
-            overview:
-            payload.overview,
+            overview: payload.overview,
 
-            status:
-            payload.status,
+            status: payload.status,
 
-            isFeatured:
-            payload.isFeatured,
+            isFeatured: payload.isFeatured,
 
-            isActive:
-            payload.isActive,
+            isActive: payload.isActive,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
-
-    static toObject(
-        entity: VehicleEntity,
-    ) {
+    static toObject(entity: VehicleEntity) {
         return {
-            slug:
-                entity.getSlug(),
+            slug: entity.getSlug(),
 
-            name:
-                entity.getName(),
+            name: entity.getName(),
 
-            subtitle:
-                entity.getSubtitle(),
+            subtitle: entity.getSubtitle(),
 
-            type:
-                entity.getType(),
+            type: entity.getType(),
 
-            location:
-                entity.getLocation(),
+            location: entity.getLocation(),
 
-            fuel:
-                entity.getFuel(),
+            fuel: entity.getFuel(),
 
-            transmission:
-                entity.getTransmission(),
+            transmission: entity.getTransmission(),
 
-            seats:
-                entity.getSeats(),
+            seats: entity.getSeats(),
 
-            pricePerDay:
-                entity.getPricePerDay(),
+            pricePerDay: entity.getPricePerDay(),
 
-            imageBanner:
-                entity.getImageBanner(),
+            imageBanner: entity.getImageBanner(),
 
-            mileage:
-                entity.getMileage(),
+            mileage: entity.getMileage(),
 
-            overview:
-                entity.getOverview(),
+            overview: entity.getOverview(),
 
-            status:
-                entity.getStatus(),
+            status: entity.getStatus(),
 
-            isFeatured:
-                entity.getIsFeatured(),
+            isFeatured: entity.getIsFeatured(),
 
-            isActive:
-                entity.getIsActive(),
+            isActive: entity.getIsActive(),
         };
     }
 }
-
-

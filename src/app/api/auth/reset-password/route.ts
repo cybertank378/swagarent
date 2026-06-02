@@ -1,16 +1,11 @@
 //Files: src/app/api/auth/reset-password/route.ts
 
-import {NextRequest} from "next/server";
+import type { NextRequest } from "next/server";
 
-import {buildAuthController} from "../_factory";
+import { buildAuthController } from "../_factory";
 
-const controller =
-    buildAuthController();
+const controller = buildAuthController();
 
-export async function POST(
-    request: NextRequest,
-) {
-    return controller.resetPassword(
-        request,
-    );
+export async function POST(request: NextRequest) {
+    return controller.resetPassword(request);
 }

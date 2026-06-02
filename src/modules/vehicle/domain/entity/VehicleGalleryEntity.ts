@@ -1,7 +1,7 @@
 //Files: src/modules/vehicle/domain/entity/VehicleGalleryEntity.ts
 
 import { BaseEntity } from "@/core/base/BaseEntity";
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
 export interface VehicleGalleryEntityProps extends BaseEntityProps {
     vehicleId: string;
@@ -20,28 +20,20 @@ export class VehicleGalleryEntity extends BaseEntity {
     private updatedBy?: string | null;
     private deletedBy?: string | null;
 
-    constructor(
-        props: VehicleGalleryEntityProps,
-    ) {
+    constructor(props: VehicleGalleryEntityProps) {
         super(props);
 
-        this.vehicleId =
-            props.vehicleId;
+        this.vehicleId = props.vehicleId;
 
-        this.imageUrl =
-            props.imageUrl;
+        this.imageUrl = props.imageUrl;
 
-        this.sortOrder =
-            props.sortOrder ?? 0;
+        this.sortOrder = props.sortOrder ?? 0;
 
-        this.createdBy =
-            props.createdBy ?? null;
+        this.createdBy = props.createdBy ?? null;
 
-        this.updatedBy =
-            props.updatedBy ?? null;
+        this.updatedBy = props.updatedBy ?? null;
 
-        this.deletedBy =
-            props.deletedBy ?? null;
+        this.deletedBy = props.deletedBy ?? null;
     }
 
     getVehicleId(): string {
@@ -60,23 +52,17 @@ export class VehicleGalleryEntity extends BaseEntity {
         return {
             id: this.getId(),
 
-            vehicleId:
-            this.vehicleId,
+            vehicleId: this.vehicleId,
 
-            imageUrl:
-            this.imageUrl,
+            imageUrl: this.imageUrl,
 
-            sortOrder:
-            this.sortOrder,
+            sortOrder: this.sortOrder,
 
-            createdAt:
-                this.getCreatedAt(),
+            createdAt: this.getCreatedAt(),
 
-            updatedAt:
-                this.getUpdatedAt(),
+            updatedAt: this.getUpdatedAt(),
 
-            deletedAt:
-                this.getDeletedAt(),
+            deletedAt: this.getDeletedAt(),
         };
     }
 }

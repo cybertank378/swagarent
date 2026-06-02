@@ -2,10 +2,9 @@
 
 import { BaseEntity } from "@/core/base/BaseEntity";
 
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
-export interface VehicleFaqEntityProps
-    extends BaseEntityProps {
+export interface VehicleFaqEntityProps extends BaseEntityProps {
     vehicleId: string;
 
     question: string;
@@ -36,31 +35,22 @@ export class VehicleFaqEntity extends BaseEntity {
 
     private deletedBy?: string | null;
 
-    constructor(
-        props: VehicleFaqEntityProps,
-    ) {
+    constructor(props: VehicleFaqEntityProps) {
         super(props);
 
-        this.vehicleId =
-            props.vehicleId;
+        this.vehicleId = props.vehicleId;
 
-        this.question =
-            props.question;
+        this.question = props.question;
 
-        this.answer =
-            props.answer;
+        this.answer = props.answer;
 
-        this.sortOrder =
-            props.sortOrder ?? 0;
+        this.sortOrder = props.sortOrder ?? 0;
 
-        this.createdBy =
-            props.createdBy ?? null;
+        this.createdBy = props.createdBy ?? null;
 
-        this.updatedBy =
-            props.updatedBy ?? null;
+        this.updatedBy = props.updatedBy ?? null;
 
-        this.deletedBy =
-            props.deletedBy ?? null;
+        this.deletedBy = props.deletedBy ?? null;
     }
 
     getVehicleId(): string {
@@ -79,48 +69,32 @@ export class VehicleFaqEntity extends BaseEntity {
         return this.sortOrder;
     }
 
-    getCreatedBy():
-        | string
-        | null
-        | undefined {
+    getCreatedBy(): string | null | undefined {
         return this.createdBy;
     }
 
-    getUpdatedBy():
-        | string
-        | null
-        | undefined {
+    getUpdatedBy(): string | null | undefined {
         return this.updatedBy;
     }
 
-    getDeletedBy():
-        | string
-        | null
-        | undefined {
+    getDeletedBy(): string | null | undefined {
         return this.deletedBy;
     }
 
-    updateQuestion(
-        question: string,
-    ): void {
+    updateQuestion(question: string): void {
         this.question = question;
 
         this.touch();
     }
 
-    updateAnswer(
-        answer: string,
-    ): void {
+    updateAnswer(answer: string): void {
         this.answer = answer;
 
         this.touch();
     }
 
-    updateSortOrder(
-        sortOrder: number,
-    ): void {
-        this.sortOrder =
-            sortOrder;
+    updateSortOrder(sortOrder: number): void {
+        this.sortOrder = sortOrder;
 
         this.touch();
     }
@@ -129,16 +103,16 @@ export class VehicleFaqEntity extends BaseEntity {
         return {
             id: this.getId(),
 
-            vehicleId:this.vehicleId,
-            question:this.question,
+            vehicleId: this.vehicleId,
+            question: this.question,
             answer: this.answer,
-            sortOrder:this.sortOrder,
-            createdAt:this.getCreatedAt(),
-            updatedAt:this.getUpdatedAt(),
-            deletedAt:this.getDeletedAt(),
-            createdBy:this.createdBy,
-            updatedBy:this.updatedBy,
-            deletedBy:this.deletedBy,
+            sortOrder: this.sortOrder,
+            createdAt: this.getCreatedAt(),
+            updatedAt: this.getUpdatedAt(),
+            deletedAt: this.getDeletedAt(),
+            createdBy: this.createdBy,
+            updatedBy: this.updatedBy,
+            deletedBy: this.deletedBy,
         };
     }
 }

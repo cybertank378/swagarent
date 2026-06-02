@@ -6,55 +6,55 @@
  ========================================================= */
 
 export interface LoginRequestDTO {
-  email: string;
-  password: string;
-  ipAddress?: string;
-  userAgent?: string;
+    email: string;
+    password: string;
+    ipAddress?: string;
+    userAgent?: string;
 }
 
 export interface RegisterRequestDTO {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-  image?: string | null;
+    name: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+    image?: string | null;
 }
 
 export interface LogoutRequestDTO {
-  sessionToken?: string;
-  accessToken?: string;
-  refreshToken?: string;
-  allDevices?: boolean;
+    sessionToken?: string;
+    accessToken?: string;
+    refreshToken?: string;
+    allDevices?: boolean;
 }
 
 export interface ForgotPasswordRequestDTO {
-  email: string;
-  callbackUrl?: string;
+    email: string;
+    callbackUrl?: string;
 }
 
 export interface ResetPasswordRequestDTO {
-  token: string;
-  password: string;
-  confirmPassword: string;
+    token: string;
+    password: string;
+    confirmPassword: string;
 }
 
 export interface VerifyEmailRequestDTO {
-  token: string;
+    token: string;
 }
 
 export interface RefreshTokenRequestDTO {
-  refreshToken: string;
+    refreshToken: string;
 }
 
 export interface RevokeSessionRequestDTO {
-  sessionId: string;
+    sessionId: string;
 }
 
 export interface ChangePasswordRequestDTO {
-  userId: string;
-  currentPassword: string;
-  newPassword: string;
-  confirmNewPassword: string;
+    userId: string;
+    currentPassword: string;
+    newPassword: string;
+    confirmNewPassword: string;
 }
 
 /* =========================================================
@@ -62,24 +62,24 @@ export interface ChangePasswordRequestDTO {
  ========================================================= */
 
 export interface CurrentUserRequestDTO {
-  accessToken: string;
+    accessToken: string;
 }
 
 export interface UpdateProfileRequestDTO {
-  userId: string;
-  name?: string;
-  image?: string | null;
+    userId: string;
+    name?: string;
+    image?: string | null;
 }
 
 export interface UpdateCustomerProfileRequestDTO {
-  userId: string;
-  identityType?: string | null;
-  identityNumber?: string | null;
-  photoUrl?: string | null;
-  phoneNumber?: string | null;
-  emergencyContact?: string | null;
-  guarantor?: string | null;
-  rentalAgreementNumber?: string | null;
+    userId: string;
+    identityType?: string | null;
+    identityNumber?: string | null;
+    photoUrl?: string | null;
+    phoneNumber?: string | null;
+    emergencyContact?: string | null;
+    guarantor?: string | null;
+    rentalAgreementNumber?: string | null;
 }
 
 /* =========================================================
@@ -87,11 +87,11 @@ export interface UpdateCustomerProfileRequestDTO {
  ========================================================= */
 
 export interface GetUserSessionsRequestDTO {
-  userId: string;
+    userId: string;
 }
 
 export interface RevokeAllSessionsRequestDTO {
-  userId: string;
+    userId: string;
 }
 
 /* =========================================================
@@ -99,5 +99,5 @@ export interface RevokeAllSessionsRequestDTO {
  ========================================================= */
 
 export interface ResendVerificationEmailRequestDTO {
-  email: string;
+    email: string;
 }

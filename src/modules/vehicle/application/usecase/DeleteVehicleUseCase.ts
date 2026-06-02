@@ -3,18 +3,10 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
-
-import { StorageInterface } from "@/shared/storage/interfaces/StorageInterface";
-
-import { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
-
-import {
-    DeleteVehicleRequestDTO,
-} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
-
-import {
-    DeleteVehicleResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { DeleteVehicleRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { DeleteVehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
+import type { StorageInterface } from "@/shared/storage/interfaces/StorageInterface";
 
 export class DeleteVehicleUseCase extends BaseUseCase<
     DeleteVehicleRequestDTO,
@@ -23,29 +15,21 @@ export class DeleteVehicleUseCase extends BaseUseCase<
     constructor(
         private readonly repository: VehicleRepositoryInterface,
 
-        private readonly storage: StorageInterface,
+        private readonly storage: StorageInterface
     ) {
         super();
     }
 
-    protected async handle(
-        request: DeleteVehicleRequestDTO,
-    ): Promise<DeleteVehicleResponseDTO> {
-        const vehicle =
-            await this.repository.findById({
-                id: request.id,
-            });
+    protected async handle(request: DeleteVehicleRequestDTO): Promise<DeleteVehicleResponseDTO> {
+        const vehicle = await this.repository.findById({
+            id: request.id,
+        });
 
         if (!vehicle) {
-            throw new AppError(
-                "Vehicle not found",
-                404,
-            );
+            throw new AppError("Vehicle not found", 404);
         }
 
-        await this.storage.delete(
-            vehicle.getImageBanner(),
-        );
+        await this.storage.delete(vehicle.getImageBanner());
 
         await this.repository.deleteVehicle({
             id: request.id,
@@ -54,8 +38,7 @@ export class DeleteVehicleUseCase extends BaseUseCase<
         return {
             success: true,
 
-            message:
-                "Vehicle deleted successfully",
+            message: "Vehicle deleted successfully",
         };
     }
 }

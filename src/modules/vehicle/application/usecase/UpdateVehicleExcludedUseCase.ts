@@ -2,68 +2,44 @@
 // src/modules/vehicle/application/use-cases/update-excluded/UpdateVehicleExcludedUseCase.ts
 
 import { BaseUseCase } from "@/core/base/BaseUseCase";
-
-import {
-    VehicleExcludedEntity,
-} from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
-
-import { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
-
-import {
-    UpdateVehicleExcludedRequestDTO,
-} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
-
-import {
-    VehicleExcludedResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { UpdateVehicleExcludedRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { VehicleExcludedResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import { VehicleExcludedEntity } from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
+import type { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
 
 export class UpdateVehicleExcludedUseCase extends BaseUseCase<
     UpdateVehicleExcludedRequestDTO,
     VehicleExcludedResponseDTO
 > {
-    constructor(
-        private readonly repository: VehicleRepositoryInterface,
-    ) {
+    constructor(private readonly repository: VehicleRepositoryInterface) {
         super();
     }
 
     protected async handle(
-        request: UpdateVehicleExcludedRequestDTO,
+        request: UpdateVehicleExcludedRequestDTO
     ): Promise<VehicleExcludedResponseDTO> {
-        const excluded =
-            new VehicleExcludedEntity({
-                id: request.id,
+        const excluded = new VehicleExcludedEntity({
+            id: request.id,
 
-                vehicleId:
-                request.vehicleId,
+            vehicleId: request.vehicleId,
 
-                content:
-                request.content,
+            content: request.content,
 
-                sortOrder:
-                    request.sortOrder ??
-                    0,
-            });
+            sortOrder: request.sortOrder ?? 0,
+        });
 
-        const updated =
-            await this.repository.updateExcluded(
-                {
-                    entity:
-                    excluded,
-                },
-            );
+        const updated = await this.repository.updateExcluded({
+            entity: excluded,
+        });
 
         return {
             id: updated.getId(),
 
-            vehicleId:
-                updated.getVehicleId(),
+            vehicleId: updated.getVehicleId(),
 
-            content:
-                updated.getContent(),
+            content: updated.getContent(),
 
-            sortOrder:
-                updated.getSortOrder(),
+            sortOrder: updated.getSortOrder(),
         };
     }
 }

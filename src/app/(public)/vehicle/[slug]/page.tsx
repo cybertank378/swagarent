@@ -16,16 +16,8 @@ interface Props {
  VEHICLE DETAIL PAGE
 ========================================================= */
 
-export default async function Page({
-                                       params,
-                                   }: Props) {
-    const {
-        slug,
-    } = await params;
+export default async function Page({ params }: Props) {
+    const { slug } = await params;
 
-    return (
-        <VehicleDetailPage
-            slug={slug}
-        />
-    );
+    return <VehicleDetailPage slug={slug} />;
 }

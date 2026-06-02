@@ -1,23 +1,17 @@
 "use client";
 
-import React, {
-    forwardRef,
-    type InputHTMLAttributes,
-    useState,
-    type ReactNode,
-} from "react";
+import clsx from "clsx";
+import React, { forwardRef, type InputHTMLAttributes, type ReactNode, useState } from "react";
 import type { IconType } from "react-icons";
 import { MdVisibility, MdVisibilityOff } from "react-icons/md";
-import clsx from "clsx";
-import FormHelperText from "@/shared/component/Form/FormHelperText";
 import FormControl from "@/shared/component/Form/FormControl";
+import FormHelperText from "@/shared/component/Form/FormHelperText";
 import FormLabel from "@/shared/component/Form/FormLabel";
 
 type Variant = "outlined" | "filled" | "custom";
 type Size = "lg" | "md" | "sm";
 
-interface Props
-    extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
     label?: ReactNode;
     helperText?: string;
     variant?: Variant;
@@ -71,7 +65,7 @@ const TextField = forwardRef<HTMLInputElement, Props>(
             value,
             ...props
         },
-        ref,
+        ref
     ) => {
         const [showPassword, setShowPassword] = useState(false);
         const [internalError, setInternalError] = useState<string | null>(null);
@@ -79,15 +73,9 @@ const TextField = forwardRef<HTMLInputElement, Props>(
         const isPassword = type === "password";
 
         const inputType =
-            enablePasswordToggle && isPassword
-                ? showPassword
-                    ? "text"
-                    : "password"
-                : type;
+            enablePasswordToggle && isPassword ? (showPassword ? "text" : "password") : type;
 
-        const ToggleIcon = showPassword
-            ? MdVisibilityOff
-            : MdVisibility;
+        const ToggleIcon = showPassword ? MdVisibilityOff : MdVisibility;
 
         const handleChange: React.ChangeEventHandler<HTMLInputElement> = (e) => {
             const newValue = e.target.value;
@@ -108,33 +96,20 @@ const TextField = forwardRef<HTMLInputElement, Props>(
         };
 
         // 🔥 HANDLE EXTERNAL ERROR
-        const externalErrorMessage =
-            typeof error === "string" ? error : null;
+        const externalErrorMessage = typeof error === "string" ? error : null;
 
-        const externalErrorBoolean =
-            typeof error === "boolean" ? error : !!externalErrorMessage;
+        const externalErrorBoolean = typeof error === "boolean" ? error : !!externalErrorMessage;
 
         const finalError = externalErrorBoolean || !!internalError;
 
-        const finalMessage =
-            internalError ?? externalErrorMessage ?? null;
+        const finalMessage = internalError ?? externalErrorMessage ?? null;
 
         return (
-
-            <FormControl
-                error={finalError}
-                success={success}
-                disabled={disabled}
-            >
+            <FormControl error={finalError} success={success} disabled={disabled}>
                 {label && <FormLabel>{label}</FormLabel>}
 
                 <div className="relative flex items-center">
-                    {LeftIcon && (
-                        <LeftIcon
-                            size={16}
-                            className="absolute left-3 text-gray-400"
-                        />
-                    )}
+                    {LeftIcon && <LeftIcon size={16} className="absolute left-3 text-gray-400" />}
 
                     <input
                         ref={ref}
@@ -149,21 +124,17 @@ const TextField = forwardRef<HTMLInputElement, Props>(
                             "placeholder:text-gray-600",
                             sizeMap[size],
                             variantMap[variant],
-                            finalError &&
-                            "border-red-500 focus:ring-2 focus:ring-red-200",
+                            finalError && "border-red-500 focus:ring-2 focus:ring-red-200",
                             success &&
+                                !finalError &&
+                                "border-green-500 focus:ring-2 focus:ring-green-200",
                             !finalError &&
-                            "border-green-500 focus:ring-2 focus:ring-green-200",
-                            !finalError &&
-                            !success &&
-                            "border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200",
+                                !success &&
+                                "border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200",
                             LeftIcon && "pl-9",
-                            (RightIcon ||
-                                (enablePasswordToggle && isPassword)) &&
-                            "pr-9",
-                            disabled &&
-                            "bg-gray-100 text-gray-400 cursor-not-allowed",
-                            className,
+                            (RightIcon || (enablePasswordToggle && isPassword)) && "pr-9",
+                            disabled && "bg-gray-100 text-gray-400 cursor-not-allowed",
+                            className
                         )}
                         {...props}
                     />
@@ -172,9 +143,7 @@ const TextField = forwardRef<HTMLInputElement, Props>(
                     {enablePasswordToggle && isPassword && (
                         <button
                             type="button"
-                            onClick={() =>
-                                setShowPassword((prev) => !prev)
-                            }
+                            onClick={() => setShowPassword((prev) => !prev)}
                             className="absolute right-3 text-gray-400 hover:text-gray-600"
                             tabIndex={-1}
                         >
@@ -184,25 +153,16 @@ const TextField = forwardRef<HTMLInputElement, Props>(
 
                     {/* Custom Right Icon */}
                     {!enablePasswordToggle && RightIcon && (
-                        <RightIcon
-                            size={16}
-                            className="absolute right-3 text-gray-400"
-                        />
+                        <RightIcon size={16} className="absolute right-3 text-gray-400" />
                     )}
                 </div>
 
                 {/* 🔥 MESSAGE SECTION — SELALU DI BAWAH FIELD */}
                 <div className="mt-1 space-y-1">
-                    {finalMessage && (
-                        <FormHelperText error>
-                            {finalMessage}
-                        </FormHelperText>
-                    )}
+                    {finalMessage && <FormHelperText error>{finalMessage}</FormHelperText>}
 
                     {!finalMessage && helperText && (
-                        <FormHelperText success={success}>
-                            {helperText}
-                        </FormHelperText>
+                        <FormHelperText success={success}>{helperText}</FormHelperText>
                     )}
 
                     {showCounter && maxLengthValue && (
@@ -213,7 +173,7 @@ const TextField = forwardRef<HTMLInputElement, Props>(
                 </div>
             </FormControl>
         );
-    },
+    }
 );
 
 TextField.displayName = "TextField";

@@ -2,35 +2,25 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
-import Link from "next/link";
-
-import {
-    FaEnvelope,
-    FaPhone,
-    FaUser,
-} from "react-icons/fa";
+import { FaEnvelope, FaPhone, FaUser } from "react-icons/fa";
 
 import Button from "@/shared/component/Button";
 
 import Checkbox from "@/shared/component/Checkbox";
-
-import TextField from "@/shared/component/TextField";
+import FormControl from "@/shared/component/Form/FormControl";
 
 import TextAreaField from "@/shared/component/TextAreaField";
-
-import FormControl from "@/shared/component/Form/FormControl";
+import TextField from "@/shared/component/TextField";
 
 /* =========================================================
  COMPONENT
 ========================================================= */
 
 export default function ContactForm() {
-    const [
-        agreement,
-        setAgreement,
-    ] = useState(false);
+    const [agreement, setAgreement] = useState(false);
 
     return (
         <form className="space-y-6">
@@ -111,26 +101,19 @@ export default function ContactForm() {
                 <div className="flex items-start gap-3 text-sm text-gray-700">
                     <Checkbox
                         checked={agreement}
-                        onChange={(e) =>
-                            setAgreement(
-                                e.target.checked,
-                            )
-                        }
+                        onChange={(e) => setAgreement(e.target.checked)}
                         className="mt-1"
                     />
 
                     <span>
                         Saya setuju dengan{" "}
-
                         <Link
                             href="/term"
                             className="font-medium text-indigo-600 transition hover:underline"
                         >
                             Syarat Layanan
-                        </Link>
-
-                        {" "}dan{" "}
-
+                        </Link>{" "}
+                        dan{" "}
                         <Link
                             href="/privacy"
                             className="font-medium text-indigo-600 transition hover:underline"
@@ -145,13 +128,7 @@ export default function ContactForm() {
              SUBMIT BUTTON
             ===================================== */}
 
-            <Button
-                type="submit"
-                size="lg"
-                color="primary"
-                variant="filled"
-                className="px-8"
-            >
+            <Button type="submit" size="lg" color="primary" variant="filled" className="px-8">
                 Kirim Pesan
             </Button>
         </form>

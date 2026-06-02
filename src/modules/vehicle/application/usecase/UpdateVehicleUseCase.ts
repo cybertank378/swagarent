@@ -5,171 +5,112 @@ import slugify from "slugify";
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
 import { AppError } from "@/core/errors/AppError";
-
-import { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
-
-import {
-    UpdateVehicleRequestDTO,
-} from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
-
-import {
-    UpdateVehicleResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
-
-import {
-    VehicleEntity,
-} from "@/modules/vehicle/domain/entity/VehicleEntity";
+import type { UpdateVehicleRequestDTO } from "@/modules/vehicle/domain/dto/VehicleRequestDTO";
+import type { UpdateVehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import { VehicleEntity } from "@/modules/vehicle/domain/entity/VehicleEntity";
+import type { VehicleRepositoryInterface } from "@/modules/vehicle/domain/interfaces/VehicleRepositoryInterface";
 
 export class UpdateVehicleUseCase extends BaseUseCase<
     UpdateVehicleRequestDTO,
     UpdateVehicleResponseDTO
 > {
-    constructor(
-        private readonly repository: VehicleRepositoryInterface,
-    ) {
+    constructor(private readonly repository: VehicleRepositoryInterface) {
         super();
     }
 
-    protected async handle(
-        request: UpdateVehicleRequestDTO,
-    ): Promise<UpdateVehicleResponseDTO> {
-        const current =
-            await this.repository.findById({
-                id: request.id,
-            });
+    protected async handle(request: UpdateVehicleRequestDTO): Promise<UpdateVehicleResponseDTO> {
+        const current = await this.repository.findById({
+            id: request.id,
+        });
 
         if (!current) {
-            throw new AppError(
-                "Vehicle not found",
-                404,
-            );
+            throw new AppError("Vehicle not found", 404);
         }
 
-        const slug =
-            slugify(
-                request.name,
-                {
-                    lower: true,
-                    strict: true,
-                },
-            );
+        const slug = slugify(request.name, {
+            lower: true,
+            strict: true,
+        });
 
-        const vehicle =
-            new VehicleEntity({
-                id: current.getId(),
+        const vehicle = new VehicleEntity({
+            id: current.getId(),
 
-                name:
-                request.name,
+            name: request.name,
 
-                slug,
+            slug,
 
-                subtitle:
-                request.subtitle,
+            subtitle: request.subtitle,
 
-                type:
-                request.type,
+            type: request.type,
 
-                location:
-                request.location,
+            location: request.location,
 
-                fuel:
-                request.fuel,
+            fuel: request.fuel,
 
-                transmission:
-                request.transmission,
+            transmission: request.transmission,
 
-                seats:
-                request.seats,
+            seats: request.seats,
 
-                pricePerDay:
-                request.pricePerDay,
+            pricePerDay: request.pricePerDay,
 
-                imageBanner:
-                request.imageBanner,
+            imageBanner: request.imageBanner,
 
-                mileage:
-                request.mileage,
+            mileage: request.mileage,
 
-                overview:
-                request.overview,
+            overview: request.overview,
 
-                status:
-                request.status,
+            status: request.status,
 
-                isFeatured:
-                request.isFeatured,
+            isFeatured: request.isFeatured,
 
-                isActive:
-                request.isActive,
+            isActive: request.isActive,
 
-                createdAt:
-                    current.getCreatedAt(),
-            });
+            createdAt: current.getCreatedAt(),
+        });
 
-        const updated =
-            await this.repository.updateVehicle({
-                entity:
-                vehicle,
-            });
+        const updated = await this.repository.updateVehicle({
+            entity: vehicle,
+        });
 
         return {
-            message:
-                "Vehicle updated successfully",
+            message: "Vehicle updated successfully",
 
             vehicle: {
-                id:
-                    updated.getId(),
+                id: updated.getId(),
 
-                name:
-                    updated.getName(),
+                name: updated.getName(),
 
-                slug:
-                    updated.getSlug(),
+                slug: updated.getSlug(),
 
-                subtitle:
-                    updated.getSubtitle(),
+                subtitle: updated.getSubtitle(),
 
-                type:
-                    updated.getType(),
+                type: updated.getType(),
 
-                location:
-                    updated.getLocation(),
+                location: updated.getLocation(),
 
-                fuel:
-                    updated.getFuel(),
+                fuel: updated.getFuel(),
 
-                transmission:
-                    updated.getTransmission(),
+                transmission: updated.getTransmission(),
 
-                seats:
-                    updated.getSeats(),
+                seats: updated.getSeats(),
 
-                pricePerDay:
-                    updated.getPricePerDay(),
+                pricePerDay: updated.getPricePerDay(),
 
-                imageBanner:
-                    updated.getImageBanner(),
+                imageBanner: updated.getImageBanner(),
 
-                mileage:
-                    updated.getMileage(),
+                mileage: updated.getMileage(),
 
-                overview:
-                    updated.getOverview(),
+                overview: updated.getOverview(),
 
-                status:
-                    updated.getStatus(),
+                status: updated.getStatus(),
 
-                isFeatured:
-                    updated.getIsFeatured(),
+                isFeatured: updated.getIsFeatured(),
 
-                isActive:
-                    updated.getIsActive(),
+                isActive: updated.getIsActive(),
 
-                createdAt:
-                    updated.getCreatedAt(),
+                createdAt: updated.getCreatedAt(),
 
-                updatedAt:
-                    updated.getUpdatedAt(),
+                updatedAt: updated.getUpdatedAt(),
             },
         };
     }

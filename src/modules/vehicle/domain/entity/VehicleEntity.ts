@@ -1,14 +1,9 @@
 //Files: src/modules/vehicle/domain/entity/VehicleEntity.ts
 
 import { BaseEntity } from "@/core/base/BaseEntity";
-import { BaseEntityProps } from "@/core/base/BaseEntityProps";
+import type { BaseEntityProps } from "@/core/base/BaseEntityProps";
 
-import {
-    VehicleType,
-    FuelType,
-    TransmissionType,
-    VehicleStatus,
-} from "@/libs/enums";
+import type { FuelType, TransmissionType, VehicleStatus, VehicleType } from "@/libs/enums";
 
 export interface VehicleEntityProps extends BaseEntityProps {
     slug: string;
@@ -83,9 +78,7 @@ export class VehicleEntity extends BaseEntity {
 
     private deletedBy?: string | null;
 
-    constructor(
-        props: VehicleEntityProps,
-    ) {
+    constructor(props: VehicleEntityProps) {
         super(props);
 
         this.slug = props.slug;
@@ -118,7 +111,7 @@ export class VehicleEntity extends BaseEntity {
 
         this.isActive = props.isActive ?? true;
 
-        this.createdBy =props.createdBy ?? null;
+        this.createdBy = props.createdBy ?? null;
 
         this.updatedBy = props.updatedBy ?? null;
 
@@ -165,10 +158,7 @@ export class VehicleEntity extends BaseEntity {
         return this.imageBanner;
     }
 
-    getMileage():
-        | string
-        | null
-        | undefined {
+    getMileage(): string | null | undefined {
         return this.mileage;
     }
 
@@ -188,54 +178,37 @@ export class VehicleEntity extends BaseEntity {
         return this.isActive;
     }
 
-    getCreatedBy():
-        | string
-        | null
-        | undefined {
+    getCreatedBy(): string | null | undefined {
         return this.createdBy;
     }
 
-    getUpdatedBy():
-        | string
-        | null
-        | undefined {
+    getUpdatedBy(): string | null | undefined {
         return this.updatedBy;
     }
 
-    getDeletedBy():
-        | string
-        | null
-        | undefined {
+    getDeletedBy(): string | null | undefined {
         return this.deletedBy;
     }
 
-    setBanner(
-        image: string,
-    ): void {
+    setBanner(image: string): void {
         this.imageBanner = image;
 
         this.touch();
     }
 
-    setFeatured(
-        value: boolean,
-    ): void {
+    setFeatured(value: boolean): void {
         this.isFeatured = value;
 
         this.touch();
     }
 
-    setActive(
-        value: boolean,
-    ): void {
+    setActive(value: boolean): void {
         this.isActive = value;
 
         this.touch();
     }
 
-    setStatus(
-        status: VehicleStatus,
-    ): void {
+    setStatus(status: VehicleStatus): void {
         this.status = status;
         this.touch();
     }
@@ -245,16 +218,16 @@ export class VehicleEntity extends BaseEntity {
             id: this.getId(),
             slug: this.slug,
             name: this.name,
-            subtitle:this.subtitle,
+            subtitle: this.subtitle,
             type: this.type,
-            location:this.location,
+            location: this.location,
             fuel: this.fuel,
-            transmission:this.transmission,
+            transmission: this.transmission,
             seats: this.seats,
-            pricePerDay:this.pricePerDay,
-            imageBanner:this.imageBanner,
-            mileage:this.mileage,
-            overview:this.overview,
+            pricePerDay: this.pricePerDay,
+            imageBanner: this.imageBanner,
+            mileage: this.mileage,
+            overview: this.overview,
             status: this.status,
             isFeatured: this.isFeatured,
             isActive: this.isActive,

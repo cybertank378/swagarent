@@ -1,7 +1,7 @@
 // File: src/sections/vehicle/atomic/InputBox.tsx
-'use client';
+"use client";
 
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface InputBoxProps {
     icon: ReactNode;
@@ -13,13 +13,13 @@ interface InputBoxProps {
 }
 
 export default function InputBox({
-                                     icon,
-                                     label,
-                                     value,
-                                     onChangeAction,
-                                     placeholder,
-                                     type = "text", // default ke text
-                                 }: InputBoxProps) {
+    icon,
+    label,
+    value,
+    onChangeAction,
+    placeholder,
+    type = "text", // default ke text
+}: InputBoxProps) {
     return (
         <div className="flex flex-col">
             <label className="text-sm font-semibold mb-1">{label}</label>

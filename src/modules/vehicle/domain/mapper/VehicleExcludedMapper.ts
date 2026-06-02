@@ -1,53 +1,34 @@
 //Files:  src/modules/vehicle/domain/mapper/VehicleExcludedMapper.ts
 
-import {
-    VehicleExcludedEntity,
-} from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
-
-import {
-    VehicleExcludedPayload,
-} from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import type { VehicleExcludedPayload } from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import { VehicleExcludedEntity } from "@/modules/vehicle/domain/entity/VehicleExcludedEntity";
 
 export class VehicleExcludedMapper {
-    static toEntity(
-        payload: VehicleExcludedPayload,
-    ): VehicleExcludedEntity {
+    static toEntity(payload: VehicleExcludedPayload): VehicleExcludedEntity {
         return new VehicleExcludedEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            vehicleId:
-            payload.vehicleId,
+            vehicleId: payload.vehicleId,
 
-            content:
-            payload.content,
+            content: payload.content,
 
-            sortOrder:
-            payload.sortOrder,
+            sortOrder: payload.sortOrder,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
-    static toObject(
-        entity: VehicleExcludedEntity,
-    ) {
+    static toObject(entity: VehicleExcludedEntity) {
         return {
-            vehicleId:
-                entity.getVehicleId(),
+            vehicleId: entity.getVehicleId(),
 
-            content:
-                entity.getContent(),
+            content: entity.getContent(),
 
-            sortOrder:
-                entity.getSortOrder(),
+            sortOrder: entity.getSortOrder(),
         };
     }
 }

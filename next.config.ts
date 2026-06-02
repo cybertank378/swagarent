@@ -23,12 +23,7 @@ const securityHeaders = [
     },
     {
         key: "Permissions-Policy",
-        value: [
-            "camera=()",
-            "microphone=()",
-            "geolocation=()",
-            "interest-cohort=()",
-        ].join(", "),
+        value: ["camera=()", "microphone=()", "geolocation=()", "interest-cohort=()"].join(", "),
     },
 
     // CSP sangat penting
@@ -70,12 +65,11 @@ const securityHeaders = [
     // HTTPS only
     ...(isProd
         ? [
-            {
-                key: "Strict-Transport-Security",
-                value:
-                    "max-age=63072000; includeSubDomains; preload",
-            },
-        ]
+              {
+                  key: "Strict-Transport-Security",
+                  value: "max-age=63072000; includeSubDomains; preload",
+              },
+          ]
         : []),
 ];
 
@@ -93,32 +87,11 @@ const nextConfig: NextConfig = {
 
         disableStaticImages: false,
 
-        formats: [
-            "image/avif",
-            "image/webp",
-        ],
+        formats: ["image/avif", "image/webp"],
 
-        deviceSizes: [
-            640,
-            750,
-            828,
-            1080,
-            1200,
-            1920,
-            2048,
-            3840,
-        ],
+        deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
 
-        imageSizes: [
-            16,
-            32,
-            48,
-            64,
-            96,
-            128,
-            256,
-            384,
-        ],
+        imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
 
         remotePatterns: [
             {
@@ -148,8 +121,7 @@ const nextConfig: NextConfig = {
                 headers: [
                     {
                         key: "Cache-Control",
-                        value:
-                            "public, max-age=31536000, immutable",
+                        value: "public, max-age=31536000, immutable",
                     },
                 ],
             },
@@ -157,9 +129,7 @@ const nextConfig: NextConfig = {
     },
 
     experimental: {
-        optimizePackageImports: [
-            "react-icon",
-        ],
+        optimizePackageImports: ["react-icon"],
     },
 };
 

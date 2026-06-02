@@ -1,53 +1,34 @@
 //Files: src/modules/vehicle/domain/mapper/VehicleTermMapper.ts
 
-import {
-    VehicleTermEntity,
-} from "@/modules/vehicle/domain/entity/VehicleTermEntity";
-
-import {
-    VehicleTermPayload,
-} from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import type { VehicleTermPayload } from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import { VehicleTermEntity } from "@/modules/vehicle/domain/entity/VehicleTermEntity";
 
 export class VehicleTermMapper {
-    static toEntity(
-        payload: VehicleTermPayload,
-    ): VehicleTermEntity {
+    static toEntity(payload: VehicleTermPayload): VehicleTermEntity {
         return new VehicleTermEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            vehicleId:
-            payload.vehicleId,
+            vehicleId: payload.vehicleId,
 
-            content:
-            payload.content,
+            content: payload.content,
 
-            sortOrder:
-            payload.sortOrder,
+            sortOrder: payload.sortOrder,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
-    static toObject(
-        entity: VehicleTermEntity,
-    ) {
+    static toObject(entity: VehicleTermEntity) {
         return {
-            vehicleId:
-                entity.getVehicleId(),
+            vehicleId: entity.getVehicleId(),
 
-            content:
-                entity.getContent(),
+            content: entity.getContent(),
 
-            sortOrder:
-                entity.getSortOrder(),
+            sortOrder: entity.getSortOrder(),
         };
     }
 }

@@ -12,5 +12,3 @@ export function sendWhatsAppMessage(message: string, phoneNumber = "628528102967
     console.log("Opening WhatsApp:", url); // Debug
     window.open(url, "_blank", "noopener,noreferrer");
 }
-
-

@@ -2,9 +2,7 @@
 
 import type { MetadataRoute } from "next";
 
-import {
-    SITE_URL,
-} from "@/libs/seo/seo.config";
+import { SITE_URL } from "@/libs/seo/seo.config";
 
 export default function robots(): MetadataRoute.Robots {
     return {
@@ -14,12 +12,7 @@ export default function robots(): MetadataRoute.Robots {
 
                 allow: "/",
 
-                disallow: [
-                    "/api/",
-                    "/admin/",
-                    "/dashboard/",
-                    "/protected/",
-                ],
+                disallow: ["/api/", "/admin/", "/dashboard/", "/protected/"],
             },
         ],
 

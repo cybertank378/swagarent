@@ -1,53 +1,34 @@
 // Files : src/modules/vehicle/domain/mapper/VehicleGalleryMapper.ts
 
-import {
-    VehicleGalleryEntity,
-} from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
-
-import {
-    VehicleGalleryPayload,
-} from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import type { VehicleGalleryPayload } from "@/modules/vehicle/domain/builder/VehicleQueryBuilder";
+import { VehicleGalleryEntity } from "@/modules/vehicle/domain/entity/VehicleGalleryEntity";
 
 export class VehicleGalleryMapper {
-    static toEntity(
-        payload: VehicleGalleryPayload,
-    ): VehicleGalleryEntity {
+    static toEntity(payload: VehicleGalleryPayload): VehicleGalleryEntity {
         return new VehicleGalleryEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            vehicleId:
-            payload.vehicleId,
+            vehicleId: payload.vehicleId,
 
-            imageUrl:
-            payload.imageUrl,
+            imageUrl: payload.imageUrl,
 
-            sortOrder:
-            payload.sortOrder,
+            sortOrder: payload.sortOrder,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
-    static toObject(
-        entity: VehicleGalleryEntity,
-    ) {
+    static toObject(entity: VehicleGalleryEntity) {
         return {
-            vehicleId:
-                entity.getVehicleId(),
+            vehicleId: entity.getVehicleId(),
 
-            imageUrl:
-                entity.getImageUrl(),
+            imageUrl: entity.getImageUrl(),
 
-            sortOrder:
-                entity.getSortOrder(),
+            sortOrder: entity.getSortOrder(),
         };
     }
 }

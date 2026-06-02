@@ -1,11 +1,11 @@
 //Files: src/core/base/BaseEntityProps.ts
 
 export interface BaseEntityProps {
-  id?: string;
+    id?: string;
 
-  createdAt?: Date;
+    createdAt?: Date;
 
-  updatedAt?: Date | null;
+    updatedAt?: Date | null;
 
-  deletedAt?: Date | null;
+    deletedAt?: Date | null;
 }

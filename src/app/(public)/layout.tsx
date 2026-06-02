@@ -1,7 +1,5 @@
 //Files: src/app/(public)/layout.tsx
-import type {
-    ReactNode,
-} from "react";
+import type { ReactNode } from "react";
 
 import Layout from "@/shared/ui/layout/front/Layout";
 
@@ -17,12 +15,6 @@ interface Props {
  PUBLIC LAYOUT
 ========================================================= */
 
-export default function PublicLayout({
-                                         children,
-                                     }: Props) {
-    return (
-        <Layout>
-            {children}
-        </Layout>
-    );
+export default function PublicLayout({ children }: Props) {
+    return <Layout>{children}</Layout>;
 }

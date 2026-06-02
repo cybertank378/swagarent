@@ -1,5 +1,5 @@
 // File: ./src/sections/contact/atomic/InputField.tsx
-import { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes } from "react";
 
 export default function InputField(props: InputHTMLAttributes<HTMLInputElement>) {
     return (

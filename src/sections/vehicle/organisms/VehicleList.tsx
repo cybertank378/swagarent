@@ -3,27 +3,13 @@
 
 "use client";
 
-import {
-    useEffect,
-    useMemo,
-    useState,
-} from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import {
-    sendWhatsAppMessage,
-} from "@/libs/utils/sendWhatsAppMessage";
-
-import VehicleSearchBar from "@/sections/landing/atomic/VehicleSearchBar";
-
+import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
+import type { VehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
+import type { useVehicleApi } from "@/modules/vehicle/presentation/hooks/useVehicleApi";
 import VehicleCardGrid from "@/sections/landing/atomic/VehicleCardGrid";
-
-import {
-    VehicleResponseDTO,
-} from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
-
-import {
-    useVehicleApi,
-} from "@/modules/vehicle/presentation/hooks/useVehicleApi";
+import VehicleSearchBar from "@/sections/landing/atomic/VehicleSearchBar";
 
 interface Props {
     api: ReturnType<typeof useVehicleApi>;
@@ -56,42 +42,26 @@ interface VehicleCardItem {
 ========================================================= */
 
 export default function VehicleList({ api }: Props) {
-    const {
-        findAll,
-        loading,
-    } = api;
+    const { findAll, loading } = api;
 
-    const [filter, setFilter] =
-        useState("");
+    const [filter, setFilter] = useState("");
 
-    const [vehicles, setVehicles] =
-        useState<
-            ReadonlyArray<VehicleResponseDTO>
-        >([]);
+    const [vehicles, setVehicles] = useState<ReadonlyArray<VehicleResponseDTO>>([]);
 
     /* =====================================================
      LOAD VEHICLES
     ===================================================== */
 
     useEffect(() => {
-        const loadVehicles =
-            async () => {
-                try {
-                    const result =
-                        await findAll();
+        const loadVehicles = async () => {
+            try {
+                const result = await findAll();
 
-                    setVehicles(
-                        result ?? [],
-                    );
-                } catch (
-                    err
-                    ) {
-                    console.error(
-                        "Gagal memuat data kendaraan:",
-                        err,
-                    );
-                }
-            };
+                setVehicles(result ?? []);
+            } catch (err) {
+                console.error("Gagal memuat data kendaraan:", err);
+            }
+        };
 
         loadVehicles();
     }, []);
@@ -100,95 +70,49 @@ export default function VehicleList({ api }: Props) {
      BOOK NOW
     ===================================================== */
 
-    const handleBookNow = (
-        name: string,
-    ) => {
+    const handleBookNow = (name: string) => {
         const message = `Halo Admin, saya tertarik untuk menyewa kendaraan *${name}*. Mohon informasinya.`;
 
-        sendWhatsAppMessage(
-            message,
-        );
+        sendWhatsAppMessage(message);
     };
 
     /* =====================================================
      FILTERED VEHICLES
     ===================================================== */
 
-    const filteredVehicles =
-        useMemo(() => {
-            return vehicles
-                .filter(
-                    (
-                        vehicle,
-                    ) =>
-                        vehicle.name
-                            .toLowerCase()
-                            .includes(
-                                filter.toLowerCase(),
-                            ),
-                )
-                .sort(
-                    (
-                        a,
-                        b,
-                    ) =>
-                        a.pricePerDay -
-                        b.pricePerDay,
-                );
-        }, [
-            vehicles,
-            filter,
-        ]);
+    const filteredVehicles = useMemo(() => {
+        return vehicles
+            .filter((vehicle) => vehicle.name.toLowerCase().includes(filter.toLowerCase()))
+            .sort((a, b) => a.pricePerDay - b.pricePerDay);
+    }, [vehicles, filter]);
 
     /* =====================================================
      MAPPED VEHICLES
     ===================================================== */
 
-    const mappedVehicles:
-        VehicleCardItem[] =
-        filteredVehicles.map(
-            (
-                vehicle,
-            ) => ({
-                slug:
-                vehicle.slug,
+    const mappedVehicles: VehicleCardItem[] = filteredVehicles.map((vehicle) => ({
+        slug: vehicle.slug,
 
-                name:
-                vehicle.name,
+        name: vehicle.name,
 
-                imageBanner:
-                vehicle.imageBanner,
+        imageBanner: vehicle.imageBanner,
 
-                location:
-                vehicle.location,
+        location: vehicle.location,
 
-                fuel:
-                vehicle.fuel,
+        fuel: vehicle.fuel,
 
-                transmission:
-                vehicle.transmission,
+        transmission: vehicle.transmission,
 
-                seats:
-                vehicle.seats,
+        seats: vehicle.seats,
 
-                price:
-                    new Intl.NumberFormat(
-                        "id-ID",
-                        {
-                            style:
-                                "currency",
+        price: new Intl.NumberFormat("id-ID", {
+            style: "currency",
 
-                            currency:
-                                "IDR",
+            currency: "IDR",
 
-                            maximumFractionDigits:
-                                0,
-                        },
-                    ).format(
-                        vehicle.pricePerDay,
-                    ),
-            }),
-        );
+            maximumFractionDigits: 0,
+        }).format(vehicle.pricePerDay),
+    }));
 
     /* =====================================================
      RENDER
@@ -212,14 +136,7 @@ export default function VehicleList({ api }: Props) {
                         </p>
                     </div>
 
-                    <VehicleSearchBar
-                        filter={
-                            filter
-                        }
-                        setFilterAction={
-                            setFilter
-                        }
-                    />
+                    <VehicleSearchBar filter={filter} setFilterAction={setFilter} />
                 </div>
 
                 {/* =====================================
@@ -227,18 +144,10 @@ export default function VehicleList({ api }: Props) {
                 ===================================== */}
 
                 <VehicleCardGrid
-                    vehicles={
-                        mappedVehicles
-                    }
-                    isLoading={
-                        loading
-                    }
-                    filter={
-                        filter
-                    }
-                    onBookNowAction={
-                        handleBookNow
-                    }
+                    vehicles={mappedVehicles}
+                    isLoading={loading}
+                    filter={filter}
+                    onBookNowAction={handleBookNow}
                 />
             </div>
         </section>

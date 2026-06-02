@@ -1,9 +1,9 @@
 //File: src/shared/ui/component/WhatsAppFloatingButton.tsx
 
-'use client';
+"use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
 
 export default function WhatsAppFloatingButton() {
@@ -22,7 +22,7 @@ export default function WhatsAppFloatingButton() {
                 transition={{
                     duration: 1.5,
                     repeat: Infinity,
-                    ease: "easeInOut"
+                    ease: "easeInOut",
                 }}
             >
                 <Image

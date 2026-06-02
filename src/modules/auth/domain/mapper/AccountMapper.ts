@@ -1,54 +1,36 @@
 //Files: src/modules/auth/domain/mapper/AccountMapper.ts
 
-import {
-    AccountEntity,
-} from "@/modules/auth/domain/entity/AccountEntity";
-
-import {
-    AccountPayload,
-} from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import type { AccountPayload } from "@/modules/auth/domain/builder/AuthQueryBuilder";
+import { AccountEntity } from "@/modules/auth/domain/entity/AccountEntity";
 
 export class AccountMapper {
     /* =====================================================
      TO ENTITY
     ===================================================== */
 
-    static toEntity(
-        payload: AccountPayload,
-    ): AccountEntity {
+    static toEntity(payload: AccountPayload): AccountEntity {
         return new AccountEntity({
-            id:
-            payload.id,
+            id: payload.id,
 
-            userId:
-            payload.userId,
+            userId: payload.userId,
 
-            providerType:
-            payload.providerType,
+            providerType: payload.providerType,
 
-            provider:
-            payload.provider,
+            provider: payload.provider,
 
-            providerAccountId:
-            payload.providerAccountId,
+            providerAccountId: payload.providerAccountId,
 
-            refreshToken:
-            payload.refreshToken,
+            refreshToken: payload.refreshToken,
 
-            accessToken:
-            payload.accessToken,
+            accessToken: payload.accessToken,
 
-            accessTokenExpires:
-            payload.accessTokenExpires,
+            accessTokenExpires: payload.accessTokenExpires,
 
-            createdAt:
-            payload.createdAt,
+            createdAt: payload.createdAt,
 
-            updatedAt:
-            payload.updatedAt,
+            updatedAt: payload.updatedAt,
 
-            deletedAt:
-            payload.deletedAt,
+            deletedAt: payload.deletedAt,
         });
     }
 
@@ -56,30 +38,21 @@ export class AccountMapper {
      TO OBJECT
     ===================================================== */
 
-    static toObject(
-        entity: AccountEntity,
-    ) {
+    static toObject(entity: AccountEntity) {
         return {
-            userId:
-                entity.getUserId(),
+            userId: entity.getUserId(),
 
-            providerType:
-                entity.getProviderType(),
+            providerType: entity.getProviderType(),
 
-            provider:
-                entity.getProvider(),
+            provider: entity.getProvider(),
 
-            providerAccountId:
-                entity.getProviderAccountId(),
+            providerAccountId: entity.getProviderAccountId(),
 
-            refreshToken:
-                entity.getRefreshToken(),
+            refreshToken: entity.getRefreshToken(),
 
-            accessToken:
-                entity.getAccessToken(),
+            accessToken: entity.getAccessToken(),
 
-            accessTokenExpires:
-                entity.getAccessTokenExpires(),
+            accessTokenExpires: entity.getAccessTokenExpires(),
         };
     }
 }

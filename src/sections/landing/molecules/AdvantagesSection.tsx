@@ -2,13 +2,7 @@
 
 "use client";
 
-import {
-    FaCalendarAlt,
-    FaCar,
-    FaDollarSign,
-    FaHeadset,
-    FaMobileAlt,
-} from "react-icons/fa";
+import { FaCalendarAlt, FaCar, FaDollarSign, FaHeadset, FaMobileAlt } from "react-icons/fa";
 
 import Heading from "@/sections/landing/atomic/Heading";
 
@@ -22,31 +16,25 @@ const rowOne = [
     {
         title: "Harga Kompetitif",
 
-        desc:
-            "Tarif terjangkau tanpa biaya tersembunyi. Apa yang Anda lihat adalah apa yang Anda bayar.",
+        desc: "Tarif terjangkau tanpa biaya tersembunyi. Apa yang Anda lihat adalah apa yang Anda bayar.",
 
-        icon:
-            <FaDollarSign />,
+        icon: <FaDollarSign />,
     },
 
     {
         title: "Dukungan 24/7",
 
-        desc:
-            "Kami siap membantu Anda kapan saja, siang maupun malam.",
+        desc: "Kami siap membantu Anda kapan saja, siang maupun malam.",
 
-        icon:
-            <FaHeadset />,
+        icon: <FaHeadset />,
     },
 
     {
         title: "Proses Booking Mudah",
 
-        desc:
-            "Pesan kendaraan dengan mudah melalui online, telepon, atau langsung.",
+        desc: "Pesan kendaraan dengan mudah melalui online, telepon, atau langsung.",
 
-        icon:
-            <FaMobileAlt />,
+        icon: <FaMobileAlt />,
     },
 ];
 
@@ -54,21 +42,17 @@ const rowTwo = [
     {
         title: "Durasi Sewa Fleksibel",
 
-        desc:
-            "Atur sendiri durasi sewa kendaraan sesuai kebutuhan perjalanan Anda.",
+        desc: "Atur sendiri durasi sewa kendaraan sesuai kebutuhan perjalanan Anda.",
 
-        icon:
-            <FaCalendarAlt />,
+        icon: <FaCalendarAlt />,
     },
 
     {
         title: "Armada Terawat",
 
-        desc:
-            "Setiap kendaraan diservis secara rutin untuk performa dan keamanan optimal.",
+        desc: "Setiap kendaraan diservis secara rutin untuk performa dan keamanan optimal.",
 
-        icon:
-            <FaCar />,
+        icon: <FaCar />,
     },
 ];
 
@@ -88,12 +72,11 @@ export default function AdvantagesSection() {
                     Keunggulan
                 </p>
 
-                <Heading level={2}>
-                    Kenapa Memilih Kami?
-                </Heading>
+                <Heading level={2}>Kenapa Memilih Kami?</Heading>
 
                 <p className="mx-auto mb-10 max-w-2xl text-center text-gray-500">
-                    Kami memberikan berbagai keunggulan dan jaminan pelayanan terbaik saat Anda menyewa kendaraan bersama kami.
+                    Kami memberikan berbagai keunggulan dan jaminan pelayanan terbaik saat Anda
+                    menyewa kendaraan bersama kami.
                 </p>
 
                 {/* =====================================
@@ -106,17 +89,11 @@ export default function AdvantagesSection() {
                             key={item.title}
                             className="flex h-64 flex-col items-center justify-center space-y-4 text-center"
                         >
-                            <div className="text-4xl text-blue-600">
-                                {item.icon}
-                            </div>
+                            <div className="text-4xl text-blue-600">{item.icon}</div>
 
-                            <h5 className="text-lg font-semibold text-gray-900">
-                                {item.title}
-                            </h5>
+                            <h5 className="text-lg font-semibold text-gray-900">{item.title}</h5>
 
-                            <p className="text-sm text-gray-500">
-                                {item.desc}
-                            </p>
+                            <p className="text-sm text-gray-500">{item.desc}</p>
                         </Card>
                     ))}
                 </div>
@@ -131,17 +108,11 @@ export default function AdvantagesSection() {
                             key={item.title}
                             className="flex h-64 w-full max-w-[360px] flex-col items-center justify-center space-y-4 text-center"
                         >
-                            <div className="text-4xl text-blue-600">
-                                {item.icon}
-                            </div>
+                            <div className="text-4xl text-blue-600">{item.icon}</div>
 
-                            <h5 className="text-lg font-semibold text-gray-900">
-                                {item.title}
-                            </h5>
+                            <h5 className="text-lg font-semibold text-gray-900">{item.title}</h5>
 
-                            <p className="text-sm text-gray-500">
-                                {item.desc}
-                            </p>
+                            <p className="text-sm text-gray-500">{item.desc}</p>
                         </Card>
                     ))}
                 </div>

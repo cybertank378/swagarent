@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
     return (
@@ -15,7 +15,9 @@ export default function Footer() {
                         className="mb-4"
                     />
                     <p className="text-sm text-gray-500 max-w-xs">
-                        Kami adalah layanan sewa mobil yang sudah dikenal luas, memiliki banyak mitra, dan membantu Anda terhubung dengan perjalanan Anda untuk keperluan rapat, acara, liburan, maupun perjalanan jarak jauh.
+                        Kami adalah layanan sewa mobil yang sudah dikenal luas, memiliki banyak
+                        mitra, dan membantu Anda terhubung dengan perjalanan Anda untuk keperluan
+                        rapat, acara, liburan, maupun perjalanan jarak jauh.
                     </p>
                     {/* Social icons
                     <div className="flex space-x-3 mt-4">
@@ -45,8 +47,12 @@ export default function Footer() {
                             </Link>
                         </li>
                         <li><Link href="/services">Services</Link></li>*/}
-                        <li><Link href="/cars">Cars</Link></li>
-                        <li><Link href="/destinations">Destinasi</Link></li>
+                        <li>
+                            <Link href="/cars">Cars</Link>
+                        </li>
+                        <li>
+                            <Link href="/destinations">Destinasi</Link>
+                        </li>
                     </ul>
                 </div>
 
@@ -66,7 +72,10 @@ export default function Footer() {
                     <ul className="space-y-2 text-sm text-gray-500">
                         {/*<li><Link href="/blog">Blog</Link></li>
                         <li><Link href="/faq">FAQ</Link></li>*/}
-                        <li><Link href="/contact">Call Center</Link></li>{/*
+                        <li>
+                            <Link href="/contact">Call Center</Link>
+                        </li>
+                        {/*
                         <li><Link href="/partner">Partner With Us</Link></li>
                         <li><Link href="/terms">Terms & Condition</Link></li>*/}
                     </ul>
