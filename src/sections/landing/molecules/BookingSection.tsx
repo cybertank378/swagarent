@@ -6,9 +6,8 @@ import type React from "react";
 import { useState } from "react";
 
 import { FaClock, FaMapMarkerAlt } from "react-icons/fa";
-
+import { gtm } from "@/libs/analytics/gtm";
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
-
 import Button from "@/shared/component/Button";
 
 export default function BookingSection() {
@@ -36,6 +35,12 @@ export default function BookingSection() {
 
     const handleSubmit = (e: React.SubmitEvent) => {
         e.preventDefault();
+
+        gtm.event("booking_form_submit", {
+            service_type: activeTab,
+            pickup,
+            destination: dropoff,
+        });
 
         const message = `
 Halo, saya ingin melakukan pemesanan layanan *${activeTab}*.

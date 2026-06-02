@@ -4,6 +4,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { gtm } from "@/libs/analytics/gtm";
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
 import type { VehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 import { useVehicleApi } from "@/modules/vehicle/presentation/hooks/useVehicleApi";
@@ -54,8 +55,22 @@ export default function VehicleSection({ title, subtitle }: Props) {
             }
         };
 
-        loadVehicles();
-    }, []);
+        void loadVehicles();
+    }, [findAll]);
+
+    /* =====================================================
+     TRACK VEHICLE IMPRESSION
+    ===================================================== */
+
+    useEffect(() => {
+        if (!vehicles.length) {
+            return;
+        }
+
+        gtm.event("vehicle_view", {
+            count: vehicles.length,
+        });
+    }, [vehicles]);
 
     /* =====================================================
      BOOK NOW
@@ -114,6 +129,16 @@ export default function VehicleSection({ title, subtitle }: Props) {
     }));
 
     /* =====================================================
+     VIEW ALL
+    ===================================================== */
+
+    const handleViewAllVehicles = () => {
+        gtm.event("vehicle_list_view_all_click");
+
+        router.push("/vehicle");
+    };
+
+    /* =====================================================
      RENDER
     ===================================================== */
 
@@ -158,7 +183,7 @@ export default function VehicleSection({ title, subtitle }: Props) {
                             variant="filled"
                             color="primary"
                             size="md"
-                            onClick={() => router.push("/vehicle")}
+                            onClick={handleViewAllVehicles}
                         >
                             Lihat Semua Kendaraan
                         </Button>

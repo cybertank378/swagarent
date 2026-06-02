@@ -1,4 +1,4 @@
-// File: src/shared/ui/component/vehicle/VehicleCard.tsx
+//Filed: src/sections/landing/atomic/VehicleCard.tsx
 
 "use client";
 
@@ -7,6 +7,7 @@ import Image from "next/image";
 import type { MouseEvent } from "react";
 
 import { FaCogs, FaGasPump, FaMapMarkerAlt, FaPhone, FaSuitcase, FaUsers } from "react-icons/fa";
+import { gtm } from "@/libs/analytics/gtm";
 import Button from "@/shared/component/Button";
 
 /* =========================================================
@@ -45,6 +46,11 @@ export default function VehicleCard({ vehicle, onBookNow }: Props) {
     const handleButtonClick = (e: MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
 
+        gtm.event("vehicle_booking_click", {
+            vehicle_name: vehicle.name,
+            vehicle_slug: vehicle.slug,
+        });
+
         onBookNow?.();
     };
 
@@ -58,7 +64,7 @@ export default function VehicleCard({ vehicle, onBookNow }: Props) {
              HERO IMAGE
             ===================================== */}
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
+            <div className="relative aspect-4/3 w-full overflow-hidden">
                 <Image
                     src="/assets/images/background/cars-bg.png"
                     alt="Background"
@@ -68,7 +74,7 @@ export default function VehicleCard({ vehicle, onBookNow }: Props) {
                 />
 
                 <div className="absolute inset-0 z-10 flex items-end justify-center">
-                    <div className="relative h-[220px] w-[240px] md:w-[300px]">
+                    <div className="relative h-55 w-60 md:w-75">
                         <Image
                             src={vehicle.image}
                             alt={vehicle.name}
@@ -138,7 +144,7 @@ export default function VehicleCard({ vehicle, onBookNow }: Props) {
                         variant="filled"
                         leftIcon={FaPhone}
                         onClick={handleButtonClick}
-                        className="min-w-[110px] bg-blue-600 text-white hover:bg-blue-700"
+                        className="min-w-27.5 bg-blue-600 text-white hover:bg-blue-700"
                     >
                         Pesan
                     </Button>

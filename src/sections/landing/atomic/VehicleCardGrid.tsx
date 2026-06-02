@@ -1,8 +1,8 @@
-// File: shared/ui/component/vehicle/VehicleCardGrid.tsx
-
+//File: src/sections/landing/atomic/VehicleCardGrid.tsx
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { gtm } from "@/libs/analytics/gtm";
 import VehicleCard from "@/sections/landing/atomic/VehicleCard";
 import { SkeletonCard } from "@/shared/component/SkeletonCard";
 
@@ -24,36 +24,50 @@ interface Props {
     filter?: string;
 }
 
+const SKELETON_KEYS = [
+    "skeleton-1",
+    "skeleton-2",
+    "skeleton-3",
+    "skeleton-4",
+    "skeleton-5",
+    "skeleton-6",
+    "skeleton-7",
+    "skeleton-8",
+];
+
 export default function VehicleCardGrid({
     vehicles,
     isLoading,
     onBookNowAction,
     filter = "",
 }: Props) {
-    const router = useRouter();
-
     const filtered = vehicles
         .filter((vehicle) => vehicle.name.toLowerCase().includes(filter.toLowerCase()))
         .sort(
-            (a, b) => parseInt(a.price.replace(/\D/g, "")) - parseInt(b.price.replace(/\D/g, ""))
+            (a, b) =>
+                parseInt(a.price.replace(/\D/g, ""), 10) - parseInt(b.price.replace(/\D/g, ""), 10)
         );
 
     return (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {isLoading ? (
-                Array.from({
-                    length: 8,
-                }).map((_, index) => <SkeletonCard key={index} />)
+                SKELETON_KEYS.map((key) => <SkeletonCard key={key} />)
             ) : filtered.length === 0 ? (
                 <p className="col-span-full text-center text-neutral-500">
                     Tidak ada kendaraan ditemukan.
                 </p>
             ) : (
                 filtered.map((vehicle) => (
-                    <div
+                    <Link
                         key={vehicle.slug}
-                        onClick={() => router.push(`/vehicle/${vehicle.slug}`)}
-                        className="cursor-pointer"
+                        href={`/vehicle/${vehicle.slug}`}
+                        className="block"
+                        onClick={() =>
+                            gtm.event("vehicle_detail_click", {
+                                vehicle_slug: vehicle.slug,
+                                vehicle_name: vehicle.name,
+                            })
+                        }
                     >
                         <VehicleCard
                             vehicle={{
@@ -68,7 +82,7 @@ export default function VehicleCardGrid({
                             }}
                             onBookNow={() => onBookNowAction(vehicle.name)}
                         />
-                    </div>
+                    </Link>
                 ))
             )}
         </div>

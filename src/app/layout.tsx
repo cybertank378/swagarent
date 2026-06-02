@@ -13,6 +13,7 @@ import { createAutoRentalSchema } from "@/libs/seo/schema/autoRentalSchema";
 import { createLocalBusinessSchema } from "@/libs/seo/schema/localBusinessSchema";
 import { createWebSiteSchema } from "@/libs/seo/schema/websiteSchema";
 import { baseMetadata, SITE_NAME, SITE_URL } from "@/libs/seo/seo.config";
+import GoogleTagManagerProvider from "@/shared/component/GoogleTagManagerProvider";
 import JsonLd from "@/shared/component/JsonLd";
 
 /* =========================================================
@@ -75,6 +76,8 @@ export default function RootLayout({ children }: Props) {
             className={`${geistSans.variable} ${geistMono.variable}`}
         >
             <body className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased">
+                <GoogleTagManagerProvider />
+
                 <JsonLd data={organizationSchema} />
                 <JsonLd data={websiteSchema} />
                 <JsonLd data={autoRentalSchema} />
