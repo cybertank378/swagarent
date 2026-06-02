@@ -106,7 +106,7 @@ export default function AdvantagesSection() {
                     {rowTwo.map((item) => (
                         <Card
                             key={item.title}
-                            className="flex h-64 w-full max-w-[360px] flex-col items-center justify-center space-y-4 text-center"
+                            className="flex h-64 w-full max-w-90 flex-col items-center justify-center space-y-4 text-center"
                         >
                             <div className="text-4xl text-blue-600">{item.icon}</div>
 

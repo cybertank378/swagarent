@@ -1,36 +1,52 @@
 "use client";
 
 import React from "react";
+
 import { Autoplay, Pagination, Parallax } from "swiper/modules";
+
 import { Swiper, SwiperSlide } from "swiper/react";
+
 import "swiper/css";
 import "swiper/css/pagination";
-import "@/styles/carousel.css"; // pastikan file CSS custom ini ada
+
+import "@/styles/carousel.css";
+
+/* =========================================================
+ TYPES
+========================================================= */
 
 interface CarouselProps {
-    children: React.ReactNode[];
+    children: React.ReactNode;
 }
 
+/* =========================================================
+ COMPONENT
+========================================================= */
+
 export default function Carousel({ children }: CarouselProps) {
+    const slides = React.Children.toArray(children);
+
     return (
         <Swiper
             modules={[Autoplay, Pagination, Parallax]}
             speed={1000}
-            autoplay={{
-                delay: 5000,
-                disableOnInteraction: false,
-            }}
-            parallax
             loop
-            grabCursor
-            centeredSlides
+            parallax
+            observer
+            observeParents
+            watchSlidesProgress
+            autoplay={{
+                delay: 7000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            }}
             pagination={{
                 clickable: true,
             }}
             className="parallax-slider"
         >
-            {React.Children.map(children, (child, index) => (
-                <SwiperSlide key={index}>{child}</SwiperSlide>
+            {slides.map((slide) => (
+                <SwiperSlide key={String((slide as React.ReactElement).key)}>{slide}</SwiperSlide>
             ))}
         </Swiper>
     );

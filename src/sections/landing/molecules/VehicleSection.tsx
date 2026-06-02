@@ -4,6 +4,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { ga } from "@/libs/analytics/ga";
 import { gtm } from "@/libs/analytics/gtm";
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
 import type { VehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
@@ -70,6 +71,10 @@ export default function VehicleSection({ title, subtitle }: Props) {
         gtm.event("vehicle_view", {
             count: vehicles.length,
         });
+
+        ga.event("vehicle_view", {
+            count: vehicles.length,
+        });
     }, [vehicles]);
 
     /* =====================================================
@@ -134,6 +139,8 @@ export default function VehicleSection({ title, subtitle }: Props) {
 
     const handleViewAllVehicles = () => {
         gtm.event("vehicle_list_view_all_click");
+
+        ga.event("vehicle_list_view_all_click");
 
         router.push("/vehicle");
     };

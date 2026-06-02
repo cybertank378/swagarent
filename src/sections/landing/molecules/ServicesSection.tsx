@@ -122,7 +122,7 @@ Mohon informasikan lebih lanjut mengenai ketersediaan dan harga layanan ini.
                                     CONTENT
                                 ===================== */}
 
-                            <div className="relative z-10 flex min-h-[360px] flex-col items-center justify-center px-8 py-10 text-center">
+                            <div className="relative z-10 flex min-h-90 flex-col items-center justify-center px-8 py-10 text-center">
                                 <div className="mb-6 text-white">{service.icon}</div>
 
                                 <h3 className="mb-4 text-xl font-bold text-white">

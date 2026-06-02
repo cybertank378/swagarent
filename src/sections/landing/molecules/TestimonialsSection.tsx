@@ -110,6 +110,12 @@ const testimonials = [
  COMPONENT
 ========================================================= */
 
+/* =========================================================
+ STAR KEYS
+========================================================= */
+
+const STAR_KEYS = ["star-1", "star-2", "star-3", "star-4", "star-5"] as const;
+
 export default function TestimonialsSection() {
     return (
         <section className="bg-white py-10">
@@ -154,23 +160,25 @@ export default function TestimonialsSection() {
                 >
                     {testimonials.map((testimonial) => (
                         <SwiperSlide key={testimonial.name} className="flex justify-center">
-                            <Card className="flex min-h-[320px] w-full max-w-sm flex-col text-left">
+                            <Card className="flex min-h-80 w-full max-w-sm flex-col text-left">
                                 <div className="mb-4 flex items-start justify-between">
                                     <FaQuoteLeft className="text-xl text-blue-600" />
 
                                     <div className="flex space-x-1">
-                                        {Array.from({
-                                            length: 5,
-                                        }).map((_, index) => (
-                                            <FaStar
-                                                key={index}
-                                                className={
-                                                    index < testimonial.rating
-                                                        ? "text-yellow-400"
-                                                        : "text-gray-300"
-                                                }
-                                            />
-                                        ))}
+                                        {STAR_KEYS.map((key) => {
+                                            const rating = Number(key.split("-")[1]);
+
+                                            return (
+                                                <FaStar
+                                                    key={key}
+                                                    className={
+                                                        rating <= testimonial.rating
+                                                            ? "text-yellow-400"
+                                                            : "text-gray-300"
+                                                    }
+                                                />
+                                            );
+                                        })}
                                     </div>
                                 </div>
 

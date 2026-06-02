@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { ga } from "@/libs/analytics/ga";
 import { gtm } from "@/libs/analytics/gtm";
 import VehicleCard from "@/sections/landing/atomic/VehicleCard";
 import { SkeletonCard } from "@/shared/component/SkeletonCard";
@@ -48,6 +49,18 @@ export default function VehicleCardGrid({
                 parseInt(a.price.replace(/\D/g, ""), 10) - parseInt(b.price.replace(/\D/g, ""), 10)
         );
 
+    const handleAnalytic = (vehicle: Vehicle) => {
+        gtm.event("vehicle_detail_click", {
+            vehicle_slug: vehicle.slug,
+            vehicle_name: vehicle.name,
+        });
+
+        ga.event("vehicle_detail_click", {
+            vehicle_slug: vehicle.slug,
+            vehicle_name: vehicle.name,
+        });
+    };
+
     return (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {isLoading ? (
@@ -62,12 +75,7 @@ export default function VehicleCardGrid({
                         key={vehicle.slug}
                         href={`/vehicle/${vehicle.slug}`}
                         className="block"
-                        onClick={() =>
-                            gtm.event("vehicle_detail_click", {
-                                vehicle_slug: vehicle.slug,
-                                vehicle_name: vehicle.name,
-                            })
-                        }
+                        onClick={() => handleAnalytic(vehicle)}
                     >
                         <VehicleCard
                             vehicle={{

@@ -7,6 +7,7 @@ import Image from "next/image";
 import type { MouseEvent } from "react";
 
 import { FaCogs, FaGasPump, FaMapMarkerAlt, FaPhone, FaSuitcase, FaUsers } from "react-icons/fa";
+import { ga } from "@/libs/analytics/ga";
 import { gtm } from "@/libs/analytics/gtm";
 import Button from "@/shared/component/Button";
 
@@ -47,6 +48,10 @@ export default function VehicleCard({ vehicle, onBookNow }: Props) {
         e.stopPropagation();
 
         gtm.event("vehicle_booking_click", {
+            vehicle_name: vehicle.name,
+            vehicle_slug: vehicle.slug,
+        });
+        ga.event("vehicle_booking_click", {
             vehicle_name: vehicle.name,
             vehicle_slug: vehicle.slug,
         });
