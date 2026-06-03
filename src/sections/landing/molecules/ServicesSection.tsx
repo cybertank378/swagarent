@@ -61,10 +61,10 @@ export default function ServicesSection() {
 
     const handleWhatsAppClick = (service: Service) => {
         const message = `
-Halo, saya tertarik dengan layanan *${service.title}*.
-
-Mohon informasikan lebih lanjut mengenai ketersediaan dan harga layanan ini.
-`;
+                            Halo, saya tertarik dengan layanan *${service.title}*.
+                            
+                            Mohon informasikan lebih lanjut mengenai ketersediaan dan harga layanan ini.
+                            `;
 
         sendWhatsAppMessage(message);
     };

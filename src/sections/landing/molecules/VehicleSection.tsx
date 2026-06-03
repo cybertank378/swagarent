@@ -150,7 +150,7 @@ export default function VehicleSection({ title, subtitle }: Props) {
     ===================================================== */
 
     return (
-        <section className="bg-neutral-50 py-16">
+        <section id="vehicle-section" className="bg-neutral-50 py-16">
             <style>{shimmerStyle}</style>
 
             <div className="mx-auto max-w-7xl px-4">

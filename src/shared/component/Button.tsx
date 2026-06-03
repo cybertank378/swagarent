@@ -1,9 +1,16 @@
 // Files: src/shared/component/Button.tsx
+
 "use client";
 
 import clsx from "clsx";
+
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+
 import type { IconType } from "react-icons";
+
+/* =========================================================
+ TYPES
+========================================================= */
 
 type Variant = "filled" | "label" | "outline" | "text" | "ghost";
 
@@ -34,6 +41,10 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 
     fullWidth?: boolean;
 }
+
+/* =========================================================
+ STYLES
+========================================================= */
 
 const baseStyles =
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
@@ -142,6 +153,10 @@ const colorMap: Record<Color, Record<Variant, string>> = {
     },
 };
 
+/* =========================================================
+ COMPONENT
+========================================================= */
+
 export default function Button({
     children,
     variant = "filled",
@@ -158,14 +173,20 @@ export default function Button({
     type = "button",
     ...props
 }: Props) {
-    const isIconOnly = iconOnly || (!children && (LeftIcon || RightIcon));
+    const isIconOnly = iconOnly || (!children && Boolean(LeftIcon || RightIcon));
 
     const iconSize = iconSizeMap[size];
+
+    if (process.env.NODE_ENV !== "production" && isIconOnly && !props["aria-label"]) {
+        console.warn("Button: iconOnly button should provide aria-label.");
+    }
 
     return (
         <button
             type={type}
             disabled={disabled || loading}
+            aria-disabled={disabled || loading}
+            aria-busy={loading}
             className={clsx(
                 baseStyles,
                 shapeStyles[shape],
@@ -178,6 +199,7 @@ export default function Button({
         >
             {loading ? (
                 <svg
+                    aria-hidden="true"
                     className="animate-spin"
                     width={iconSize}
                     height={iconSize}

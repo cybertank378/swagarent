@@ -66,7 +66,7 @@ Mohon informasi ketersediaannya ya, terima kasih!
     };
 
     return (
-        <section className="bg-gray-200 py-3">
+        <section id="booking-section" className="bg-gray-200 py-3">
             <div className="mx-auto max-w-5xl rounded-lg bg-blue-50 p-6 shadow-md">
                 {/* =====================================
                  SEO CONTENT

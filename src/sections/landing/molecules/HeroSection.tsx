@@ -4,6 +4,9 @@
 
 import Image from "next/image";
 
+import { ga } from "@/libs/analytics/ga";
+import { gtm } from "@/libs/analytics/gtm";
+
 import Carousel from "@/sections/landing/atomic/Carousel";
 import Heading from "@/sections/landing/atomic/Heading";
 
@@ -42,10 +45,34 @@ const slides = [
 ========================================================= */
 
 export default function HeroSection() {
+    const scrollToElement = (elementId: string) => {
+        document.getElementById(elementId)?.scrollIntoView({
+            behavior: "smooth",
+
+            block: "start",
+        });
+    };
+
+    const handleBookingClick = () => {
+        ga.event("hero_booking_click");
+
+        gtm.event("hero_booking_click");
+
+        scrollToElement("booking-section");
+    };
+
+    const handleVehicleClick = () => {
+        ga.event("hero_vehicle_click");
+
+        gtm.event("hero_vehicle_click");
+
+        scrollToElement("vehicle-section");
+    };
+
     return (
         <section className="bg-white py-16">
             <Carousel>
-                {slides.map((slide, idx) => (
+                {slides.map((slide, index) => (
                     <div
                         key={slide.title}
                         className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2"
@@ -55,7 +82,10 @@ export default function HeroSection() {
                         ================================= */}
 
                         <div className="space-y-5">
-                            <Heading level={idx === 0 ? 1 : 2} className="text-start text-gray-900">
+                            <Heading
+                                level={index === 0 ? 1 : 2}
+                                className="text-start text-gray-900"
+                            >
                                 {slide.title}
                             </Heading>
 
@@ -64,11 +94,21 @@ export default function HeroSection() {
                             </p>
 
                             <div className="mt-6 flex flex-wrap gap-3">
-                                <Button color="primary" variant="filled" size="md">
+                                <Button
+                                    color="primary"
+                                    variant="filled"
+                                    size="md"
+                                    onClick={handleBookingClick}
+                                >
                                     Booking Sekarang
                                 </Button>
 
-                                <Button color="secondary" variant="outline" size="md">
+                                <Button
+                                    color="secondary"
+                                    variant="outline"
+                                    size="md"
+                                    onClick={handleVehicleClick}
+                                >
                                     Lihat Armada
                                 </Button>
                             </div>
@@ -84,7 +124,7 @@ export default function HeroSection() {
                                 alt="Peta layanan rental mobil Jakarta dan Jabodetabek"
                                 fill
                                 className="rounded-lg object-contain"
-                                priority={idx === 0}
+                                priority={index === 0}
                                 sizes="(min-width: 768px) 50vw, 100vw"
                             />
 
@@ -92,14 +132,14 @@ export default function HeroSection() {
                                 <Image
                                     src={slide.imageFront}
                                     alt={
-                                        idx === 0
+                                        index === 0
                                             ? "Rental mobil Jakarta dan Jabodetabek"
                                             : "Armada rental mobil premium Swaga Rent"
                                     }
                                     width={440}
                                     height={275}
                                     className="h-auto w-full object-contain"
-                                    priority={idx === 0}
+                                    priority={index === 0}
                                 />
                             </div>
                         </div>
