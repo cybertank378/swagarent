@@ -9,60 +9,130 @@ const securityHeaders = [
         key: "X-DNS-Prefetch-Control",
         value: "on",
     },
+
     {
         key: "X-Frame-Options",
         value: "DENY",
     },
+
     {
         key: "X-Content-Type-Options",
         value: "nosniff",
     },
+
     {
         key: "Referrer-Policy",
         value: "strict-origin-when-cross-origin",
     },
+
     {
         key: "Permissions-Policy",
         value: ["camera=()", "microphone=()", "geolocation=()", "interest-cohort=()"].join(", "),
     },
 
-    // CSP sangat penting
     {
         key: "Content-Security-Policy",
+
         value: [
+            /* =====================================================
+             DEFAULT
+            ===================================================== */
+
             "default-src 'self'",
+
             "base-uri 'self'",
+
             "form-action 'self'",
-            "frame-ancestors 'none'",
+
             "object-src 'none'",
 
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            "frame-ancestors 'none'",
 
-            "style-src 'self' 'unsafe-inline'",
+            /* =====================================================
+             SCRIPTS
+            ===================================================== */
 
-            "img-src 'self' data: blob: https:",
+            [
+                "script-src",
+                "'self'",
+                "'unsafe-inline'",
+                "'unsafe-eval'",
+                "https://www.googletagmanager.com",
+                "https://www.google-analytics.com",
+                "https://ssl.google-analytics.com",
+            ].join(" "),
 
-            "font-src 'self' data:",
+            /* =====================================================
+             STYLES
+            ===================================================== */
 
-            "connect-src 'self' ws: wss: https:",
+            ["style-src", "'self'", "'unsafe-inline'"].join(" "),
+
+            /* =====================================================
+             IMAGES
+            ===================================================== */
+
+            ["img-src", "'self'", "data:", "blob:", "https:"].join(" "),
+
+            /* =====================================================
+             FONTS
+            ===================================================== */
+
+            ["font-src", "'self'", "data:"].join(" "),
+
+            /* =====================================================
+             NETWORK REQUESTS
+            ===================================================== */
+
+            [
+                "connect-src",
+                "'self'",
+                "ws:",
+                "wss:",
+                "https://www.googletagmanager.com",
+                "https://www.google-analytics.com",
+                "https://region1.google-analytics.com",
+                "https://stats.g.doubleclick.net",
+                "https://*.googleapis.com",
+            ].join(" "),
+
+            /* =====================================================
+             MEDIA
+            ===================================================== */
 
             "media-src 'self'",
 
+            /* =====================================================
+             WEB WORKERS
+            ===================================================== */
+
             "worker-src 'self' blob:",
 
-            "frame-src 'self' https://www.google.com https://maps.google.com https://www.googleusercontent.com",
-            "frame-ancestors 'self' https://www.google.com https://maps.google.com https://www.googleusercontent.com",
-            "connect-src 'self' https://*.googleapis.com https:",
+            /* =====================================================
+             GOOGLE MAPS
+            ===================================================== */
+
+            [
+                "frame-src",
+                "'self'",
+                "https://www.google.com",
+                "https://maps.google.com",
+                "https://www.googleusercontent.com",
+            ].join(" "),
+
+            /* =====================================================
+             HTTPS
+            ===================================================== */
 
             "upgrade-insecure-requests",
         ].join("; "),
     },
 
-    // HTTPS only
     ...(isProd
         ? [
               {
                   key: "Strict-Transport-Security",
+
                   value: "max-age=63072000; includeSubDomains; preload",
               },
           ]
@@ -92,13 +162,10 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: "https",
+
                 hostname: "lh3.googleusercontent.com",
+
                 pathname: "/**",
-            },
-            {
-                protocol: "https",
-                hostname: "swagarent.id",
-                pathname: "/assets/**",
             },
         ],
 
@@ -109,14 +176,17 @@ const nextConfig: NextConfig = {
         return [
             {
                 source: "/(.*)",
+
                 headers: securityHeaders,
             },
 
             {
                 source: "/_next/image",
+
                 headers: [
                     {
                         key: "Cache-Control",
+
                         value: "public, max-age=31536000, immutable",
                     },
                 ],

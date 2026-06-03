@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 export const SITE_NAME = "Swaga Rent";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.swagarent.id";
+export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://swagarent.id";
 
 export const SITE_DESCRIPTION =
     "Swaga Rent adalah platform rental mobil terpercaya di Jabodetabek dengan layanan sewa kendaraan harian, mingguan, hingga bulanan. Proses cepat, armada lengkap, harga transparan, dan dukungan customer service profesional.";
@@ -145,10 +145,8 @@ export const baseMetadata: Metadata = {
 
         apple: [
             {
-                url: "/apple-touch-icon.png",
-
+                url: "/assets/logo/apple-touch-icon.png",
                 sizes: "180x180",
-
                 type: "image/png",
             },
         ],
