@@ -91,6 +91,8 @@ const securityHeaders = [
                 "wss:",
                 "https://www.googletagmanager.com",
                 "https://www.google-analytics.com",
+                "https://analytics.google.com",
+                "https://www.google.com",
                 "https://region1.google-analytics.com",
                 "https://stats.g.doubleclick.net",
                 "https://*.googleapis.com",
