@@ -93,7 +93,7 @@ export default function ServicesSection() {
                     SERVICE GRID
                 ===================================== */}
 
-                <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                     {services.map((service) => (
                         <div
                             key={service.title}
