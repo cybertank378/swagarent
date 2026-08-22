@@ -28,7 +28,7 @@ interface Service {
 
 export default function ServicesSection() {
     const services: Service[] = [
-        {
+        /*{
             title: "Lepas Kunci",
 
             desc: "Kami menyediakan layanan sewa kendaraan langsung saat Anda butuhkan di mana saja.",
@@ -36,7 +36,7 @@ export default function ServicesSection() {
             icon: <LockIcon size={92} />,
 
             image: "/assets/images/services/service1.png",
-        },
+        },*/
 
         {
             title: "Supir Pribadi",

@@ -1,15 +1,10 @@
 generator client {
   provider = "prisma-client-js"
- output   = "../src/generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-}
-
-enum Role {
-  ADMIN
-  CUSTOMER
 }
 
 enum VehicleType {
@@ -19,15 +14,18 @@ enum VehicleType {
 
 enum RentalStatus {
   PENDING
+  APPROVED
   ACTIVE
   COMPLETED
   CANCELED
+  REJECTED
 }
 
 enum FuelType {
   BENSIN
   DIESEL
   HYBRID
+  ELECTRIC
 }
 
 enum TransmissionType {
@@ -43,66 +41,33 @@ enum VehicleStatus {
 }
 
 model User {
-  id                 String    @id @default(uuid())
-  name               String
-  email              String    @unique
-  password           String
-  image              String?
+  id       String  @id @default(uuid())
+  name     String
+  email    String  @unique
+  password String
+  image    String?
 
-  /* =====================================================
-   AUTH
-  ===================================================== */
+  roleId String?
+
+  /**
+   * AUTH
+   */
   emailVerified      DateTime?
   resetToken         String?   @db.VarChar(255)
   resetTokenExpires  DateTime?
   verifyToken        String?   @db.VarChar(255)
   verifyTokenExpires DateTime?
-  role               Role      @default(CUSTOMER)
 
-  /* =====================================================
-   SECURITY
-  ===================================================== */
-  failedAttempts     Int       @default(0)
-  lockUntil          DateTime?
-  isActive           Boolean   @default(true)
+  /**
+   * SECURITY
+   */
+  failedAttempts Int       @default(0)
+  lockUntil      DateTime?
+  isActive       Boolean   @default(true)
 
-  /* =====================================================
-   AUDIT
-  ===================================================== */
-  createdAt          DateTime  @default(now())
-  createdBy          String?
-  updatedAt          DateTime  @updatedAt
-  updatedBy          String?
-  deletedAt          DateTime?
-  deletedBy          String?
-
-  /* =====================================================
-   RELATIONS
-  ===================================================== */
-  rentals            Rental[]
-  accounts           Account[]
-  sessions           Session[]
-  customerProfile    CustomerProfile?
-
-  /* =====================================================
-   INDEXES
-  ===================================================== */
-  @@index([email])
-  @@index([role])
-  @@index([isActive])
-  @@map("users")
-}
-
-model Account {
-  id                 String    @id @default(cuid())
-  userId             String
-  providerType       String
-  provider           String
-  providerAccountId  String
-  refreshToken       String?
-  accessToken        String?
-  accessTokenExpires DateTime?
-
+  /**
+   * AUDIT
+   */
   createdAt DateTime  @default(now())
   createdBy String?
   updatedAt DateTime  @updatedAt
@@ -110,10 +75,20 @@ model Account {
   deletedAt DateTime?
   deletedBy String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role? @relation(fields: [roleId], references: [id])
 
-  @@unique([provider, providerAccountId])
-  @@map("accounts")
+  customerProfile CustomerProfile?
+
+  rentals Rental[]
+
+  sessions Session[]
+
+  auditLogs AuditLog[]
+
+  @@index([email])
+  @@index([roleId])
+  @@index([isActive])
+  @@map("users")
 }
 
 model Session {
@@ -123,12 +98,8 @@ model Session {
   sessionToken String   @unique
   accessToken  String   @unique
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -141,34 +112,103 @@ model VerificationRequest {
   token      String   @unique
   expires    DateTime
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([identifier, token])
   @@map("verification_requests")
 }
 
+model Role {
+  id          String  @id @default(uuid())
+  code        String  @unique
+  name        String
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users User[]
+
+  rolePermissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String  @id @default(uuid())
+  code        String  @unique
+  name        String
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rolePermissions RolePermission[]
+  menuPermissions MenuPermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model Menu {
+  id        String  @id @default(uuid())
+  code      String  @unique
+  label     String
+  path      String
+  icon      String?
+  parentId  String?
+  sortOrder Int     @default(0)
+
+  parent   Menu?  @relation("MenuHierarchy", fields: [parentId], references: [id])
+  children Menu[] @relation("MenuHierarchy")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  menuPermissions MenuPermission[]
+
+  @@map("menus")
+}
+
+model MenuPermission {
+  menuId       String
+  permissionId String
+
+  menu       Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([menuId, permissionId])
+  @@map("menu_permissions")
+}
+
 model CustomerProfile {
-  id                    String  @id @default(uuid())
-  userId                String  @unique
-  identityType          String?
-  identityNumber        String?
-  photoUrl              String?
-  phoneNumber           String?
-  emergencyContact      String?
-  guarantor             String?
+  id     String @id @default(uuid())
+  userId String @unique
+
+  identityType   String?
+  identityNumber String?
+  photoUrl       String?
+
+  phoneNumber      String?
+  emergencyContact String?
+
+  guarantor String?
+
   rentalAgreementNumber String?
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -176,31 +216,42 @@ model CustomerProfile {
 }
 
 model Vehicle {
-  id           String           @id @default(uuid())
-  slug         String           @unique
-  name         String
-  subtitle     String
-  type         VehicleType      @default(CAR)
-  location     String
-  fuel         FuelType
+  id String @id @default(uuid())
+
+  slug String @unique
+
+  name     String
+  subtitle String
+
+  type VehicleType
+
+  location String
+
+  fuel FuelType
+
   transmission TransmissionType
-  seats        Int
-  pricePerDay  Int
-  imageBanner  String
-  mileage      String?
-  overview     String           @db.Text
-  status       VehicleStatus    @default(AVAILABLE)
-  isFeatured   Boolean          @default(false)
-  isActive     Boolean          @default(true)
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  seats Int
 
-  rentals   Rental[]
+  pricePerDay Decimal @db.Decimal(15, 2)
+
+  imageBanner String
+
+  mileage String?
+
+  overview String @db.Text
+
+  status VehicleStatus @default(AVAILABLE)
+
+  isFeatured Boolean @default(false)
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rentals Rental[]
+
   galleries VehicleGallery[]
   terms     VehicleTerm[]
   excluded  VehicleExcluded[]
@@ -208,23 +259,20 @@ model Vehicle {
 
   @@index([slug])
   @@index([status])
-  @@index([fuel])
-  @@index([transmission])
   @@map("vehicles")
 }
 
 model VehicleGallery {
-  id        String @id @default(uuid())
-  vehicleId String
-  imageUrl  String
-  sortOrder Int    @default(0)
+  id String @id @default(uuid())
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  vehicleId String
+
+  imageUrl String
+
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
@@ -232,17 +280,16 @@ model VehicleGallery {
 }
 
 model VehicleTerm {
-  id        String @id @default(uuid())
-  vehicleId String
-  content   String @db.Text
-  sortOrder Int    @default(0)
+  id String @id @default(uuid())
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  vehicleId String
+
+  content String @db.Text
+
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
@@ -250,17 +297,16 @@ model VehicleTerm {
 }
 
 model VehicleExcluded {
-  id        String @id @default(uuid())
-  vehicleId String
-  content   String @db.Text
-  sortOrder Int    @default(0)
+  id String @id @default(uuid())
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  vehicleId String
+
+  content String @db.Text
+
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
@@ -268,18 +314,18 @@ model VehicleExcluded {
 }
 
 model VehicleFaq {
-  id        String @id @default(uuid())
-  vehicleId String
-  question  String @db.Text
-  answer    String @db.Text
-  sortOrder Int    @default(0)
+  id String @id @default(uuid())
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  vehicleId String
+
+  question String @db.Text
+
+  answer String @db.Text
+
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
@@ -287,25 +333,30 @@ model VehicleFaq {
 }
 
 model Rental {
-  id         String       @id @default(uuid())
-  userId     String
-  vehicleId  String
-  startDate  DateTime
-  endDate    DateTime
-  totalDays  Int?
-  totalPrice Int?
-  withDriver Boolean      @default(false)
-  notes      String?      @db.Text
-  status     RentalStatus @default(PENDING)
+  id String @id @default(uuid())
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  userId String
 
-  user    User    @relation(fields: [userId], references: [id])
+  vehicleId String
+
+  startDate DateTime
+  endDate   DateTime
+
+  totalDays Int
+
+  totalPrice Decimal @db.Decimal(15, 2)
+
+  withDriver Boolean @default(false)
+
+  notes String? @db.Text
+
+  status RentalStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
   vehicle Vehicle @relation(fields: [vehicleId], references: [id])
 
   destinations Destination[]
@@ -317,17 +368,16 @@ model Rental {
 }
 
 model Destination {
-  id       String @id @default(uuid())
-  rentalId String
-  name     String
-  address  String
+  id String @id @default(uuid())
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  rentalId String
+
+  name String
+
+  address String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   rental Rental @relation(fields: [rentalId], references: [id], onDelete: Cascade)
 
@@ -335,20 +385,46 @@ model Destination {
 }
 
 model Hero {
-  id         String  @id @default(uuid())
-  title      String?
-  subtitle   String?
+  id String @id @default(uuid())
+
+  title    String?
+  subtitle String?
+
   imageFront String?
   imageBack  String?
-  ctaLabel   String?
-  ctaUrl     String?
 
-  createdAt DateTime  @default(now())
-  createdBy String?
-  updatedAt DateTime  @updatedAt
-  updatedBy String?
-  deletedAt DateTime?
-  deletedBy String?
+  ctaLabel String?
+  ctaUrl   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("heroes")
+}
+
+model AuditLog {
+  id String @id @default(uuid())
+
+  userId String?
+
+  action String
+
+  module String
+
+  entityId String?
+
+  oldData Json?
+  newData Json?
+
+  ipAddress String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([module])
+  @@index([action])
+  @@map("audit_logs")
 }
