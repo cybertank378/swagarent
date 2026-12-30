@@ -4,6 +4,7 @@
 import type { NextRequest } from "next/server";
 
 import { buildVehicleController } from "@/app/api/vehicle/_factory";
+import { requireAdmin } from "@/modules/auth/infrastructure/http/authGuard";
 
 const controller = buildVehicleController();
 
@@ -12,6 +13,9 @@ const controller = buildVehicleController();
 ========================================================= */
 
 export async function POST(request: NextRequest): Promise<Response> {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     return controller.createExcluded(request);
 }
 
@@ -20,6 +24,9 @@ export async function POST(request: NextRequest): Promise<Response> {
 ========================================================= */
 
 export async function PUT(request: NextRequest): Promise<Response> {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     return controller.updateExcluded(request);
 }
 
@@ -28,5 +35,8 @@ export async function PUT(request: NextRequest): Promise<Response> {
 ========================================================= */
 
 export async function DELETE(request: NextRequest): Promise<Response> {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     return controller.deleteExcluded(request);
 }

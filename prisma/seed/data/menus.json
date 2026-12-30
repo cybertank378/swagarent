@@ -1,0 +1,86 @@
+[
+    {
+        "code": "overview",
+        "label": "Ringkasan",
+        "path": "/dashboard",
+        "icon": "FiHome",
+        "sortOrder": 1
+    },
+    {
+        "code": "bookings",
+        "label": "Booking",
+        "path": "/dashboard/bookings",
+        "icon": "FiCalendar",
+        "sortOrder": 2
+    },
+    {
+        "code": "vehicles",
+        "label": "Armada Kendaraan",
+        "path": "/dashboard/vehicles",
+        "icon": "FiTruck",
+        "sortOrder": 3
+    },
+    {
+        "code": "heroes",
+        "label": "Hero Carousel",
+        "path": "/dashboard/heroes",
+        "icon": "FiImage",
+        "sortOrder": 4
+    },
+    {
+        "code": "destinations",
+        "label": "Destinasi",
+        "path": "/dashboard/destinations",
+        "icon": "FiMapPin",
+        "sortOrder": 5
+    },
+    {
+        "code": "users",
+        "label": "Pengguna",
+        "path": "/dashboard/users",
+        "icon": "FiUsers",
+        "sortOrder": 6
+    },
+    {
+        "code": "roles",
+        "label": "Role & Permission",
+        "path": "/dashboard/roles",
+        "icon": "FiShield",
+        "sortOrder": 7
+    },
+    {
+        "code": "menus",
+        "label": "Menu Navigasi",
+        "path": "/dashboard/menus",
+        "icon": "FiList",
+        "sortOrder": 8
+    },
+    {
+        "code": "audit-logs",
+        "label": "Log Audit",
+        "path": "/dashboard/audit-logs",
+        "icon": "FiActivity",
+        "sortOrder": 9
+    },
+    {
+        "code": "settings",
+        "label": "Pengaturan",
+        "path": "/dashboard/settings",
+        "icon": "FiSettings",
+        "sortOrder": 10
+    },
+    {
+        "code": "my-bookings",
+        "label": "Booking Saya",
+        "path": "/dashboard/bookings",
+        "icon": "FiCalendar",
+        "sortOrder": 11
+    },
+    {
+        "code": "profile",
+        "label": "Profil & Dokumen",
+        "path": "/dashboard/profile",
+        "icon": "FiUser",
+        "sortOrder": 12
+    }
+]

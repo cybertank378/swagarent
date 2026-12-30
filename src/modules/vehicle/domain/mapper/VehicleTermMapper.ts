@@ -17,8 +17,6 @@ export class VehicleTermMapper {
             createdAt: payload.createdAt,
 
             updatedAt: payload.updatedAt,
-
-            deletedAt: payload.deletedAt,
         });
     }
 

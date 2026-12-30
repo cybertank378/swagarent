@@ -1,7 +1,20 @@
 //Files: src/modules/auth/domain/mapper/AccountMapper.ts
 
-import type { AccountPayload } from "@/modules/auth/domain/builder/AuthQueryBuilder";
 import { AccountEntity } from "@/modules/auth/domain/entity/AccountEntity";
+
+export interface AccountPayload {
+    id: string;
+    userId: string;
+    providerType: string;
+    provider: string;
+    providerAccountId: string;
+    refreshToken?: string | null;
+    accessToken?: string | null;
+    accessTokenExpires?: Date | null;
+    createdAt?: Date;
+    updatedAt?: Date | null;
+    deletedAt?: Date | null;
+}
 
 export class AccountMapper {
     /* =====================================================

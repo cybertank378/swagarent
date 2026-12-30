@@ -9,7 +9,7 @@ import { FaCalendarAlt, FaMapMarkerAlt, FaUser } from "react-icons/fa";
 import "react-datepicker/dist/react-datepicker.css";
 
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
-import Button from "@/sections/vehicle/atomic/Button";
+import Button from "@/shared-ui/components/Button";
 
 /* =========================================================
  DATA
@@ -76,26 +76,29 @@ Halo Admin, saya ingin memesan kendaraan:
                 {["Semua Mobil", "Mobil Baru"].map((label) => (
                     <Button
                         key={label}
-                        label={label}
-                        onClickAction={() => setActiveTab(label)}
+                        variant={activeTab === label ? "filled" : "ghost"}
+                        shape="circle"
+                        onClick={() => setActiveTab(label)}
                         className={`rounded-full px-4 py-2 text-sm font-medium ${
                             activeTab === label
                                 ? "bg-blue-500 text-white"
                                 : "text-neutral-900 hover:text-blue-600"
                         }`}
-                    />
+                    >
+                        {label}
+                    </Button>
                 ))}
 
                 <Button
-                    onClickAction={handleSendWhatsApp}
+                    variant="ghost"
+                    onClick={handleSendWhatsApp}
                     className="ml-auto bg-transparent p-0 text-neutral-500 hover:text-green-600"
-                    label={
-                        <span className="flex items-center text-sm">
-                            <FaUser className="mr-2" />
-                            Butuh informasi tambahan?
-                        </span>
-                    }
-                />
+                >
+                    <span className="flex items-center text-sm">
+                        <FaUser className="mr-2" />
+                        Butuh informasi tambahan?
+                    </span>
+                </Button>
             </div>
 
             {/* =====================================
@@ -108,12 +111,16 @@ Halo Admin, saya ingin memesan kendaraan:
                 ============================= */}
 
                 <div className="flex w-full flex-col lg:w-1/5">
-                    <label className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900">
+                    <label
+                        htmlFor="vehicle-search-pickup"
+                        className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900"
+                    >
                         <FaMapMarkerAlt />
                         Lokasi Penjemputan
                     </label>
 
                     <select
+                        id="vehicle-search-pickup"
                         value={pickup}
                         onChange={(e) => setPickup(e.target.value)}
                         className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-black"
@@ -133,12 +140,16 @@ Halo Admin, saya ingin memesan kendaraan:
                 ============================= */}
 
                 <div className="flex w-full flex-col lg:w-1/5">
-                    <label className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900">
+                    <label
+                        htmlFor="vehicle-search-dropoff"
+                        className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900"
+                    >
                         <FaMapMarkerAlt />
                         Lokasi Pengembalian
                     </label>
 
                     <select
+                        id="vehicle-search-dropoff"
                         value={dropOff}
                         onChange={(e) => setDropOff(e.target.value)}
                         className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-black"
@@ -158,12 +169,16 @@ Halo Admin, saya ingin memesan kendaraan:
                 ============================= */}
 
                 <div className="flex w-full flex-col lg:w-1/5">
-                    <label className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900">
+                    <label
+                        htmlFor="vehicle-search-pickup-date"
+                        className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900"
+                    >
                         <FaCalendarAlt />
                         Tanggal Jemput
                     </label>
 
                     <DatePicker
+                        id="vehicle-search-pickup-date"
                         selected={pickupDate}
                         onChange={(date: Date | null) => setPickupDate(date)}
                         dateFormat="dd MMMM yyyy"
@@ -178,12 +193,16 @@ Halo Admin, saya ingin memesan kendaraan:
                 ============================= */}
 
                 <div className="flex w-full flex-col lg:w-1/5">
-                    <label className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900">
+                    <label
+                        htmlFor="vehicle-search-return-date"
+                        className="mb-1 flex items-center gap-2 text-sm font-medium text-neutral-900"
+                    >
                         <FaCalendarAlt />
                         Tanggal Kembali
                     </label>
 
                     <DatePicker
+                        id="vehicle-search-return-date"
                         selected={returnDate}
                         onChange={(date: Date | null) => setReturnDate(date)}
                         dateFormat="dd MMMM yyyy"
@@ -199,10 +218,12 @@ Halo Admin, saya ingin memesan kendaraan:
 
                 <div className="w-full lg:w-1/5">
                     <Button
-                        label="Cari Kendaraan"
-                        onClickAction={handleSendWhatsApp}
+                        onClick={handleSendWhatsApp}
+                        fullWidth
                         className="h-full w-full rounded-md bg-blue-500 py-3 text-sm text-white hover:bg-blue-600"
-                    />
+                    >
+                        Cari Kendaraan
+                    </Button>
                 </div>
             </div>
         </div>

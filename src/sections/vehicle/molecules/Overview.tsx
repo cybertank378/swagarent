@@ -1,5 +1,5 @@
 // File: src/sections/detail/molecules/Overview.tsx
-import Title from "@/sections/vehicle/atomic/Title";
+import Title from "@/sections/vehicle/atoms/Title";
 
 export default function Overview({ overview }: { overview: string }) {
     return (

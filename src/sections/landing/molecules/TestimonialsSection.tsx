@@ -6,8 +6,8 @@ import Image from "next/image";
 import { FaQuoteLeft, FaStar } from "react-icons/fa";
 import { Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import Heading from "@/sections/landing/atomic/Heading";
-import Card from "@/shared/component/Card";
+import Heading from "@/sections/landing/atoms/Heading";
+import Card from "@/shared-ui/components/Card";
 
 /* =========================================================
  TESTIMONIALS

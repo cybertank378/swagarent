@@ -31,8 +31,6 @@ export class CustomerProfileMapper {
             createdAt: payload.createdAt,
 
             updatedAt: payload.updatedAt,
-
-            deletedAt: payload.deletedAt,
         });
     }
 

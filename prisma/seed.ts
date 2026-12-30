@@ -1,37 +1,32 @@
-import "dotenv/config";
+// Files: prisma/seed.ts
 
-import { PrismaPg } from "@prisma/adapter-pg";
-import { Pool } from "pg";
-import { PrismaClient } from "@/generated/prisma";
+import { logError, logInfo, logSuccess } from "./seed/lib/logger";
+import { disconnectSeedPrisma, prisma } from "./seed/lib/prisma";
+import { seedAdminAccount } from "./seed/seeders/admin.seed";
+import { seedDestinations } from "./seed/seeders/destination.seed";
+import { seedHeroes } from "./seed/seeders/hero.seed";
+import { seedMenus } from "./seed/seeders/menu.seed";
+import { seedSiteSettings } from "./seed/seeders/settings.seed";
+import { seedVehicles } from "./seed/seeders/vehicle.seed";
 
-import { vehicleSeeder } from "./seeders/vehicle.seeder";
+async function main(): Promise<void> {
+    logInfo("Starting idempotent database seed...");
 
-/* ============================================================
- PRISMA
- ============================================================ */
+    await seedAdminAccount(prisma);
+    await seedMenus(prisma);
+    await seedHeroes(prisma);
+    await seedVehicles(prisma);
+    await seedDestinations(prisma);
+    await seedSiteSettings(prisma);
 
-const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-});
-
-const prisma = new PrismaClient({
-    adapter: new PrismaPg(pool),
-});
-
-async function main() {
-    console.log("🌱 Seeding...");
-
-    await vehicleSeeder(prisma);
-
-    console.log("✅ Done");
+    logSuccess("All seeders completed.");
 }
 
 main()
-    .catch((e) => {
-        console.error(e);
-
+    .catch((error: unknown) => {
+        logError("Seeding failed", error);
         process.exit(1);
     })
     .finally(async () => {
-        await prisma.$disconnect();
+        await disconnectSeedPrisma();
     });

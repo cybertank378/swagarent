@@ -1,11 +1,14 @@
-import DestinationBanner from "@/sections/destination/organisms/DestinationBanner";
+import type { DestinationResponseDTO } from "@/modules/destination/domain/dto/DestinationDTO";
 import DestinationList from "@/sections/destination/organisms/DestinationList";
 
-export default function DestinationsPage() {
+interface DestinationsPageProps {
+    packages?: ReadonlyArray<DestinationResponseDTO>;
+}
+
+export default function DestinationsPage({ packages }: DestinationsPageProps) {
     return (
-        <main className="bg-white py-8">
-            <DestinationBanner />
-            <DestinationList />
-        </main>
+        <div className="bg-alabaster">
+            <DestinationList packages={packages} />
+        </div>
     );
 }

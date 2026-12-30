@@ -5,7 +5,7 @@ export const COMPANY = {
 
     legalName: "Swaga Rent",
 
-    url: "https://swagarent.id",
+    url: "https://www.swagarent.id",
 
     logo: "/assets/logo/logo.png",
 
@@ -33,7 +33,7 @@ export const COMPANY = {
         "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3964.405817368477!2d106.84804937590148!3d-6.470168263264161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMjgnMTIuNiJTIDEwNsKwNTEnMDIuMyJF!5e0!3m2!1sen!2sid!4v1780431972288!5m2!1sen!2sid",
 
     socialMedia: {
-        instagram: "https://www.instagram.com/swagarent2025",
+        instagram: "https://www.instagram.com/swagarent2025/",
 
         facebook: "",
 

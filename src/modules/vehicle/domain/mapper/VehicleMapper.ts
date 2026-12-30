@@ -26,7 +26,7 @@ export class VehicleMapper {
 
             seats: payload.seats,
 
-            pricePerDay: payload.pricePerDay,
+            pricePerDay: Number(payload.pricePerDay),
 
             imageBanner: payload.imageBanner,
 
@@ -43,8 +43,6 @@ export class VehicleMapper {
             createdAt: payload.createdAt,
 
             updatedAt: payload.updatedAt,
-
-            deletedAt: payload.deletedAt,
         });
     }
 

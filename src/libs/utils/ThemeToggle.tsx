@@ -15,6 +15,7 @@ export default function ThemeToggle() {
 
     return (
         <button
+            type="button"
             onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
             className="px-4 py-2 border rounded"
         >

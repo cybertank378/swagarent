@@ -6,10 +6,10 @@ import Image from "next/image";
 
 import type { JSX } from "react";
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
-import Heading from "@/sections/landing/atomic/Heading";
-import Button from "@/shared/component/Button";
+import Heading from "@/sections/landing/atoms/Heading";
+import Button from "@/shared-ui/components/Button";
 
-import { DriversIcon, LockIcon, LongTripIcon } from "@/shared/component/Icons";
+import { DriversIcon, LockIcon, LongTripIcon } from "@/shared-ui/components/Icons";
 
 /* =========================================================
  TYPES

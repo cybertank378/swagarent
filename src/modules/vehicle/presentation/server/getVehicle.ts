@@ -3,12 +3,12 @@
 import { VehicleService } from "@/modules/vehicle/application/services/VehicleService";
 import type { VehicleDetailResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 import { VehicleRepository } from "@/modules/vehicle/infrastructure/repo/VehicleRepository";
-import { LocalStorageService } from "@/shared/storage";
+import { createStorageService } from "@/shared/storage";
 
 export async function getVehicle(slug: string): Promise<VehicleDetailResponseDTO | null> {
     const repository = new VehicleRepository();
 
-    const storage = new LocalStorageService();
+    const storage = createStorageService();
 
     const service = new VehicleService(repository, storage);
 

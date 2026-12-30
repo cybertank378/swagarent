@@ -1,7 +1,7 @@
 //Files: src/core/guards/Guard.ts
 
 export class Guard {
-    static againstNullOrUndefined(value: any, argumentName: string) {
+    static againstNullOrUndefined(value: unknown, argumentName: string) {
         if (value === null || value === undefined) {
             return {
                 succeeded: false,

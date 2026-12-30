@@ -3,6 +3,8 @@
 export enum UploadFolder {
     VEHICLES = "vehicles",
 
+    DESTINATIONS = "destinations",
+
     AVATARS = "avatars",
 
     HEROES = "heroes",
@@ -10,4 +12,6 @@ export enum UploadFolder {
     GALLERIES = "galleries",
 
     DOCUMENTS = "documents",
+
+    PRIVATE_KYC = "private/kyc",
 }

@@ -2,8 +2,8 @@
 
 "use client";
 
-import Heading from "@/sections/landing/atomic/Heading";
-import Button from "@/shared/component/Button";
+import Heading from "@/sections/landing/atoms/Heading";
+import Button from "@/shared-ui/components/Button";
 
 /* =========================================================
  COMPONENT

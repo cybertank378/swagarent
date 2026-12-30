@@ -4,9 +4,10 @@ import type { NextRequest } from "next/server";
 
 import { Result } from "@/core/base/Result";
 import { handleZodError } from "@/core/errors/handleZodError";
-import { HttpResultHandler } from "@/core/utils/http/HttpResultHandler";
+import { HttpResultHandler } from "@/core/utils/HttpResultHandler";
 import type { AuthService } from "@/modules/auth/application/services/AuthServices";
 import {
+    ChangePasswordSchema,
     CurrentUserSchema,
     ForgotPasswordSchema,
     LoginSchema,
@@ -17,6 +18,7 @@ import {
     RevokeSessionSchema,
     VerifyEmailSchema,
 } from "@/modules/auth/infrastructure/validators/AuthValidator";
+import { requireAuth } from "@/security/policyEngine";
 
 export class AuthController {
     constructor(private readonly service: AuthService) {}
@@ -166,6 +168,32 @@ export class AuthController {
             const body = RevokeSessionSchema.parse(await request.json());
 
             const result = await this.service.revokeSession(body);
+
+            return HttpResultHandler.handle(result);
+        } catch (error) {
+            return handleZodError(error);
+        }
+    }
+
+    /* =====================================================
+   CHANGE PASSWORD
+  ===================================================== */
+
+    async changePassword(request: NextRequest): Promise<Response> {
+        const auth = await requireAuth(request);
+        if (!auth.ok) {
+            return auth.response;
+        }
+
+        try {
+            const body = ChangePasswordSchema.parse(await request.json());
+
+            const result = await this.service.changePassword({
+                userId: auth.user.sub,
+                currentPassword: body.currentPassword,
+                newPassword: body.newPassword,
+                confirmNewPassword: body.confirmNewPassword,
+            });
 
             return HttpResultHandler.handle(result);
         } catch (error) {
