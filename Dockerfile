@@ -1,7 +1,7 @@
 # Files: Dockerfile
 # Multi-stage production Dockerfile untuk Swagarent (Next.js 16 + Prisma + PM2)
 
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache libc6-compat openssl wget
 
@@ -43,6 +43,7 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder /app/src/generated ./src/generated
+COPY --from=builder /app/tsconfig.json ./tsconfig.json
 COPY --from=builder /app/next.config.ts ./next.config.ts
 COPY --from=builder /app/ecosystem.config.cjs ./ecosystem.config.cjs
 
