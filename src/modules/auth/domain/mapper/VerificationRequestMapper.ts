@@ -21,8 +21,6 @@ export class VerificationRequestMapper {
             createdAt: payload.createdAt,
 
             updatedAt: payload.updatedAt,
-
-            deletedAt: payload.deletedAt,
         });
     }
 

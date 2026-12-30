@@ -47,15 +47,7 @@ export class VehicleQueryBuilder {
 
             createdAt: true,
 
-            createdBy: true,
-
             updatedAt: true,
-
-            updatedBy: true,
-
-            deletedAt: true,
-
-            deletedBy: true,
         } satisfies Prisma.VehicleSelect;
     }
 
@@ -75,15 +67,7 @@ export class VehicleQueryBuilder {
 
             createdAt: true,
 
-            createdBy: true,
-
             updatedAt: true,
-
-            updatedBy: true,
-
-            deletedAt: true,
-
-            deletedBy: true,
         } satisfies Prisma.VehicleGallerySelect;
     }
 
@@ -105,15 +89,7 @@ export class VehicleQueryBuilder {
 
             createdAt: true,
 
-            createdBy: true,
-
             updatedAt: true,
-
-            updatedBy: true,
-
-            deletedAt: true,
-
-            deletedBy: true,
         } satisfies Prisma.VehicleFaqSelect;
     }
 
@@ -133,15 +109,7 @@ export class VehicleQueryBuilder {
 
             createdAt: true,
 
-            createdBy: true,
-
             updatedAt: true,
-
-            updatedBy: true,
-
-            deletedAt: true,
-
-            deletedBy: true,
         } satisfies Prisma.VehicleTermSelect;
     }
 
@@ -161,15 +129,7 @@ export class VehicleQueryBuilder {
 
             createdAt: true,
 
-            createdBy: true,
-
             updatedAt: true,
-
-            updatedBy: true,
-
-            deletedAt: true,
-
-            deletedBy: true,
         } satisfies Prisma.VehicleExcludedSelect;
     }
 

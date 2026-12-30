@@ -4,35 +4,96 @@
 @source "./src";
 
 /* Safelist pattern */
-@source inline("{bg,text,border}-{indigo,emerald,rose,amber,sky,violet,blue,green}-{100,500,600}");
+@source inline("{bg,text,border}-{indigo,emerald,rose,amber,sky,violet,blue,green,slate}-{100,200,500,600,700,800,900}");
 
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --surface: #ffffff;
+    --surface-muted: #f1f5f9;
+    --border-subtle: #e2e8f0;
+    --accent: #d97706;
+    --accent-hover: #b45309;
+    --accent-soft: #fef3c7;
+    --slate-obsidian: #0f172a;
+    --alabaster: #f8fafc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-surface: var(--surface);
+    --color-obsidian: var(--slate-obsidian);
+    --color-alabaster: var(--alabaster);
+    --color-brand-amber: var(--accent);
+    --color-brand-amber-hover: var(--accent-hover);
+    --color-amberaccent: #d97706;
+    --color-amberhover: #b45309;
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--alabaster);
+        color: var(--slate-obsidian);
+    }
+
+    body {
+        background-color: var(--alabaster);
+        color: var(--slate-obsidian);
+        font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: -0.02em;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    [role="button"],
+    [role="tab"],
+    [role="switch"] {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+        cursor: not-allowed;
     }
 }
 
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 .icon-style {
-    @apply text-gray-800 hover:text-indigo-600 cursor-pointer transition-colors;
+    @apply text-slate-700 hover:text-amber-600 cursor-pointer transition-colors;
 }
 
 @keyframes fadeIn {
@@ -47,7 +108,7 @@ body {
 }
 
 .animate-fadeIn {
-    animation: fadeIn 0.15s ease-out;
+    animation: fadeIn 0.2s ease-out;
 }
 
 select {
@@ -62,21 +123,17 @@ select {
 }
 
 .scrollbar-hide {
-    -ms-overflow-style: none; /* IE & Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-/* =========================================
-   ENTERPRISE SCROLLBAR
-========================================= */
-
+/* Scrollbar modern untuk area admin & tabel */
 .scrollbar-modern {
-    scrollbar-width: thin; /* Firefox */
+    scrollbar-width: thin;
     scrollbar-color: transparent transparent;
     transition: scrollbar-color 0.3s ease;
 }
 
-/* Webkit (Chrome, Edge, Safari) */
 .scrollbar-modern::-webkit-scrollbar {
     width: 6px;
 }
@@ -91,9 +148,8 @@ select {
     transition: background-color 0.3s ease;
 }
 
-/* 🔥 Show only on hover */
 .scrollbar-modern:hover::-webkit-scrollbar-thumb {
-    background-color: rgba(100, 116, 139, 0.5); /* gray-500 */
+    background-color: rgba(100, 116, 139, 0.5);
 }
 
 .scrollbar-modern:hover {
@@ -101,13 +157,13 @@ select {
 }
 
 .apexcharts-tooltip {
-    background: #ffffff !important;
-    color: #1e293b !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
 .apexcharts-tooltip-title {
-    background: #f8fafc !important;
-    color: #334155 !important;
+    background: #f8fafc;
+    color: #334155;
 }

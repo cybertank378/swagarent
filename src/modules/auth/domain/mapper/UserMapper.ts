@@ -1,8 +1,13 @@
 //Files: src/modules/auth/domain/mapper/UserMapper.ts
 // src/modules/auth/domain/mapper/UserMapper.ts
 
+import { Role } from "@/libs/enums";
 import type { UserAuthPayload } from "@/modules/auth/domain/builder/AuthQueryBuilder";
 import { UserEntity } from "@/modules/auth/domain/entity/UserEntity";
+
+function normalizeRole(role: UserAuthPayload["role"]): Role {
+    return role?.code === Role.ADMIN ? Role.ADMIN : Role.CUSTOMER;
+}
 
 export class UserMapper {
     /* =====================================================
@@ -21,7 +26,7 @@ export class UserMapper {
 
             image: payload.image,
 
-            role: payload.role,
+            role: normalizeRole(payload.role),
 
             emailVerified: payload.emailVerified,
 
@@ -54,8 +59,6 @@ export class UserMapper {
             password: entity.getPassword(),
 
             image: entity.getImage(),
-
-            role: entity.getRole(),
 
             emailVerified: entity.getEmailVerified(),
 

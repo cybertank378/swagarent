@@ -27,6 +27,7 @@ export class LogoutUseCase extends BaseUseCase<LogoutRequestDTO, LogoutResponseD
             }
         }
 
+        await this.cookieService.delete("access_token");
         await this.cookieService.delete("refresh_token");
 
         return {

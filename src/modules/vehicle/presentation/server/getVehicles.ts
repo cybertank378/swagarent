@@ -5,12 +5,12 @@ import type { VehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleRes
 
 import { VehicleRepository } from "@/modules/vehicle/infrastructure/repo/VehicleRepository";
 
-import { LocalStorageService } from "@/shared/storage";
+import { createStorageService } from "@/shared/storage";
 
 export async function getVehicles(): Promise<ReadonlyArray<VehicleResponseDTO>> {
     const repository = new VehicleRepository();
 
-    const storage = new LocalStorageService();
+    const storage = createStorageService();
 
     const service = new VehicleService(repository, storage);
 

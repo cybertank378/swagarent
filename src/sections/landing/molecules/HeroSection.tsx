@@ -7,10 +7,10 @@ import Image from "next/image";
 import { ga } from "@/libs/analytics/ga";
 import { gtm } from "@/libs/analytics/gtm";
 
-import Carousel from "@/sections/landing/atomic/Carousel";
-import Heading from "@/sections/landing/atomic/Heading";
+import Carousel from "@/sections/landing/atoms/Carousel";
+import Heading from "@/sections/landing/atoms/Heading";
 
-import Button from "@/shared/component/Button";
+import Button from "@/shared-ui/components/Button";
 
 /* =========================================================
  SLIDES

@@ -51,7 +51,19 @@ function ensureData(args: Args): Record<string, unknown> {
  SOFT DELETE
  ========================================================= */
 
-function applySoftDelete(args: Args) {
+const SOFT_DELETE_MODELS = new Set([
+    "User",
+    "TourDestination",
+    "SiteSetting",
+    "Booking",
+    "Payment",
+]);
+
+function applySoftDelete(model: string | undefined, args: Args) {
+    if (!model || !SOFT_DELETE_MODELS.has(model)) {
+        return;
+    }
+
     const where = ensureWhere(args);
 
     if (!("deletedAt" in where)) {
@@ -86,14 +98,14 @@ function injectAudit(action: "create" | "update", args: Args) {
 const prismaExtended = basePrisma.$extends({
     query: {
         $allModels: {
-            async findMany({ args, query }) {
-                applySoftDelete(args as Args);
+            async findMany({ model, args, query }) {
+                applySoftDelete(model, args as Args);
 
                 return query(args);
             },
 
-            async findFirst({ args, query }) {
-                applySoftDelete(args as Args);
+            async findFirst({ model, args, query }) {
+                applySoftDelete(model, args as Args);
 
                 return query(args);
             },
@@ -121,6 +133,13 @@ const prismaExtended = basePrisma.$extends({
 
                 return basePrisma.$transaction(async (tx) => {
                     const key = model.charAt(0).toLowerCase() + model.slice(1);
+
+                    if (!SOFT_DELETE_MODELS.has(model)) {
+                        const delegate = (tx as Record<string, unknown>)[key] as {
+                            delete: (args: Args) => Promise<unknown>;
+                        };
+                        return delegate.delete(args as Args);
+                    }
 
                     const delegate = (tx as Record<string, unknown>)[key] as {
                         update: (args: Args) => Promise<unknown>;

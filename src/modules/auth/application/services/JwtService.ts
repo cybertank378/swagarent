@@ -1,6 +1,7 @@
 //Files: src/modules/auth/application/services/JwtService.ts
 import { jwtVerify, SignJWT } from "jose";
 
+import { getRequiredEnv } from "@/core/env";
 import type {
     JwtInterface,
     JwtPayload,
@@ -13,17 +14,9 @@ export class JwtService implements JwtInterface {
     private readonly refreshSecret: Uint8Array;
 
     constructor() {
-        const accessSecret = process.env.JWT_ACCESS_SECRET;
+        const accessSecret = getRequiredEnv("JWT_ACCESS_SECRET");
 
-        const refreshSecret = process.env.JWT_REFRESH_SECRET;
-
-        if (!accessSecret) {
-            throw new Error("JWT_ACCESS_SECRET is not defined");
-        }
-
-        if (!refreshSecret) {
-            throw new Error("JWT_REFRESH_SECRET is not defined");
-        }
+        const refreshSecret = getRequiredEnv("JWT_REFRESH_SECRET");
 
         this.accessSecret = new TextEncoder().encode(accessSecret);
 

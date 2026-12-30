@@ -1,30 +1,32 @@
-//File : src/sections/landing/organisms/Landing.tsx
-import AdvantagesSection from "@/sections/landing/molecules/AdvantagesSection";
-import BookingSection from "@/sections/landing/molecules/BookingSection";
-import ContactSection from "@/sections/landing/molecules/ContactSection";
-import DestinationSection from "@/sections/landing/molecules/DestinationSections";
-import HeroCarousel from "@/sections/landing/molecules/HeroSection";
-import NewsletterSection from "@/sections/landing/molecules/NewsletterSection";
-import ServicesSection from "@/sections/landing/molecules/ServicesSection";
-import TestimonialsSection from "@/sections/landing/molecules/TestimonialsSection";
-import VehicleSection from "@/sections/landing/molecules/VehicleSection";
+// Files: src/sections/landing/organisms/Landing.tsx
 
-export default function LandingPage() {
+import { getDestinations } from "@/modules/destination/presentation/server/getDestinations";
+import { getHeroes } from "@/modules/hero/presentation/server/getHeroes";
+import { getSiteSetting } from "@/modules/settings/presentation/server/getSiteSetting";
+import DestinationSection from "@/sections/landing/molecules/DestinationSections";
+import HeroCarousel from "@/sections/landing/molecules/HeroCarousel";
+import QuickSearchWidget from "@/sections/landing/molecules/QuickSearchWidget";
+import TrustStrip from "@/sections/landing/molecules/TrustStrip";
+import VehicleSection from "@/sections/landing/organisms/VehicleSection";
+
+export default async function Landing() {
+    const [heroes, destinations, siteSetting] = await Promise.all([
+        getHeroes(),
+        getDestinations(),
+        getSiteSetting(),
+    ]);
+
     return (
         <>
-            <HeroCarousel />
-            <BookingSection />
-
+            <HeroCarousel slides={heroes} />
+            <QuickSearchWidget />
+            <TrustStrip />
             <VehicleSection
-                title="Pilihan Kendaraan Kami"
-                subtitle="Wujudkan perjalanan impian Anda dengan kendaraan terbaik dari kami"
+                title="Armada siap jalan hari ini"
+                subtitle="Koleksi Unggulan"
+                whatsappNumber={siteSetting.whatsapp}
             />
-            <DestinationSection />
-            <ServicesSection />
-            <AdvantagesSection />
-            <TestimonialsSection />
-            <ContactSection />
-            <NewsletterSection />
+            <DestinationSection packages={destinations} />
         </>
     );
 }

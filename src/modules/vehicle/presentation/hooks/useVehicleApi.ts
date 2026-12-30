@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 import { type ApiError, parseError, safeJson, toApiError } from "@/core/errors/ApiError";
 
@@ -51,65 +51,68 @@ export function useVehicleApi() {
 
     const [error, setError] = useState<ApiError | null>(null);
 
-    const clearError = () => setError(null);
+    const clearError = useCallback(() => setError(null), []);
 
     /* =========================================================
      INTERNAL REQUEST
      ========================================================= */
 
-    const request = async <TResponse>(
-        input: RequestInfo,
-        init?: RequestInit
-    ): Promise<TResponse> => {
-        const response = await fetch(input, {
-            credentials: "include",
+    const request = useCallback(
+        async <TResponse>(input: RequestInfo, init?: RequestInit): Promise<TResponse> => {
+            const response = await fetch(input, {
+                credentials: "include",
 
-            ...init,
+                ...init,
 
-            headers: {
-                ...(init?.body instanceof FormData
-                    ? {}
-                    : {
-                          "Content-Type": "application/json",
-                      }),
+                headers: {
+                    ...(init?.body instanceof FormData
+                        ? {}
+                        : {
+                              "Content-Type": "application/json",
+                          }),
 
-                ...(init?.headers ?? {}),
-            },
-        });
+                    ...(init?.headers ?? {}),
+                },
+            });
 
-        return safeJson<TResponse>(response);
-    };
+            return safeJson<TResponse>(response);
+        },
+        []
+    );
 
     /* =========================================================
      EXECUTE WRAPPER
      ========================================================= */
 
-    const execute = async <TResponse>(
-        callback: () => Promise<TResponse>,
-        fallbackMessage: string
-    ): Promise<TResponse> => {
-        setLoading(true);
+    const execute = useCallback(
+        async <TResponse>(
+            callback: () => Promise<TResponse>,
+            fallbackMessage: string
+        ): Promise<TResponse> => {
+            setLoading(true);
 
-        clearError();
+            clearError();
 
-        try {
-            return await callback();
-        } catch (err: unknown) {
-            const apiError = toApiError(err, fallbackMessage);
+            try {
+                return await callback();
+            } catch (err: unknown) {
+                const apiError = toApiError(err, fallbackMessage);
 
-            setError(apiError);
+                setError(apiError);
 
-            throw apiError;
-        } finally {
-            setLoading(false);
-        }
-    };
+                throw apiError;
+            } finally {
+                setLoading(false);
+            }
+        },
+        [clearError]
+    );
 
     /* =========================================================
      VEHICLE
      ========================================================= */
 
-    const findAll = async (): Promise<ReadonlyArray<VehicleResponseDTO>> => {
+    const findAll = useCallback(async (): Promise<ReadonlyArray<VehicleResponseDTO>> => {
         return execute(
             () =>
                 request<ReadonlyArray<VehicleResponseDTO>>("/api/vehicle", {
@@ -118,7 +121,7 @@ export function useVehicleApi() {
 
             "Gagal mengambil kendaraan"
         );
-    };
+    }, [execute, request]);
 
     const findById = async (
         payload: FindVehicleByIdRequestDTO

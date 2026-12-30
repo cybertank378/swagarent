@@ -1,6 +1,6 @@
 //Files: src/modules/auth/application/usecases/LoginUseCase.ts
 
-import { randomUUID } from "crypto";
+import { randomUUID } from "node:crypto";
 
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 
@@ -75,10 +75,20 @@ export class LoginUseCase extends BaseUseCase<LoginRequestDTO, LoginResponseDTO>
             entity: session,
         });
 
+        const isProduction = process.env.NODE_ENV === "production";
+
+        await this.cookieService.set("access_token", accessToken, {
+            httpOnly: true,
+            secure: isProduction,
+            sameSite: "lax",
+            path: "/",
+            maxAge: 60 * 60 * 24,
+        });
+
         await this.cookieService.set("refresh_token", refreshToken, {
             httpOnly: true,
-            secure: true,
-            sameSite: "strict",
+            secure: isProduction,
+            sameSite: "lax",
             path: "/",
             maxAge: 60 * 60 * 24 * 7,
         });

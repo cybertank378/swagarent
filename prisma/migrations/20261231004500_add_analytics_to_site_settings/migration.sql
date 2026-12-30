@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "site_settings"
+ADD COLUMN IF NOT EXISTS "googleAnalyticsId" TEXT NOT NULL DEFAULT '',
+ADD COLUMN IF NOT EXISTS "googleTagManagerId" TEXT NOT NULL DEFAULT '';

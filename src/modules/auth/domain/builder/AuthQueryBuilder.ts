@@ -75,28 +75,7 @@ export class AuthQueryBuilder {
             accessToken: true,
             createdAt: true,
             updatedAt: true,
-            deletedAt: true,
         } satisfies Prisma.SessionSelect;
-    }
-
-    /* =========================================================
-   ACCOUNT
-   ========================================================= */
-
-    static accountSelect() {
-        return {
-            id: true,
-            userId: true,
-            providerType: true,
-            provider: true,
-            providerAccountId: true,
-            refreshToken: true,
-            accessToken: true,
-            accessTokenExpires: true,
-            createdAt: true,
-            updatedAt: true,
-            deletedAt: true,
-        } satisfies Prisma.AccountSelect;
     }
 
     /* =========================================================
@@ -111,7 +90,6 @@ export class AuthQueryBuilder {
             expires: true,
             createdAt: true,
             updatedAt: true,
-            deletedAt: true,
         } satisfies Prisma.VerificationRequestSelect;
     }
 
@@ -132,7 +110,6 @@ export class AuthQueryBuilder {
             rentalAgreementNumber: true,
             createdAt: true,
             updatedAt: true,
-            deletedAt: true,
         } satisfies Prisma.CustomerProfileSelect;
     }
 }
@@ -155,10 +132,6 @@ export type UserProfilePayload = Prisma.UserGetPayload<{
 
 export type SessionPayload = Prisma.SessionGetPayload<{
     select: ReturnType<typeof AuthQueryBuilder.sessionSelect>;
-}>;
-
-export type AccountPayload = Prisma.AccountGetPayload<{
-    select: ReturnType<typeof AuthQueryBuilder.accountSelect>;
 }>;
 
 export type VerificationRequestPayload = Prisma.VerificationRequestGetPayload<{

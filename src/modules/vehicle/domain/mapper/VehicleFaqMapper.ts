@@ -19,8 +19,6 @@ export class VehicleFaqMapper {
             createdAt: payload.createdAt,
 
             updatedAt: payload.updatedAt,
-
-            deletedAt: payload.deletedAt,
         });
     }
 

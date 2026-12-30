@@ -23,7 +23,7 @@ import {
     UpdateVehicleUseCase,
     UploadVehicleBannerUseCase,
     UploadVehicleGalleryUseCase,
-} from "@/modules/vehicle/application/usecase";
+} from "@/modules/vehicle/application/usecases";
 import type {
     CreateVehicleExcludedRequestDTO,
     CreateVehicleFaqRequestDTO,

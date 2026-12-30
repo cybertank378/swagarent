@@ -2,15 +2,15 @@
 import { serverLog } from "@/libs/serverLogger";
 
 export class Logger {
-    static info(message: string, data?: any) {
+    static info(message: string, data?: unknown) {
         console.log("[INFO]", message, data ?? "");
     }
 
-    static error(message: string, error?: any) {
+    static error(message: string, error?: unknown) {
         console.error("[ERROR]", message, error ?? "");
     }
 
-    static warn(message: string, data?: any) {
+    static warn(message: string, data?: unknown) {
         console.warn("[WARN]", message, data ?? "");
     }
 }

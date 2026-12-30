@@ -10,7 +10,8 @@ export function handleZodError(error: unknown): Response {
     if (error instanceof ZodError) {
         return Response.json(
             {
-                error: "Validation error",
+                error: "Data tidak valid",
+                message: "Periksa kembali isian formulir Anda.",
                 details: error.flatten(),
             },
             { status: 422 }

@@ -1,13 +1,18 @@
-//File: sections/contact/pages/ContactPage.tsx
+// Files: src/sections/contact/pages/ContactPage.tsx
 
-import ContactSection from "@/sections/contact/organism/ContactSection";
-import HeaderBanner from "@/sections/contact/organism/HeaderBanner";
+import type { SiteSettingDTO } from "@/modules/settings/domain/dto/SiteSettingDTO";
+import ContactSection from "@/sections/contact/organisms/ContactSection";
+import HeaderBanner from "@/sections/contact/organisms/HeaderBanner";
 
-export default function ContactPage() {
+interface ContactPageProps {
+    siteSetting: SiteSettingDTO;
+}
+
+export default function ContactPage({ siteSetting }: ContactPageProps) {
     return (
-        <main className="py-8 bg-white">
+        <main className="bg-alabaster py-8">
             <HeaderBanner />
-            <ContactSection />
+            <ContactSection siteSetting={siteSetting} />
         </main>
     );
 }
