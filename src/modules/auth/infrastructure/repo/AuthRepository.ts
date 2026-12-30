@@ -1,8 +1,8 @@
 //Files: src/modules/auth/infrastructure/repositories/AuthRepository.ts
 
+import { AppError } from "@/core/errors/AppError";
 import { prisma } from "@/libs/prisma";
 import {
-    type AccountPayload,
     AuthQueryBuilder,
     type CustomerProfilePayload,
     type SessionPayload,
@@ -47,7 +47,6 @@ import type { VerificationRequestEntity } from "@/modules/auth/domain/entity/Ver
 import type { AuthRepositoryInterface } from "@/modules/auth/domain/interfaces/AuthRepositoryInterface";
 
 import {
-    AccountMapper,
     CustomerProfileMapper,
     SessionMapper,
     UserMapper,
@@ -92,8 +91,20 @@ export class AuthRepository implements AuthRepositoryInterface {
     }
 
     async create(dto: CreateUserRequestDTO): Promise<UserEntity> {
+        const roleCode = dto.entity.getRole();
         const result: UserAuthPayload = await prisma.user.create({
-            data: UserMapper.toObject(dto.entity),
+            data: {
+                ...UserMapper.toObject(dto.entity),
+                role: {
+                    connectOrCreate: {
+                        where: { code: roleCode },
+                        create: {
+                            code: roleCode,
+                            name: roleCode,
+                        },
+                    },
+                },
+            },
 
             select: AuthQueryBuilder.userAuthSelect(),
         });
@@ -112,12 +123,24 @@ export class AuthRepository implements AuthRepositoryInterface {
             throw new Error("User id is required");
         }
 
+        const roleCode = dto.entity.getRole();
         const result: UserAuthPayload = await prisma.user.update({
             where: {
                 id,
             },
 
-            data: UserMapper.toObject(dto.entity),
+            data: {
+                ...UserMapper.toObject(dto.entity),
+                role: {
+                    connectOrCreate: {
+                        where: { code: roleCode },
+                        create: {
+                            code: roleCode,
+                            name: roleCode,
+                        },
+                    },
+                },
+            },
 
             select: AuthQueryBuilder.userAuthSelect(),
         });
@@ -346,30 +369,18 @@ export class AuthRepository implements AuthRepositoryInterface {
    ACCOUNT
   ===================================================== */
 
-    async createAccount(dto: CreateAccountRequestDTO): Promise<AccountEntity> {
-        const result: AccountPayload = await prisma.account.create({
-            data: AccountMapper.toObject(dto.entity),
-
-            select: AuthQueryBuilder.accountSelect(),
-        });
-
-        return AccountMapper.toEntity(result);
+    async createAccount(_dto: CreateAccountRequestDTO): Promise<AccountEntity> {
+        throw new AppError(
+            "Model Account belum tersedia di skema database",
+            501,
+            "NOT_IMPLEMENTED"
+        );
     }
 
     async findAccountByProvider(
-        dto: FindAccountByProviderRequestDTO
+        _dto: FindAccountByProviderRequestDTO
     ): Promise<AccountEntity | null> {
-        const result: AccountPayload | null = await prisma.account.findFirst({
-            where: {
-                provider: dto.provider,
-
-                providerAccountId: dto.providerAccountId,
-            },
-
-            select: AuthQueryBuilder.accountSelect(),
-        });
-
-        return result ? AccountMapper.toEntity(result) : null;
+        return null;
     }
 
     /* =====================================================

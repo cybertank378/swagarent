@@ -1,0 +1,384 @@
+├── prisma
+│   ├── data
+│   │   ├── vehicle.json
+│   ├── migrations
+│   │   ├── 20260506193350_init
+│   │   │   ├── migration.sql
+│   │   ├── 20260507151642_add_security_entity
+│   │   │   ├── migration.sql
+│   │   ├── migration_lock.toml
+│   ├── seeders
+│   │   ├── vehicle.seeder.ts
+│   ├── schema.prisma
+│   ├── seed.ts
+├── src
+│   ├── app
+│   │   ├── (protected)
+│   │   ├── (public)
+│   │   │   ├── contact
+│   │   │   │   ├── page.tsx
+│   │   │   ├── destination
+│   │   │   │   ├── page.tsx
+│   │   │   ├── vehicle
+│   │   │   │   ├── [slug]
+│   │   │   │   │   ├── page.tsx
+│   │   │   │   ├── page.tsx
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   ├── api
+│   │   │   ├── auth
+│   │   │   │   ├── current-user
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── forgot-password
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── login
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── logout
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── refresh-token
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── register
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── reset-password
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── revoke-session
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── verify-email
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── _factory.ts
+│   │   │   ├── vehicle
+│   │   │   │   ├── [id]
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── excluded
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── faq
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── featured
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── gallery
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── slug
+│   │   │   │   │   ├── [slug]
+│   │   │   │   │   │   ├── route.ts
+│   │   │   │   ├── status
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── term
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── upload-banner
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── upload-gallery
+│   │   │   │   │   ├── route.ts
+│   │   │   │   ├── _factory.ts
+│   │   │   │   ├── route.ts
+│   │   ├── apple-icon.png
+│   │   ├── favicon.ico
+│   │   ├── layout.tsx
+│   │   ├── manifest.ts
+│   │   ├── opengraph-image.tsx
+│   │   ├── robots.ts
+│   │   ├── sitemap.ts
+│   │   ├── twitter-image.tsx
+│   ├── core
+│   │   ├── base
+│   │   │   ├── BaseEntity.ts
+│   │   │   ├── BaseEntityProps.ts
+│   │   │   ├── BaseRepository.ts
+│   │   │   ├── BaseService.ts
+│   │   │   ├── BaseUseCase.ts
+│   │   │   ├── BaseValueObject.ts
+│   │   │   ├── Result.ts
+│   │   ├── cache
+│   │   │   ├── CacheKey.ts
+│   │   │   ├── CacheService.ts
+│   │   │   ├── CacheVersion.ts
+│   │   ├── errors
+│   │   │   ├── ApiError.ts
+│   │   │   ├── AppError.ts
+│   │   │   ├── DomainError.ts
+│   │   │   ├── errorUtils.ts
+│   │   │   ├── handleZodError.ts
+│   │   │   ├── NotFoundError.ts
+│   │   │   ├── OptimisticLockError.ts
+│   │   │   ├── ValidationError.ts
+│   │   ├── guards
+│   │   │   ├── Guard.ts
+│   │   │   ├── NormalizeString.ts
+│   │   ├── logger
+│   │   │   ├── Logger.ts
+│   │   ├── pagination
+│   │   │   ├── Pagination.ts
+│   │   ├── response
+│   │   │   ├── ApiResponse.ts
+│   │   ├── utils
+│   │   │   ├── http
+│   │   │   │   ├── extractFileFromRequest.ts
+│   │   │   │   ├── HttpResultHandler.ts
+│   │   │   ├── buildDynamicPatch.ts
+│   │   │   ├── buildPatchPayload.ts
+│   │   │   ├── FileUploadHelper.ts
+│   │   │   ├── FileUploadTypes.ts
+│   │   │   ├── HttpResultHandler.ts
+│   │   │   ├── mapZodErrors.ts
+│   │   │   ├── PaginationUtils.ts
+│   │   │   ├── QueryParams.ts
+│   │   │   ├── retry.ts
+│   │   │   ├── RouteParamHelper.ts
+│   │   │   ├── UploadRequestParser.ts
+│   ├── libs
+│   │   ├── seo
+│   │   │   ├── seo.config.ts
+│   │   ├── utils
+│   │   │   ├── currency.ts
+│   │   │   ├── date.ts
+│   │   │   ├── sendWhatsAppMessage.ts
+│   │   │   ├── ThemeToggle.tsx
+│   │   ├── enums.ts
+│   │   ├── prisma.ts
+│   │   ├── redis.ts
+│   │   ├── requestContext.ts
+│   │   ├── serverLogger.ts
+│   ├── modules
+│   │   ├── auth
+│   │   │   ├── application
+│   │   │   │   ├── services
+│   │   │   │   │   ├── AuthServices.ts
+│   │   │   │   │   ├── CookieService.ts
+│   │   │   │   │   ├── HashService.ts
+│   │   │   │   │   ├── JwtService.ts
+│   │   │   │   │   ├── MailService.ts
+│   │   │   │   ├── usecases
+│   │   │   │   │   ├── CurrentUserUseCase.ts
+│   │   │   │   │   ├── ForgotPasswordUseCase.ts
+│   │   │   │   │   ├── LoginUseCase.ts
+│   │   │   │   │   ├── LogoutUseCase.ts
+│   │   │   │   │   ├── RefreshTokenUseCase.ts
+│   │   │   │   │   ├── RegisterUseCase.ts
+│   │   │   │   │   ├── ResetPasswordUseCase.ts
+│   │   │   │   │   ├── RevokeSessionUseCase.ts
+│   │   │   │   │   ├── VerifyEmailUseCase.ts
+│   │   │   ├── domain
+│   │   │   │   ├── builder
+│   │   │   │   │   ├── AuthQueryBuilder.ts
+│   │   │   │   ├── dto
+│   │   │   │   │   ├── AuthDTO.ts
+│   │   │   │   │   ├── AuthRepositoryRequestDTO.ts
+│   │   │   │   │   ├── AuthRequestDTO.ts
+│   │   │   │   │   ├── AuthResponseDTO.ts
+│   │   │   │   ├── entity
+│   │   │   │   │   ├── AccountEntity.ts
+│   │   │   │   │   ├── AuthTokenEntity.ts
+│   │   │   │   │   ├── CustomerProfileEntity.ts
+│   │   │   │   │   ├── SessionEntity.ts
+│   │   │   │   │   ├── UserEntity.ts
+│   │   │   │   │   ├── VerificationRequestEntity.ts
+│   │   │   │   ├── interfaces
+│   │   │   │   │   ├── AuthRepositoryInterface.ts
+│   │   │   │   │   ├── AuthServiceInterface.ts
+│   │   │   │   │   ├── CookieInterfaces.ts
+│   │   │   │   │   ├── HashInterfaces.ts
+│   │   │   │   │   ├── JwtInterfaces.ts
+│   │   │   │   │   ├── MailInterfaces.ts
+│   │   │   │   ├── mapper
+│   │   │   │   │   ├── AccountMapper.ts
+│   │   │   │   │   ├── CustomerProfileMapper.ts
+│   │   │   │   │   ├── index.ts
+│   │   │   │   │   ├── SessionMapper.ts
+│   │   │   │   │   ├── UserMapper.ts
+│   │   │   │   │   ├── VerificationRequestMapper.ts
+│   │   │   ├── infrastructure
+│   │   │   │   ├── http
+│   │   │   │   │   ├── AuthController.ts
+│   │   │   │   ├── repo
+│   │   │   │   │   ├── AuthRepository.ts
+│   │   │   │   ├── validators
+│   │   │   │   │   ├── AuthValidator.ts
+│   │   │   ├── presentation
+│   │   │   │   ├── hooks
+│   │   │   │   │   ├── useAuthApi.ts
+│   │   ├── vehicle
+│   │   │   ├── application
+│   │   │   │   ├── services
+│   │   │   │   │   ├── VehicleService.ts
+│   │   │   │   ├── usecase
+│   │   │   │   │   ├── CreateVehicleExcludedUseCase.ts
+│   │   │   │   │   ├── CreateVehicleFaqUseCase.ts
+│   │   │   │   │   ├── CreateVehicleGalleryUseCase.ts
+│   │   │   │   │   ├── CreateVehicleTermUseCase.ts
+│   │   │   │   │   ├── CreateVehicleUseCase.ts
+│   │   │   │   │   ├── DeleteVehicleExcludedUseCase.ts
+│   │   │   │   │   ├── DeleteVehicleFaqUseCase.ts
+│   │   │   │   │   ├── DeleteVehicleGalleryUseCase.ts
+│   │   │   │   │   ├── DeleteVehicleTermUseCase.ts
+│   │   │   │   │   ├── DeleteVehicleUseCase.ts
+│   │   │   │   │   ├── FindAllVehiclesUseCase.ts
+│   │   │   │   │   ├── FindVehicleByIdUseCase.ts
+│   │   │   │   │   ├── FindVehicleBySlugUseCase.ts
+│   │   │   │   │   ├── index.ts
+│   │   │   │   │   ├── UpdateVehicleExcludedUseCase.ts
+│   │   │   │   │   ├── UpdateVehicleFaqUseCase.ts
+│   │   │   │   │   ├── UpdateVehicleTermUseCase.ts
+│   │   │   │   │   ├── UpdateVehicleUseCase.ts
+│   │   │   │   │   ├── UploadVehicleBannerUseCase.ts
+│   │   │   │   │   ├── UploadVehicleGalleryUseCase.ts
+│   │   │   ├── domain
+│   │   │   │   ├── builder
+│   │   │   │   │   ├── VehicleQueryBuilder.ts
+│   │   │   │   ├── dto
+│   │   │   │   │   ├── VehicleRepositoryRequestDTO.ts
+│   │   │   │   │   ├── VehicleRequestDTO.ts
+│   │   │   │   │   ├── VehicleResponseDTO.ts
+│   │   │   │   ├── entity
+│   │   │   │   │   ├── VehicleEntity.ts
+│   │   │   │   │   ├── VehicleExcludedEntity.ts
+│   │   │   │   │   ├── VehicleFaqEntity.ts
+│   │   │   │   │   ├── VehicleGalleryEntity.ts
+│   │   │   │   │   ├── VehicleTermEntity.ts
+│   │   │   │   ├── interfaces
+│   │   │   │   │   ├── VehicleInterface.ts
+│   │   │   │   │   ├── VehicleRepositoryInterface.ts
+│   │   │   │   ├── mapper
+│   │   │   │   │   ├── index.ts
+│   │   │   │   │   ├── VehicleExcludedMapper.ts
+│   │   │   │   │   ├── VehicleFaqMapper.ts
+│   │   │   │   │   ├── VehicleGalleryMapper.ts
+│   │   │   │   │   ├── VehicleMapper.ts
+│   │   │   │   │   ├── VehicleTermMapper.ts
+│   │   │   ├── infrastructure
+│   │   │   │   ├── http
+│   │   │   │   │   ├── VehicleController.ts
+│   │   │   │   ├── repo
+│   │   │   │   │   ├── VehicleRepository.ts
+│   │   │   │   ├── validators
+│   │   │   │   │   ├── VehicleValidator.ts
+│   │   │   ├── presentation
+│   │   │   │   ├── hooks
+│   │   │   │   │   ├── useVehicleApi.ts
+│   ├── sections
+│   │   ├── contact
+│   │   │   ├── atomic
+│   │   │   │   ├── Icons.tsx
+│   │   │   │   ├── InputField.tsx
+│   │   │   │   ├── Label.tsx
+│   │   │   ├── molecules
+│   │   │   │   ├── ContactCard.tsx
+│   │   │   │   ├── ContactForm.tsx
+│   │   │   ├── organism
+│   │   │   │   ├── ContactSection.tsx
+│   │   │   │   ├── HeaderBanner.tsx
+│   │   │   │   ├── Location.tsx
+│   │   │   ├── pages
+│   │   │   │   ├── ContactPage.tsx
+│   │   ├── destination
+│   │   │   ├── atomic
+│   │   │   │   ├── Button.tsx
+│   │   │   ├── organisms
+│   │   │   │   ├── DestinationBanner.tsx
+│   │   │   │   ├── DestinationList.tsx
+│   │   │   ├── pages
+│   │   │   │   ├── DestinationPages.tsx
+│   │   ├── landing
+│   │   │   ├── atomic
+│   │   │   │   ├── Carousel.tsx
+│   │   │   │   ├── Heading.tsx
+│   │   │   │   ├── Input.tsx
+│   │   │   │   ├── VehicleCard.tsx
+│   │   │   │   ├── VehicleCardGrid.tsx
+│   │   │   │   ├── VehicleSearchBar.tsx
+│   │   │   ├── molecules
+│   │   │   │   ├── AdvantagesSection.tsx
+│   │   │   │   ├── BookingSection.tsx
+│   │   │   │   ├── BrandSection.tsx
+│   │   │   │   ├── ContactSection.tsx
+│   │   │   │   ├── DestinationSections.tsx
+│   │   │   │   ├── HeroSection.tsx
+│   │   │   │   ├── NewsletterSection.tsx
+│   │   │   │   ├── ServicesSection.tsx
+│   │   │   │   ├── TestimonialsSection.tsx
+│   │   │   │   ├── VehicleSection.tsx
+│   │   │   ├── organisms
+│   │   │   │   ├── Landing.tsx
+│   │   │   ├── pages
+│   │   │   │   ├── LandingPage.tsx
+│   │   ├── vehicle
+│   │   │   ├── atomic
+│   │   │   │   ├── Button.tsx
+│   │   │   │   ├── Card.tsx
+│   │   │   │   ├── Info.tsx
+│   │   │   │   ├── InputBox.tsx
+│   │   │   │   ├── Title.tsx
+│   │   │   ├── molecules
+│   │   │   │   ├── Excluded.tsx
+│   │   │   │   ├── FAQ.tsx
+│   │   │   │   ├── ImageBanner.tsx
+│   │   │   │   ├── InfoGroup.tsx
+│   │   │   │   ├── Overview.tsx
+│   │   │   │   ├── Terms.tsx
+│   │   │   │   ├── VehicleSearchForm.tsx
+│   │   │   ├── organisms
+│   │   │   │   ├── VehicleBanner.tsx
+│   │   │   │   ├── VehicleDetailContent.tsx
+│   │   │   │   ├── VehicleList.tsx
+│   │   │   ├── pages
+│   │   │   │   ├── VehicleDetailPage.tsx
+│   │   │   │   ├── VehiclePage.tsx
+│   ├── shared
+│   │   ├── component
+│   │   │   ├── Form
+│   │   │   │   ├── FormControl.tsx
+│   │   │   │   ├── FormError.tsx
+│   │   │   │   ├── FormHelperText.tsx
+│   │   │   │   ├── FormLabel.tsx
+│   │   │   ├── BackToTop.tsx
+│   │   │   ├── Button.tsx
+│   │   │   ├── Card.tsx
+│   │   │   ├── Checkbox.tsx
+│   │   │   ├── Container.tsx
+│   │   │   ├── CustomToast.tsx
+│   │   │   ├── Icons.tsx
+│   │   │   ├── MobileMenu.tsx
+│   │   │   ├── SkeletonCard.tsx
+│   │   │   ├── TextAreaField.tsx
+│   │   │   ├── TextField.tsx
+│   │   │   ├── WhatsAppFloatingButton.tsx
+│   │   ├── storage
+│   │   │   ├── application
+│   │   │   │   ├── services
+│   │   │   │   │   ├── LocalStorageService.ts
+│   │   │   │   ├── usecase
+│   │   │   │   │   ├── DeleteFileUseCase.ts
+│   │   │   │   │   ├── UploadFileUseCase.ts
+│   │   │   ├── constants
+│   │   │   │   ├── UploadFolder.ts
+│   │   │   ├── dto
+│   │   │   │   ├── UploadRequestDTO.ts
+│   │   │   │   ├── UploadResponseDTO.ts
+│   │   │   ├── interfaces
+│   │   │   │   ├── StorageInterface.ts
+│   │   │   ├── index.ts
+│   │   ├── ui
+│   │   │   ├── layout
+│   │   │   │   ├── front
+│   │   │   │   │   ├── Footer.tsx
+│   │   │   │   │   ├── Header.tsx
+│   │   │   │   │   ├── Layout.tsx
+│   ├── styles
+│   │   ├── carousel.css
+│   │   ├── globals.css
+├── .env
+├── .gitignore
+├── .prettierignore
+├── .prettierrc
+├── AGENTS.md
+├── biome.json
+├── CLAUDE.md
+├── clean-tree.txt
+├── cleanTree.ps1
+├── LICENSE
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── prisma.config.ts
+├── README.md
+├── tsconfig.json

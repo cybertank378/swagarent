@@ -3,6 +3,7 @@
 import { BaseService } from "@/core/base/BaseService";
 
 import type { Result } from "@/core/base/Result";
+import { ChangePasswordUseCase } from "@/modules/auth/application/usecases/ChangePasswordUseCase";
 import { CurrentUserUseCase } from "@/modules/auth/application/usecases/CurrentUserUseCase";
 import { ForgotPasswordUseCase } from "@/modules/auth/application/usecases/ForgotPasswordUseCase";
 import { LoginUseCase } from "@/modules/auth/application/usecases/LoginUseCase";
@@ -14,6 +15,7 @@ import { RevokeSessionUseCase } from "@/modules/auth/application/usecases/Revoke
 import { VerifyEmailUseCase } from "@/modules/auth/application/usecases/VerifyEmailUseCase";
 import type { RevokeSessionRequestDTO } from "@/modules/auth/domain/dto/AuthRepositoryRequestDTO";
 import type {
+    ChangePasswordRequestDTO,
     CurrentUserRequestDTO,
     ForgotPasswordRequestDTO,
     LoginRequestDTO,
@@ -24,6 +26,7 @@ import type {
     VerifyEmailRequestDTO,
 } from "@/modules/auth/domain/dto/AuthRequestDTO";
 import type {
+    ChangePasswordResponseDTO,
     CurrentUserResponseDTO,
     ForgotPasswordResponseDTO,
     LoginResponseDTO,
@@ -50,6 +53,7 @@ export class AuthService extends BaseService {
     private readonly refreshTokenUseCase: RefreshTokenUseCase;
     private readonly currentUserUseCase: CurrentUserUseCase;
     private readonly revokeSessionUseCase: RevokeSessionUseCase;
+    private readonly changePasswordUseCase: ChangePasswordUseCase;
 
     constructor(
         repo: AuthRepositoryInterface,
@@ -77,6 +81,8 @@ export class AuthService extends BaseService {
         this.currentUserUseCase = new CurrentUserUseCase(jwtService, repo);
 
         this.revokeSessionUseCase = new RevokeSessionUseCase(repo);
+
+        this.changePasswordUseCase = new ChangePasswordUseCase(repo, hashService);
     }
 
     /* =====================================================
@@ -149,5 +155,13 @@ export class AuthService extends BaseService {
 
     revokeSession(request: RevokeSessionRequestDTO): Promise<Result<RevokeSessionResponseDTO>> {
         return this.execute(() => this.revokeSessionUseCase.execute(request));
+    }
+
+    /* =====================================================
+   CHANGE PASSWORD
+  ===================================================== */
+
+    changePassword(request: ChangePasswordRequestDTO): Promise<Result<ChangePasswordResponseDTO>> {
+        return this.execute(() => this.changePasswordUseCase.execute(request));
     }
 }

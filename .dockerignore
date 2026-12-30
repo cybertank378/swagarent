@@ -1,0 +1,16 @@
+# Files: .dockerignore
+
+node_modules
+.next
+.git
+.gitignore
+.vscode
+.env
+.env.*
+!.env.example
+backups
+coverage
+*.log
+npm-debug.log*
+docs
+README.md

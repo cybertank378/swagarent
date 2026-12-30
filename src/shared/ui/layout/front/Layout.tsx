@@ -3,17 +3,19 @@
 
 import type React from "react";
 import { useEffect, useState } from "react";
-import BackToTop from "@/shared/component/BackToTop";
-import MobileMenu from "@/shared/component/MobileMenu";
-import WhatsAppFloatingButton from "@/shared/component/WhatsAppFloatingButton";
+import type { SiteSettingDTO } from "@/modules/settings/domain/dto/SiteSettingDTO";
 import Footer from "@/shared/ui/layout/front/Footer";
 import Header from "@/shared/ui/layout/front/Header";
+import BackToTop from "@/shared-ui/components/BackToTop";
+import MobileMenu from "@/shared-ui/components/MobileMenu";
+import WhatsAppFloatingButton from "@/shared-ui/components/WhatsAppFloatingButton";
 
 interface LayoutProps {
     children?: React.ReactNode;
+    siteSetting?: SiteSettingDTO;
 }
 
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children, siteSetting }: LayoutProps) {
     const [scroll, setScroll] = useState(false);
     const [isMobileMenu, setMobileMenu] = useState(false);
 
@@ -23,25 +25,30 @@ export default function Layout({ children }: LayoutProps) {
 
     useEffect(() => {
         const handleScroll = () => {
-            setScroll(window.scrollY > 100);
+            setScroll(window.scrollY > 24);
         };
-        document.addEventListener("scroll", handleScroll);
+        handleScroll();
+        document.addEventListener("scroll", handleScroll, { passive: true });
         return () => document.removeEventListener("scroll", handleScroll);
     }, []);
 
     return (
-        <>
+        <div className="flex min-h-screen flex-col overflow-x-hidden bg-alabaster text-obsidian">
             <div id="top" />
-            <Header scroll={scroll} handleMobileMenuAction={handleMobileMenu} />
-            <MobileMenu isOpen={isMobileMenu} onCloseAction={handleMobileMenu} />
+            <Header
+                scroll={scroll}
+                isMobileMenuOpen={isMobileMenu}
+                handleMobileMenuAction={handleMobileMenu}
+            />
+            <MobileMenu isOpen={isMobileMenu} onCloseAction={() => setMobileMenu(false)} />
 
-            <main className="main">{children}</main>
+            <main className="w-full flex-1 overflow-x-hidden">{children}</main>
 
-            <Footer />
-            <div className="fixed bottom-6 right-6 z-50 flex flex-row items-center gap-6">
+            <Footer siteSetting={siteSetting} />
+            <div className="fixed right-4 bottom-4 z-40 flex items-center gap-3 sm:right-6 sm:bottom-6">
                 <BackToTop target="#top" />
-                <WhatsAppFloatingButton />
+                <WhatsAppFloatingButton phoneNumber={siteSetting?.whatsapp} />
             </div>
-        </>
+        </div>
     );
 }

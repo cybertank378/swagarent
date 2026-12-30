@@ -7,13 +7,13 @@ import { useState } from "react";
 
 import { FaEnvelope, FaPhone, FaUser } from "react-icons/fa";
 
-import Button from "@/shared/component/Button";
+import Button from "@/shared-ui/components/Button";
 
-import Checkbox from "@/shared/component/Checkbox";
-import FormControl from "@/shared/component/Form/FormControl";
+import Checkbox from "@/shared-ui/components/Checkbox";
+import FormControl from "@/shared-ui/components/Form/FormControl";
 
-import TextAreaField from "@/shared/component/TextAreaField";
-import TextField from "@/shared/component/TextField";
+import TextAreaField from "@/shared-ui/components/TextAreaField";
+import TextField from "@/shared-ui/components/TextField";
 
 /* =========================================================
  COMPONENT

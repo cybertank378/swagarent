@@ -1,0 +1,23 @@
+[
+    {
+        "title": "Paket Tour A",
+        "image": "/assets/images/destinasi/borobudur.jpg",
+        "highlights": ["Borobudur Temple", "Lava Tour Merapi", "Prambanan Temple"],
+        "sortOrder": 0,
+        "isActive": true
+    },
+    {
+        "title": "Paket Tour B",
+        "image": "/assets/images/destinasi/bali.jpg",
+        "highlights": ["Tanah Lot", "Uluwatu Temple", "Tegallalang Rice Terrace"],
+        "sortOrder": 1,
+        "isActive": true
+    },
+    {
+        "title": "Paket Tour C",
+        "image": "/assets/images/destinasi/lombok.jpg",
+        "highlights": ["Gili Trawangan", "Mount Rinjani", "Senggigi Beach"],
+        "sortOrder": 2,
+        "isActive": true
+    }
+]

@@ -1,8 +1,8 @@
-//Files: src/shared/storage/services/LocalStorageService.ts
+//Files: src/shared/storage/application/services/LocalStorageService.ts
 
-import { randomUUID } from "crypto";
-import fs from "fs/promises";
-import path from "path";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
 
 import type { StorageInterface } from "@/shared/storage/interfaces/StorageInterface";
 
@@ -24,7 +24,13 @@ export class LocalStorageService implements StorageInterface {
 
         const filename = `${randomUUID()}.${extension}`;
 
-        const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+        const safeFolder = folder
+            .replace(/\\/g, "/")
+            .split("/")
+            .filter((segment) => segment.length > 0 && segment !== "." && segment !== "..")
+            .join("/");
+
+        const uploadDir = path.join(process.cwd(), "public", "uploads", safeFolder);
 
         await fs.mkdir(uploadDir, {
             recursive: true,
@@ -34,7 +40,7 @@ export class LocalStorageService implements StorageInterface {
 
         await fs.writeFile(filepath, buffer);
 
-        return `/uploads/${folder}/${filename}`;
+        return `/uploads/${safeFolder}/${filename}`;
     }
 
     /* =====================================================
@@ -57,5 +63,16 @@ export class LocalStorageService implements StorageInterface {
              * ignore file not found
              */
         }
+    }
+
+    /* =====================================================
+     SIGNED URL (fallback dev)
+    ===================================================== */
+
+    async getSignedUrl(filepath: string): Promise<string> {
+        if (!filepath) {
+            throw new Error("Filepath is required");
+        }
+        return filepath.startsWith("/") ? filepath : `/uploads/${filepath}`;
     }
 }

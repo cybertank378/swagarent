@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Swagarent (`cybertank378/swagarent`)
 
-## Getting Started
+Platform digital rental mobil terintegrasi (**Swagarent**) yang dibangun menggunakan **Next.js 16.5.3 (App Router)**, **React 19.3.1**, **TypeScript 5**, **Tailwind CSS 4**, dan **Prisma ORM 7.8.0** dengan pola **Clean / Hexagonal Architecture (Ports & Adapters)**.
 
-First, run the development server:
+## Fitur Utama & Target Pengembangan
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Katalog Armada & Profil Layanan Publik** — Landing page, katalog kendaraan, detail spesifikasi kendaraan (`/vehicle/[slug]`), paket destinasi wisata, dan halaman kontak.
+2. **Autentikasi & RBAC (`ADMIN` & `CUSTOMER`)** — Login, register, verify email, forgot/reset password, change password, serta manajemen sesi berbasis JWT + HTTP-only Cookie.
+3. **Manajemen Konten (CMS) & Dashboard** — Pengelolaan armada kendaraan (CRUD, galeri, FAQ, syarat & ketentuan, excluded), destinasi wisata, dan pengaturan situs melalui `/dashboard/<module>`.
+4. **Cloud Media Storage (Cloudflare R2 / S3)** — Migrasi dari penyimpanan lokal (`LocalFileStorageService.ts`) ke Object Storage berbasis `StorageInterface` dengan dukungan dokumen privat melalui `/api/files/[documentId]`.
+5. **Sistem Pemesanan (Booking) & Konfirmasi WhatsApp** — Pencegahan bentrok jadwal (*date overlap*), kalkulasi tarif di sisi server, pelacakan status sewa, dan integrasi konfirmasi WhatsApp.
+
+## Struktur Direktori Utama
+
+```text
+├── prisma/                # schema.prisma, seed.ts, migrations/, dan seed/{data,lib,logs,seeders}/
+├── src/
+│   ├── app/
+│   │   ├── (protected)/   # Dashboard terproteksi (dashboard/<module>/{create,[id],[id]/edit})
+│   │   ├── (public)/      # Portal publik & alur autentikasi (login, register, dll.)
+│   │   └── api/           # REST API (auth/*, files/[documentId], public/*, <module>/*)
+│   ├── core/              # Fondasi Hexagonal (base, errors, response, types, utils, env.ts)
+│   ├── libs/              # Utilitas global, Prisma, transaksi, paginasi
+│   ├── modules/           # Modul domain bisnis (domain, application, infrastructure, presentation)
+│   ├── sections/          # Feature UI Atomic Design (atoms, molecules, organisms, pages)
+│   ├── security/          # RBAC, policyEngine, scopeGuard, fieldGuard, auditLogger, sidebar menu
+│   ├── shared/            # Client utilities, routes, dan API client helpers
+│   ├── shared-ui/         # Design System / reusable UI primitives & AppLayout/Sidebar/Topbar
+│   └── proxy.ts           # Entry proxy Next.js
+└── docs/                  # Dokumentasi arsitektur & panduan dev (docs/dev/*)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Menjalankan Secara Lokal
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 1. Install dependensi
+npm ci
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 2. Siapkan environment variables
+cp .env.example .env
 
-## Learn More
+# 3. Generate Prisma Client & jalankan migrasi
+npx prisma generate
+npx prisma migrate deploy
 
-To learn more about Next.js, take a look at the following resources:
+# 4. Jalankan seeding data awal
+npx prisma db seed
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 5. Jalankan development server
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Perintah Penting
 
-## Deploy on Vercel
+| Perintah | Deskripsi |
+| :--- | :--- |
+| `npm run dev` | Menjalankan Next.js development server |
+| `npm run build` | Build produksi aplikasi |
+| `npm run start` | Menjalankan production server |
+| `npx biome check src` | Menjalankan lint & pemeriksaan format dengan Biome.js |
+| `npx prisma generate` | Regenerasi Prisma Client |
+| `npx prisma db seed` | Menjalankan seeding data (`prisma/seed.ts`) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Indeks Dokumentasi
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Root:** `AGENTS.md`, `GEMINI.md`, `README.md`
+- **`docs/`:** `ARCHITECTURE.md`, `CONSOLIDATION_PLAN.md`, `DATABASE.md`, `DECISIONS.md`, `DEPLOYMENT.md`, `DESIGN.md`, `MEMORY.md`, `PHASES.md`, `PRD.md`, `RULES.md`
+- **`docs/dev/`:** `START_HERE.md`, `PROJECT_CONTEXT.md`, `CURRENT_STATE.md`, `MODULE_MAP.md`, `CODING_RULES.md`, `STANDING_RULES.md`, `TASKS.md`, `TECHNICAL_DEBT.md`, `RESOLVED.md`, `KNOWN_ISSUES.md`

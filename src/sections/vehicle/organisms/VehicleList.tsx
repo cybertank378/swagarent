@@ -3,13 +3,13 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
 import type { VehicleResponseDTO } from "@/modules/vehicle/domain/dto/VehicleResponseDTO";
 import type { useVehicleApi } from "@/modules/vehicle/presentation/hooks/useVehicleApi";
-import VehicleCardGrid from "@/sections/landing/atomic/VehicleCardGrid";
-import VehicleSearchBar from "@/sections/landing/atomic/VehicleSearchBar";
+import VehicleCardGrid from "@/sections/landing/atoms/VehicleCardGrid";
+import VehicleSearchBar from "@/sections/landing/atoms/VehicleSearchBar";
 
 interface Props {
     api: ReturnType<typeof useVehicleApi>;
@@ -43,6 +43,8 @@ interface VehicleCardItem {
 
 export default function VehicleList({ api }: Props) {
     const { findAll, loading } = api;
+    const findAllRef = useRef(findAll);
+    findAllRef.current = findAll;
 
     const [filter, setFilter] = useState("");
 
@@ -53,17 +55,23 @@ export default function VehicleList({ api }: Props) {
     ===================================================== */
 
     useEffect(() => {
+        let active = true;
         const loadVehicles = async () => {
             try {
-                const result = await findAll();
+                const result = await findAllRef.current();
 
-                setVehicles(result ?? []);
+                if (active) {
+                    setVehicles(result ?? []);
+                }
             } catch (err) {
                 console.error("Gagal memuat data kendaraan:", err);
             }
         };
 
-        loadVehicles();
+        void loadVehicles();
+        return () => {
+            active = false;
+        };
     }, []);
 
     /* =====================================================

@@ -40,6 +40,26 @@ enum VehicleStatus {
   INACTIVE
 }
 
+enum BookingServiceType {
+  SELF_DRIVE
+  WITH_DRIVER
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
 model User {
   id       String  @id @default(uuid())
   name     String
@@ -80,6 +100,8 @@ model User {
   customerProfile CustomerProfile?
 
   rentals Rental[]
+
+  bookings Booking[]
 
   sessions Session[]
 
@@ -251,6 +273,8 @@ model Vehicle {
   updatedAt DateTime @updatedAt
 
   rentals Rental[]
+
+  bookings Booking[]
 
   galleries VehicleGallery[]
   terms     VehicleTerm[]
@@ -427,4 +451,156 @@ model AuditLog {
   @@index([module])
   @@index([action])
   @@map("audit_logs")
+}
+
+model TourDestination {
+  id String @id @default(uuid())
+
+  title String
+
+  image String
+
+  highlights String[] @default([])
+
+  sortOrder Int @default(0)
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  deletedBy String?
+
+  @@index([isActive, sortOrder])
+  @@map("tour_destinations")
+}
+
+model SiteSetting {
+  id String @id @default("default")
+
+  companyName String @default("Swaga Rent")
+
+  email String @default("")
+
+  phone String @default("")
+
+  whatsapp String @default("")
+
+  address String @default("")
+
+  city String @default("")
+
+  province String @default("")
+
+  operatingHours String @default("08:00 - 22:00 WIB")
+
+  siteUrl String @default("https://swagarent.id")
+
+  seoTitle String @default("Swaga Rent - Rental Mobil Jabodetabek")
+
+  seoTitleTemplate String @default("%s | Swaga Rent")
+
+  seoDescription String @default("Swaga Rent adalah platform rental mobil terpercaya di Jabodetabek dengan layanan sewa kendaraan harian, mingguan, hingga bulanan. Proses cepat, armada lengkap, harga transparan, dan dukungan customer service profesional.") @db.Text
+
+  seoKeywords String[] @default([])
+
+  ogImage String @default("")
+
+  twitterHandle String @default("@swagarent")
+
+  googleSiteVerification String @default("")
+
+  googleAnalyticsId String @default("")
+
+  googleTagManagerId String @default("")
+
+  robotsIndex Boolean @default(true)
+
+  robotsFollow Boolean @default(true)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  deletedBy String?
+
+  @@map("site_settings")
+}
+
+model Booking {
+  id String @id @default(uuid())
+
+  bookingCode String @unique @default(cuid())
+
+  userId String
+
+  vehicleId String
+
+  startDate DateTime
+
+  endDate DateTime
+
+  totalDays Int
+
+  serviceType BookingServiceType @default(SELF_DRIVE)
+
+  pricePerDay Decimal @db.Decimal(15, 2)
+
+  driverFeePerDay Decimal @default(0) @db.Decimal(15, 2)
+
+  totalPrice Decimal @db.Decimal(15, 2)
+
+  status BookingStatus @default(PENDING)
+
+  customerName String
+
+  customerPhone String
+
+  pickupLocation String?
+
+  notes String? @db.Text
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  deletedBy String?
+
+  user User @relation(fields: [userId], references: [id])
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id])
+
+  payments Payment[]
+
+  @@index([userId])
+  @@index([vehicleId, status])
+  @@index([startDate, endDate])
+  @@map("bookings")
+}
+
+model Payment {
+  id String @id @default(uuid())
+
+  bookingId String
+
+  amount Decimal @db.Decimal(15, 2)
+
+  method String
+
+  referenceNo String?
+
+  proofUrl String?
+
+  status PaymentStatus @default(PENDING)
+
+  paidAt DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  deletedBy String?
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([status])
+  @@map("payments")
 }

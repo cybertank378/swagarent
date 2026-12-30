@@ -1,6 +1,7 @@
 //Files: src/app/(public)/layout.tsx
 import type { ReactNode } from "react";
 
+import { getSiteSetting } from "@/modules/settings/presentation/server/getSiteSetting";
 import Layout from "@/shared/ui/layout/front/Layout";
 
 /* =========================================================
@@ -15,6 +16,7 @@ interface Props {
  PUBLIC LAYOUT
 ========================================================= */
 
-export default function PublicLayout({ children }: Props) {
-    return <Layout>{children}</Layout>;
+export default async function PublicLayout({ children }: Props) {
+    const siteSetting = await getSiteSetting();
+    return <Layout siteSetting={siteSetting}>{children}</Layout>;
 }

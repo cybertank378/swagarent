@@ -1,0 +1,111 @@
+# Files: docker-compose-swaga.yml
+# Deploy bersama Dokploy + Traefik + shared saas-db-network (PostgreSQL & Redis)
+# Pastikan seluruh nilai rahasia (DATABASE_URL, JWT_*, REDIS_URL, R2_*, SEED_ADMIN_*)
+# diisi melalui file .env atau Environment Variables di Dokploy (jangan commit secret ke Git).
+
+services:
+  swagarent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${APP_URL:-https://www.swagarent.id}
+    container_name: swagarent-app
+    hostname: swagarent
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - PORT=7000
+      - HOSTNAME=0.0.0.0
+      - APP_URL=${APP_URL:-https://www.swagarent.id}
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_URL=${REDIS_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_ACCESS_SECRET=${JWT_ACCESS_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - STORAGE_DRIVER=${STORAGE_DRIVER:-r2}
+      - R2_ENDPOINT=${R2_ENDPOINT:-}
+      - R2_ACCESS_KEY_ID=${R2_ACCESS_KEY_ID:-}
+      - R2_SECRET_ACCESS_KEY=${R2_SECRET_ACCESS_KEY:-}
+      - R2_BUCKET_NAME=${R2_BUCKET_NAME:-swagarent-media}
+      - R2_PUBLIC_URL=${R2_PUBLIC_URL:-}
+      - SEED_ADMIN_EMAIL=${SEED_ADMIN_EMAIL:-}
+      - SEED_ADMIN_PASSWORD=${SEED_ADMIN_PASSWORD:-}
+    volumes:
+      - swagarent_uploads:/app/storage/uploads
+      - swagarent_private_storage:/app/storage/private
+      - ./backups:/app/backups
+    networks:
+      - dokploy-network
+      - saas-db-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=dokploy-network"
+
+      # 1. Router utama untuk www.swagarent.id (priority tertinggi)
+      - "traefik.http.routers.swagarent-www.rule=Host(`www.swagarent.id`)"
+      - "traefik.http.routers.swagarent-www.priority=100"
+      - "traefik.http.routers.swagarent-www.entrypoints=web"
+      - "traefik.http.routers.swagarent-www.middlewares=swaga-hide-next-headers"
+      - "traefik.http.routers.swagarent-www.service=swagarent"
+      - "traefik.http.services.swagarent.loadbalancer.server.port=7000"
+
+      # 2. Redirect permanen (301) swagarent.id -> https://www.swagarent.id
+      - "traefik.http.routers.swagarent-apex.rule=Host(`swagarent.id`)"
+      - "traefik.http.routers.swagarent-apex.priority=100"
+      - "traefik.http.routers.swagarent-apex.entrypoints=web"
+      - "traefik.http.routers.swagarent-apex.middlewares=swagarent-to-www,swaga-hide-next-headers"
+      - "traefik.http.routers.swagarent-apex.service=swagarent"
+      - "traefik.http.middlewares.swagarent-to-www.redirectregex.regex=^https?://swagarent\\.id/(.*)"
+      - "traefik.http.middlewares.swagarent-to-www.redirectregex.replacement=https://www.swagarent.id/$${1}"
+      - "traefik.http.middlewares.swagarent-to-www.redirectregex.permanent=true"
+
+      # 3. Hapus header teknologi Next.js & Server pada level Traefik
+      - "traefik.http.middlewares.swaga-hide-next-headers.headers.customresponseheaders.X-Nextjs-Cache="
+      - "traefik.http.middlewares.swaga-hide-next-headers.headers.customresponseheaders.X-Nextjs-Prerender="
+      - "traefik.http.middlewares.swaga-hide-next-headers.headers.customresponseheaders.X-Nextjs-Stale-Time="
+      - "traefik.http.middlewares.swaga-hide-next-headers.headers.customresponseheaders.X-Nextjs-Postponed="
+      - "traefik.http.middlewares.swaga-hide-next-headers.headers.customresponseheaders.X-Powered-By="
+      - "traefik.http.middlewares.swaga-hide-next-headers.headers.customresponseheaders.Server="
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: swagarent-tailscale
+    hostname: swagarent-tailscale
+    restart: unless-stopped
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:-}
+      - TS_HOSTNAME=${TS_HOSTNAME:-swagarent}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+      - TS_EXTRA_ARGS=--ssh
+    volumes:
+      - swagarent_tailscale_state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+      - sys_module
+    networks:
+      - dokploy-network
+
+volumes:
+  swagarent_uploads:
+  swagarent_private_storage:
+  swagarent_tailscale_state:
+
+networks:
+  dokploy-network:
+    name: dokploy-network
+    external: true
+  saas-db-network:
+    name: saas-db-network
+    external: true

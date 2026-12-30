@@ -9,7 +9,7 @@ import { FaClock, FaMapMarkerAlt } from "react-icons/fa";
 import { ga } from "@/libs/analytics/ga";
 import { gtm } from "@/libs/analytics/gtm";
 import { sendWhatsAppMessage } from "@/libs/utils/sendWhatsAppMessage";
-import Button from "@/shared/component/Button";
+import Button from "@/shared-ui/components/Button";
 
 export default function BookingSection() {
     const [activeTab, setActiveTab] = useState("Supir Pribadi");

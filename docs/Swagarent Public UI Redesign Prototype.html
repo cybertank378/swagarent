@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swagarent — Editorial Car Rental UI Prototype (RWD)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0F172A',
+                        alabaster: '#F8FAFC',
+                        amberaccent: '#D97706',
+                        amberhover: '#B45309',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Carousel transitions */
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 10;
+        }
+        /* Hide scrollbar on horizontal filter strips */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-alabaster text-obsidian min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- STICKY RESPONSIVE HEADER (DESKTOP & MOBILE)-->
+    <!-- ========================================== -->
+    <header class="bg-obsidian/95 backdrop-blur-md text-white border-b border-slate-800 sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Wordmark -->
+            <button onclick="switchRoute('landing')" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+                <div class="w-9 h-9 rounded-lg bg-amberaccent flex items-center justify-center text-obsidian font-display font-extrabold text-sm tracking-tighter group-hover:bg-amber-400 transition-colors">
+                    SG
+                </div>
+                <div class="text-left leading-tight">
+                    <span class="font-display font-bold text-sm sm:text-base tracking-tight block">SWAGARENT</span>
+                    <span class="text-[10px] text-slate-400 font-medium tracking-wider uppercase block">Car Rental</span>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation (>= 768px) -->
+            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-2">
+                <button data-route="landing" onclick="switchRoute('landing')" class="route-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all bg-white/10 text-white">
+                    Beranda
+                </button>
+                <button data-route="vehicle" onclick="switchRoute('vehicle')" class="route-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                    Armada
+                </button>
+                <button data-route="destination" onclick="switchRoute('destination')" class="route-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white hover:bg-white/5">
+                    Destinasi
+                </button>
+            </nav>
+
+            <!-- Desktop Right Action + Mobile Hamburger -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button data-route="auth" onclick="switchRoute('auth')" class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-xs lg:text-sm transition-colors shadow-sm min-h-[40px]">
+                    Masuk / Daftar
+                </button>
+
+                <!-- Mobile Menu Toggle (< 768px) -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-700 bg-slate-800/80 text-white hover:bg-slate-700 transition-colors">
+                    <svg id="icon-hamburger" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Sheet (< 768px) -->
+        <div id="mobile-drawer" class="hidden md:hidden border-t border-slate-800 bg-obsidian px-4 py-4 space-y-2 shadow-xl">
+            <button data-route-mobile="landing" onclick="switchRoute('landing')" class="mobile-route-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-white/10 text-white min-h-[44px]">
+                Beranda (/)
+            </button>
+            <button data-route-mobile="vehicle" onclick="switchRoute('vehicle')" class="mobile-route-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white min-h-[44px]">
+                Armada (/vehicle)
+            </button>
+            <button data-route-mobile="destination" onclick="switchRoute('destination')" class="mobile-route-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white min-h-[44px]">
+                Destinasi (/destination)
+            </button>
+            <div class="pt-2 border-t border-slate-800">
+                <button data-route-mobile="auth" onclick="switchRoute('auth')" class="w-full py-3 rounded-xl bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-sm transition-colors min-h-[44px]">
+                    Masuk / Daftar (/login)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT AREA                          -->
+    <!-- ========================================== -->
+    <main class="flex-1 w-full overflow-x-hidden">
+
+        <!-- ======================================================= -->
+        <!-- 1. LANDING PAGE (src/app/(public)/page.tsx)             -->
+        <!-- ======================================================= -->
+        <section id="route-landing" class="tab-panel active">
+
+            <!-- FULL-WIDTH HERO CAROUSEL (CLS-0 Fixed Aspect/Height) -->
+            <div id="hero-carousel" class="relative w-full h-[500px] sm:h-[520px] lg:h-[560px] bg-obsidian overflow-hidden select-none">
+                <!-- Slide 1: Armada Keluarga Premium / MPV -->
+                <div class="carousel-slide active" data-index="0">
+                    <img src="https://placehold.co/1600x900/0F172A/1E293B?text=Innova+Zenix+Hybrid+MPV" alt="Armada Keluarga Premium" class="w-full h-full object-cover opacity-50" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+                    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                        <div class="max-w-2xl space-y-4 sm:space-y-5">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberaccent/15 border border-amberaccent/40 text-amberaccent text-xs font-bold uppercase tracking-wider">
+                                Mulai Rp 550rb / hari
+                            </span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-white">
+                                Armada Keluarga Premium untuk Setiap Rute.
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+                                Kabin lapang, suspensi nyaman, dan inspeksi berkala resmi. Tersedia lepas kunci maupun dengan supir profesional.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="filterAndGo('MPV')" class="px-6 py-3 rounded-xl bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-sm transition-colors min-h-[44px] inline-flex items-center gap-2">
+                                    Lihat Armada MPV
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <button onclick="openDetail('zenix')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-colors min-h-[44px]">
+                                    Detail Zenix Hybrid
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Sewa Harian & Bisnis / Executive -->
+                <div class="carousel-slide" data-index="1">
+                    <img src="https://placehold.co/1600x900/1E293B/334155?text=Toyota+Fortuner+VRZ+Executive" alt="Sewa Harian dan Bisnis" class="w-full h-full object-cover opacity-50" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+                    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                        <div class="max-w-2xl space-y-4 sm:space-y-5">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberaccent/15 border border-amberaccent/40 text-amberaccent text-xs font-bold uppercase tracking-wider">
+                                Mulai Rp 700rb / hari
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-white">
+                                Mobilitas Bisnis &amp; Antar-Jemput Bandara CGK.
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+                                Tepat waktu 24 jam dengan layanan profesional. Invoice resmi siap untuk kebutuhan operasional perusahaan Anda.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="filterAndGo('SUV')" class="px-6 py-3 rounded-xl bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-sm transition-colors min-h-[44px] inline-flex items-center gap-2">
+                                    Jelajahi Unit Executive
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <button onclick="openDetail('fortuner')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-colors min-h-[44px]">
+                                    Detail Fortuner VRZ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Paket Wisata & City Tour -->
+                <div class="carousel-slide" data-index="2">
+                    <img src="https://placehold.co/1600x900/0F172A/334155?text=Paket+Wisata+%26+City+Tour" alt="Paket Wisata dan City Tour" class="w-full h-full object-cover opacity-50" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+                    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+                        <div class="max-w-2xl space-y-4 sm:space-y-5">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberaccent/15 border border-amberaccent/40 text-amberaccent text-xs font-bold uppercase tracking-wider">
+                                Mulai Rp 350rb / hari
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-white">
+                                Paket Wisata &amp; City Tour Tanpa Ribet.
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+                                Nikmati akhir pekan ke Bandung, Anyer, atau Puncak dengan harga transparan dan rekomendasi rute terbaik dari tim kami.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="switchRoute('destination')" class="px-6 py-3 rounded-xl bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-sm transition-colors min-h-[44px] inline-flex items-center gap-2">
+                                    Lihat Destinasi Wisata
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <button onclick="switchRoute('vehicle')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-colors min-h-[44px]">
+                                    Semua Armada
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls: Prev / Next Buttons -->
+                <button onclick="prevSlide()" aria-label="Slide sebelumnya" class="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-obsidian/60 hover:bg-amberaccent border border-white/20 text-white items-center justify-center transition-colors backdrop-blur-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button onclick="nextSlide()" aria-label="Slide berikutnya" class="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-obsidian/60 hover:bg-amberaccent border border-white/20 text-white items-center justify-center transition-colors backdrop-blur-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+
+                <!-- Carousel Indicators (Dots) -->
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+                    <button onclick="goToSlide(0)" aria-label="Ke slide 1" class="carousel-dot h-2 w-8 rounded-full bg-amberaccent transition-all"></button>
+                    <button onclick="goToSlide(1)" aria-label="Ke slide 2" class="carousel-dot h-2 w-2.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                    <button onclick="goToSlide(2)" aria-label="Ke slide 3" class="carousel-dot h-2 w-2.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+                </div>
+            </div>
+
+            <!-- Overlapping Quick Availability Search Widget -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-30">
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-md">
+                    <div class="flex flex-wrap items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                        <button id="svc-self" onclick="setHeroService('lepas-kunci')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-white transition-all min-h-[40px]">
+                            Lepas Kunci
+                        </button>
+                        <button id="svc-driver" onclick="setHeroService('dengan-supir')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all min-h-[40px]">
+                            Dengan Supir
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Lokasi Jemput</label>
+                            <div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 bg-alabaster focus-within:border-obsidian transition-colors min-h-[44px]">
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <select class="bg-transparent text-sm font-medium text-obsidian w-full focus:outline-none py-2">
+                                    <option>Tangerang Kota</option>
+                                    <option>Bandara Soetta (CGK)</option>
+                                    <option>Jakarta Selatan</option>
+                                    <option>BSD / Serpong</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Mulai</label>
+                            <div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 bg-alabaster focus-within:border-obsidian transition-colors min-h-[44px]">
+                                <input type="date" value="2027-01-05" class="bg-transparent text-sm font-medium text-obsidian w-full focus:outline-none py-2" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Tanggal Selesai</label>
+                            <div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 bg-alabaster focus-within:border-obsidian transition-colors min-h-[44px]">
+                                <input type="date" value="2027-01-07" class="bg-transparent text-sm font-medium text-obsidian w-full focus:outline-none py-2" />
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="switchRoute('vehicle')" class="w-full min-h-[44px] bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                Cari Armada
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Strip -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white border border-slate-200 rounded-2xl p-6">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-center shrink-0 text-obsidian">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-obsidian">Asuransi All-Risk</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Perlindungan menyeluruh di setiap kilometer perjalanan Anda.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-center shrink-0 text-obsidian">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-obsidian">Dukungan Darurat 24/7</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Tim operasional siap membantu penggantian unit &amp; koordinasi kapan saja.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-center shrink-0 text-obsidian">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-obsidian">Unit Terawat &amp; Bersih</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Sanitasi kabin penuh dan inspeksi mesin sebelum serah terima.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Fleet Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amberaccent">Koleksi Unggulan</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian mt-1">Armada siap jalan hari ini</h2>
+                    </div>
+                    <button onclick="switchRoute('vehicle')" class="text-sm font-semibold text-obsidian hover:text-amberaccent inline-flex items-center gap-1.5 transition-colors">
+                        Lihat semua armada
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="landing-featured-grid">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 2. KATALOG ARMADA (src/app/(public)/vehicle/page.tsx)   -->
+        <!-- ======================================================= -->
+        <section id="route-vehicle" class="tab-panel">
+            <!-- Sticky Filter Bar -->
+            <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+                        <button onclick="filterCatalog('ALL')" data-cat="ALL" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-obsidian text-white transition-all whitespace-nowrap min-h-[38px]">Semua Unit (6)</button>
+                        <button onclick="filterCatalog('MPV')" data-cat="MPV" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-alabaster text-slate-600 border border-slate-200 hover:border-obsidian transition-all whitespace-nowrap min-h-[38px]">MPV Keluarga</button>
+                        <button onclick="filterCatalog('SUV')" data-cat="SUV" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-alabaster text-slate-600 border border-slate-200 hover:border-obsidian transition-all whitespace-nowrap min-h-[38px]">SUV Tangguh</button>
+                        <button onclick="filterCatalog('CITY')" data-cat="CITY" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-alabaster text-slate-600 border border-slate-200 hover:border-obsidian transition-all whitespace-nowrap min-h-[38px]">City Car</button>
+                    </div>
+                    <div class="w-full sm:w-60 shrink-0">
+                        <input id="catalog-search" oninput="renderCatalog()" type="text" placeholder="Cari model mobil..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 bg-alabaster text-xs font-medium focus:outline-none focus:border-obsidian min-h-[40px]" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="mb-6">
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian">Katalog Armada Swagarent</h1>
+                    <p class="text-sm text-slate-500 mt-1">Harga transparan per 24 jam. Pilih unit untuk melihat detail galeri, syarat, dan reservasi instan.</p>
+                </div>
+
+                <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 3. DETAIL KENDARAAN (/vehicle/[slug])                   -->
+        <!-- ======================================================= -->
+        <section id="route-detail" class="tab-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+                <!-- Breadcrumb -->
+                <button onclick="switchRoute('vehicle')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-obsidian mb-6 transition-colors min-h-[40px]">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Kembali ke Katalog Armada
+                </button>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: Editorial Gallery, Specs, Clean Tabs -->
+                    <div class="lg:col-span-8 space-y-6 sm:space-y-8">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="detail-category" class="px-2.5 py-0.5 rounded-md bg-obsidian text-white text-[11px] font-bold uppercase tracking-wider">MPV</span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">Tersedia Hari Ini</span>
+                            </div>
+                            <h1 id="detail-name" class="font-display font-extrabold text-2xl sm:text-4xl text-obsidian tracking-tight">Toyota Innova Zenix Hybrid</h1>
+                        </div>
+
+                        <!-- Bento Gallery -->
+                        <div class="grid grid-cols-12 gap-3">
+                            <div class="col-span-12 sm:col-span-8 rounded-2xl overflow-hidden bg-slate-200 aspect-[16/10] border border-slate-200">
+                                <img id="detail-main-img" src="https://placehold.co/960x600/0F172A/F8FAFC?text=Innova+Zenix+Exterior" alt="Exterior" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="col-span-12 sm:col-span-4 grid grid-cols-2 sm:grid-cols-1 gap-3">
+                                <div class="rounded-2xl overflow-hidden bg-slate-200 aspect-[16/10] sm:aspect-auto sm:h-full border border-slate-200">
+                                    <img src="https://placehold.co/480x300/1E293B/F8FAFC?text=Interior+Kabin" alt="Interior" class="w-full h-full object-cover" />
+                                </div>
+                                <div class="rounded-2xl overflow-hidden bg-slate-200 aspect-[16/10] sm:aspect-auto sm:h-full border border-slate-200">
+                                    <img src="https://placehold.co/480x300/334155/F8FAFC?text=Bagasi+Luas" alt="Bagasi" class="w-full h-full object-cover" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Spec Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Kapasitas</span>
+                                <p id="detail-seats" class="font-display font-bold text-base text-obsidian mt-1">7 Kursi</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Transmisi</span>
+                                <p id="detail-trans" class="font-display font-bold text-base text-obsidian mt-1">Otomatis CVT</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Bahan Bakar</span>
+                                <p id="detail-fuel" class="font-display font-bold text-base text-obsidian mt-1">Hybrid</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                                <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Tahun Unit</span>
+                                <p class="font-display font-bold text-base text-obsidian mt-1">2024</p>
+                            </div>
+                        </div>
+
+                        <!-- Clean Info Tabs: FAQ / Syarat / Excluded -->
+                        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                            <div class="flex overflow-x-auto no-scrollbar border-b border-slate-200 bg-alabaster/60 px-2 pt-2 gap-1">
+                                <button onclick="switchDetailTab('faq')" data-dtab="faq" class="dtab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-obsidian text-obsidian bg-white whitespace-nowrap min-h-[42px]">FAQ</button>
+                                <button onclick="switchDetailTab('terms')" data-dtab="terms" class="dtab-btn px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-obsidian whitespace-nowrap min-h-[42px]">Syarat &amp; Ketentuan</button>
+                                <button onclick="switchDetailTab('excluded')" data-dtab="excluded" class="dtab-btn px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-obsidian whitespace-nowrap min-h-[42px]">Tidak Termasuk</button>
+                            </div>
+                            <div class="p-5 sm:p-6 text-sm text-slate-600 leading-relaxed">
+                                <div id="dtab-faq" class="space-y-4">
+                                    <div>
+                                        <h4 class="font-display font-bold text-obsidian">Apakah bisa antar-jemput di Bandara Soekarno-Hatta?</h4>
+                                        <p class="mt-1">Ya, layanan serah terima tersedia 24 jam di Terminal 1, 2, dan 3 Bandara CGK dengan penjadwalan sebelumnya.</p>
+                                    </div>
+                                    <div class="pt-4 border-t border-slate-100">
+                                        <h4 class="font-display font-bold text-obsidian">Bagaimana sistem perhitungan durasi sewa?</h4>
+                                        <p class="mt-1">1 hari dihitung 24 jam sejak waktu serah terima unit. Keterlambatan dihitung pro-rata per jam.</p>
+                                    </div>
+                                </div>
+                                <div id="dtab-terms" class="hidden space-y-2">
+                                    <p>• Penyewa lepas kunci wajib melampirkan e-KTP dan SIM A aktif (diunggah terenkripsi ke *private storage* R2).</p>
+                                    <p>• Dilarang keras membawa barang terlarang atau memindahtangankan unit ke pihak ketiga tanpa izin tertulis.</p>
+                                    <p>• Kerusakan akibat kelalaian penggunaan tunduk pada klaim risiko sendiri (OR) asuransi.</p>
+                                </div>
+                                <div id="dtab-excluded" class="hidden space-y-2">
+                                    <p>• Bahan bakar (BBM) dikembalikan sesuai level saat serah terima.</p>
+                                    <p>• Biaya tol, parkir, tiket wisata, dan denda tilang elektronik (ETLE).</p>
+                                    <p>• Akomodasi supir apabila menginap di luar kota.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Sticky Checkout Panel -->
+                    <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                            <div class="pb-4 border-b border-slate-100 flex items-baseline justify-between">
+                                <div>
+                                    <span class="text-xs font-medium text-slate-500">Harga Sewa</span>
+                                    <div id="detail-price" class="font-display font-extrabold text-2xl text-obsidian mt-0.5">Rp 850.000</div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">/ 24 jam</span>
+                            </div>
+
+                            <form onsubmit="handleBookingSim(event)" class="space-y-4">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Mulai</label>
+                                        <input type="date" id="bk-start" value="2027-01-05" onchange="recalcPrice()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-alabaster text-xs font-medium focus:outline-none focus:border-obsidian min-h-[44px]" required />
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Selesai</label>
+                                        <input type="date" id="bk-end" value="2027-01-07" onchange="recalcPrice()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-alabaster text-xs font-medium focus:outline-none focus:border-obsidian min-h-[44px]" required />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Tipe Layanan</label>
+                                    <select id="bk-service" onchange="recalcPrice()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-alabaster text-xs font-semibold text-obsidian focus:outline-none focus:border-obsidian min-h-[44px]">
+                                        <option value="0">Lepas Kunci (Self-Drive)</option>
+                                        <option value="200000">Dengan Supir (+Rp 200rb / hari)</option>
+                                    </select>
+                                </div>
+
+                                <div class="bg-alabaster rounded-xl p-4 border border-slate-200 space-y-2 text-xs">
+                                    <div class="flex justify-between text-slate-600">
+                                        <span id="bk-days-label">Durasi (2 hari)</span>
+                                        <span id="bk-subtotal" class="font-semibold text-obsidian">Rp 1.700.000</span>
+                                    </div>
+                                    <div class="flex justify-between text-slate-600 pt-2 border-t border-slate-200">
+                                        <span class="font-medium">Estimasi Server Total</span>
+                                        <span id="bk-total" class="font-display font-extrabold text-sm text-obsidian">Rp 1.700.000</span>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full py-3 rounded-xl bg-amberaccent hover:bg-amberhover text-white font-display font-bold text-sm transition-colors shadow-sm min-h-[44px]">
+                                    Simpan Booking &amp; Konfirmasi WA
+                                </button>
+                            </form>
+
+                            <div id="bk-result" class="hidden rounded-xl bg-obsidian text-white p-4 text-xs space-y-2 border border-slate-800">
+                                <div class="flex items-center gap-2 text-amberaccent font-bold">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Booking Tersimpan (POST /api/booking)
+                                </div>
+                                <p class="text-slate-300 leading-relaxed">Kode Booking: <strong id="bk-code" class="text-white font-mono">SWG-2027-0192</strong>. Mengarahkan pesan konfirmasi ke WhatsApp admin...</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 4. DESTINASI WISATA (/destination)                      -->
+        <!-- ======================================================= -->
+        <section id="route-destination" class="tab-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+                <div class="max-w-2xl mb-8 sm:mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amberaccent">Editorial Panduan Rute</span>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-obsidian mt-1 tracking-tight">Inspirasi destinasi wisata terbaik</h1>
+                    <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">Rekomendasi rute darat pilihan lengkap dengan estimasi waktu tempuh dan armada paling ideal dari Tangerang &amp; Jakarta.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <article class="lg:col-span-7 group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+                        <div class="aspect-video overflow-hidden bg-obsidian">
+                            <img src="https://placehold.co/960x540/0F172A/F8FAFC?text=Dataran+Tinggi+Bandung+%26+Lembang" alt="Bandung" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-3 text-xs font-semibold text-slate-500 mb-2">
+                                    <span class="text-amberaccent">Jawa Barat</span>
+                                    <span>•</span>
+                                    <span>± 3 Jam Perjalanan</span>
+                                </div>
+                                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-obsidian group-hover:text-amberaccent transition-colors">Akhir Pekan di Lembang &amp; Ciwidey</h2>
+                                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Rute pegunungan sejuk dengan akses tol penuh. Sangat nyaman dilalui menggunakan Innova Zenix atau SUV 7-penumpang untuk keluarga besar.</p>
+                            </div>
+                            <button onclick="switchRoute('vehicle')" class="text-xs font-bold text-obsidian inline-flex items-center gap-1.5 hover:text-amberaccent transition-colors min-h-[36px]">
+                                Pilih armada untuk rute ini
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden group flex-1 flex flex-col">
+                            <div class="aspect-video overflow-hidden bg-slate-800">
+                                <img src="https://placehold.co/640x360/1E293B/F8FAFC?text=Pesisir+Pantai+Anyer" alt="Pantai Anyer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amberaccent">Banten • ± 2,5 Jam</span>
+                                <h3 class="font-display font-bold text-lg text-obsidian mt-1">Pesisir Pantai Anyer &amp; Carita</h3>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Cocok untuk roadtrip singkat bebas macet dari Tangerang menggunakan City Car atau MPV kompak.</p>
+                            </div>
+                        </article>
+                        <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden group flex-1 flex flex-col">
+                            <div class="aspect-video overflow-hidden bg-slate-800">
+                                <img src="https://placehold.co/640x360/334155/F8FAFC?text=Kawasan+Puncak+Bogor" alt="Puncak Bogor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amberaccent">Jawa Barat • ± 2 Jam</span>
+                                <h3 class="font-display font-bold text-lg text-obsidian mt-1">Kebun Teh Puncak &amp; Cisarua</h3>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Nikmati udara segar pegunungan tanpa lelah menyetir dengan paket supir berpengalaman.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 5. AUTH SPLIT-SCREEN (/login & /register)               -->
+        <!-- ======================================================= -->
+        <section id="route-auth" class="tab-panel">
+            <div class="min-h-[calc(100vh-4rem)] grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left: Dark Brand Panel -->
+                <div class="lg:col-span-6 bg-obsidian text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amberaccent flex items-center justify-center text-obsidian font-display font-extrabold text-sm">SG</div>
+                        <span class="font-display font-bold text-lg tracking-tight">SWAGARENT</span>
+                    </div>
+
+                    <div class="my-10 lg:my-12 space-y-4 max-w-md">
+                        <span class="text-xs font-bold uppercase tracking-widest text-amberaccent">Portal Pelanggan &amp; Admin</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+                            Satu akun untuk kelola seluruh perjalanan Anda.
+                        </h2>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Unggah dokumen verifikasi (KTP/SIM) secara aman, pantau status reservasi real-time, dan unduh invoice perjalanan langsung dari dashboard.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400 border-t border-slate-800 pt-6">
+                        <span>✓ Enkripsi Sesi HttpOnly</span>
+                        <span>✓ Penyimpanan Privat R2</span>
+                    </div>
+                </div>
+
+                <!-- Right: Spacious Auth Form -->
+                <div class="lg:col-span-6 bg-alabaster flex items-center justify-center p-5 sm:p-12">
+                    <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <div class="flex p-1 bg-alabaster rounded-xl border border-slate-200 mb-7">
+                            <button id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2.5 text-xs font-bold rounded-lg bg-white text-obsidian shadow-sm transition-all min-h-[42px]">Masuk</button>
+                            <button id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-obsidian transition-all min-h-[42px]">Daftar Akun</button>
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); document.getElementById('auth-feedback').classList.remove('hidden');" class="space-y-4">
+                            <div id="auth-name-wrap" class="hidden">
+                                <label class="block text-xs font-semibold text-obsidian mb-1.5">Nama Lengkap</label>
+                                <input type="text" placeholder="Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-alabaster text-sm focus:outline-none focus:border-obsidian min-h-[44px]" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-obsidian mb-1.5">Alamat Email</label>
+                                <input type="email" placeholder="nama@email.com" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-alabaster text-sm focus:outline-none focus:border-obsidian min-h-[44px]" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-obsidian mb-1.5">Kata Sandi</label>
+                                <input type="password" placeholder="••••••••" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-alabaster text-sm focus:outline-none focus:border-obsidian min-h-[44px]" />
+                            </div>
+
+                            <button id="auth-submit-btn" type="submit" class="w-full py-3 mt-2 rounded-xl bg-obsidian hover:bg-slate-800 text-white font-display font-bold text-sm transition-colors min-h-[44px]">
+                                Masuk ke Dashboard
+                            </button>
+                        </form>
+
+                        <div id="auth-feedback" class="hidden mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+                            Simulasi berhasil! Pada aplikasi asli, request diteruskan ke <code>/api/auth/*</code> dengan cookie <code>HttpOnly</code>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-slate-400 border-t border-slate-800 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-white">SWAGARENT</span>
+                <span>•</span>
+                <span>Rental Mobil Modern &amp; Transparan</span>
+            </div>
+            <div>Palet: Obsidian Slate (#0F172A) · Alabaster (#F8FAFC) · Electric Amber (#D97706)</div>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================
+           MOCK VEHICLE DATA
+           ========================================================= */
+        const VEHICLES = [
+            { id: 'zenix', name: 'Toyota Innova Zenix Hybrid', cat: 'MPV', seats: '7 Kursi', trans: 'Otomatis CVT', fuel: 'Hybrid', price: 850000, img: 'https://placehold.co/640x400/0F172A/F8FAFC?text=Innova+Zenix+Hybrid' },
+            { id: 'fortuner', name: 'Toyota Fortuner VRZ', cat: 'SUV', seats: '7 Kursi', trans: 'Otomatis', fuel: 'Diesel', price: 1350000, img: 'https://placehold.co/640x400/1E293B/F8FAFC?text=Fortuner+VRZ' },
+            { id: 'xpander', name: 'Mitsubishi Xpander Ultimate', cat: 'MPV', seats: '7 Kursi', trans: 'Otomatis CVT', fuel: 'Bensin', price: 550000, img: 'https://placehold.co/640x400/334155/F8FAFC?text=Xpander+Ultimate' },
+            { id: 'brio', name: 'Honda Brio RS', cat: 'CITY', seats: '5 Kursi', trans: 'Otomatis', fuel: 'Bensin', price: 350000, img: 'https://placehold.co/640x400/0F172A/F8FAFC?text=Honda+Brio+RS' },
+            { id: 'pajero', name: 'Mitsubishi Pajero Sport', cat: 'SUV', seats: '7 Kursi', trans: 'Otomatis', fuel: 'Diesel', price: 1400000, img: 'https://placehold.co/640x400/1E293B/F8FAFC?text=Pajero+Sport' },
+            { id: 'hrv', name: 'Honda HR-V SE', cat: 'SUV', seats: '5 Kursi', trans: 'Otomatis CVT', fuel: 'Bensin', price: 700000, img: 'https://placehold.co/640x400/334155/F8FAFC?text=Honda+HR-V+SE' }
+        ];
+
+        let currentCat = 'ALL';
+        let activeVehicle = VEHICLES[0];
+        let slideIndex = 0;
+        let slideTimer = null;
+
+        const formatIDR = (num) => 'Rp ' + num.toLocaleString('id-ID');
+
+        /* =========================================================
+           HERO CAROUSEL (AUTO-SLIDE, PAUSE ON HOVER, TOUCH SWIPE)
+           ========================================================= */
+        function goToSlide(idx) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            if (!slides.length) return;
+            slideIndex = (idx + slides.length) % slides.length;
+
+            slides.forEach((s, i) => s.classList.toggle('active', i === slideIndex));
+            dots.forEach((d, i) => {
+                if (i === slideIndex) {
+                    d.className = 'carousel-dot h-2 w-8 rounded-full bg-amberaccent transition-all';
+                } else {
+                    d.className = 'carousel-dot h-2 w-2.5 rounded-full bg-white/40 hover:bg-white transition-all';
+                }
+            });
+        }
+
+        function nextSlide() { goToSlide(slideIndex + 1); }
+        function prevSlide() { goToSlide(slideIndex - 1); }
+
+        function startCarousel() {
+            stopCarousel();
+            slideTimer = setInterval(nextSlide, 5500);
+        }
+
+        function stopCarousel() {
+            if (slideTimer) clearInterval(slideTimer);
+        }
+
+        function initCarouselInteractions() {
+            const el = document.getElementById('hero-carousel');
+            if (!el) return;
+            el.addEventListener('mouseenter', stopCarousel);
+            el.addEventListener('mouseleave', startCarousel);
+
+            let touchStartX = 0;
+            el.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopCarousel();
+            }, { passive: true });
+            el.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 40) {
+                    if (diff < 0) nextSlide();
+                    else prevSlide();
+                }
+                startCarousel();
+            }, { passive: true });
+
+            startCarousel();
+        }
+
+        /* =========================================================
+           NAVIGATION & MOBILE DRAWER
+           ========================================================= */
+        function toggleMobileMenu(forceState) {
+            const drawer = document.getElementById('mobile-drawer');
+            const btn = document.getElementById('mobile-menu-btn');
+            const iconOpen = document.getElementById('icon-hamburger');
+            const iconClose = document.getElementById('icon-close');
+            const isOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+
+            drawer.classList.toggle('hidden', !isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+            iconOpen.classList.toggle('hidden', isOpen);
+            iconClose.classList.toggle('hidden', !isOpen);
+        }
+
+        function switchRoute(route) {
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById('route-' + route);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.route-btn').forEach(btn => {
+                const active = btn.dataset.route === route;
+                btn.className = active
+                    ? 'route-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all bg-white/10 text-white'
+                    : 'route-btn px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white hover:bg-white/5';
+            });
+
+            document.querySelectorAll('.mobile-route-btn').forEach(btn => {
+                const active = btn.dataset.routeMobile === route;
+                btn.className = active
+                    ? 'mobile-route-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold bg-white/10 text-white min-h-[44px]'
+                    : 'mobile-route-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white min-h-[44px]';
+            });
+
+            toggleMobileMenu(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterAndGo(cat) {
+            filterCatalog(cat);
+            switchRoute('vehicle');
+        }
+
+        function setHeroService(mode) {
+            const selfBtn = document.getElementById('svc-self');
+            const drvBtn = document.getElementById('svc-driver');
+            if (mode === 'lepas-kunci') {
+                selfBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-white transition-all min-h-[40px]';
+                drvBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all min-h-[40px]';
+            } else {
+                drvBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-obsidian text-white transition-all min-h-[40px]';
+                selfBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all min-h-[40px]';
+            }
+        }
+
+        /* =========================================================
+           VEHICLE CARDS & CATALOG
+           ========================================================= */
+        function createCardHTML(v) {
+            return `
+                <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col group hover:border-obsidian transition-colors">
+                    <div class="aspect-[16/10] bg-obsidian overflow-hidden relative">
+                        <img src="${v.img}" alt="${v.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider">${v.cat}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-obsidian group-hover:text-amberaccent transition-colors">${v.name}</h3>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-2 font-medium">
+                                <span>${v.seats}</span>
+                                <span>•</span>
+                                <span>${v.trans}</span>
+                                <span>•</span>
+                                <span>${v.fuel}</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-display font-extrabold text-lg text-obsidian">${formatIDR(v.price)}</span>
+                                <span class="text-[11px] text-slate-500"> / hari</span>
+                            </div>
+                            <button onclick="openDetail('${v.id}')" class="px-4 py-2 rounded-xl bg-obsidian hover:bg-amberaccent text-white text-xs font-bold transition-colors min-h-[40px]">
+                                Detail
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderLandingFeatured() {
+            const container = document.getElementById('landing-featured-grid');
+            if (container) container.innerHTML = VEHICLES.slice(0, 3).map(createCardHTML).join('');
+        }
+
+        function filterCatalog(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.className = btn.dataset.cat === cat
+                    ? 'cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-obsidian text-white transition-all whitespace-nowrap min-h-[38px]'
+                    : 'cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold bg-alabaster text-slate-600 border border-slate-200 hover:border-obsidian transition-all whitespace-nowrap min-h-[38px]';
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const q = (document.getElementById('catalog-search')?.value || '').toLowerCase();
+            const list = VEHICLES.filter(v => (currentCat === 'ALL' || v.cat === currentCat) && v.name.toLowerCase().includes(q));
+            const grid = document.getElementById('catalog-grid');
+            if (!grid) return;
+            grid.innerHTML = list.length
+                ? list.map(createCardHTML).join('')
+                : `<div class="col-span-full text-center py-12 text-sm text-slate-500">Tidak ada armada yang cocok dengan pencarian Anda.</div>`;
+        }
+
+        /* =========================================================
+           DETAIL & CHECKOUT SIMULATOR
+           ========================================================= */
+        function openDetail(id) {
+            activeVehicle = VEHICLES.find(v => v.id === id) || VEHICLES[0];
+            document.getElementById('detail-category').textContent = activeVehicle.cat;
+            document.getElementById('detail-name').textContent = activeVehicle.name;
+            document.getElementById('detail-main-img').src = activeVehicle.img;
+            document.getElementById('detail-seats').textContent = activeVehicle.seats;
+            document.getElementById('detail-trans').textContent = activeVehicle.trans;
+            document.getElementById('detail-fuel').textContent = activeVehicle.fuel;
+            document.getElementById('detail-price').textContent = formatIDR(activeVehicle.price);
+            document.getElementById('bk-result').classList.add('hidden');
+            recalcPrice();
+            switchRoute('detail');
+        }
+
+        function switchDetailTab(tab) {
+            ['faq', 'terms', 'excluded'].forEach(t => {
+                document.getElementById('dtab-' + t).classList.toggle('hidden', t !== tab);
+                const btn = document.querySelector(`[data-dtab="${t}"]`);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'dtab-btn px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-obsidian text-obsidian bg-white whitespace-nowrap min-h-[42px]'
+                        : 'dtab-btn px-4 py-2.5 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-obsidian whitespace-nowrap min-h-[42px]';
+                }
+            });
+        }
+
+        function recalcPrice() {
+            const start = new Date(document.getElementById('bk-start').value);
+            const end = new Date(document.getElementById('bk-end').value);
+            const diffDays = Math.max(1, Math.round((end - start) / (1000 * 60 * 60 * 24)));
+            const driverFee = parseInt(document.getElementById('bk-service').value || '0', 10);
+            const total = (activeVehicle.price + driverFee) * diffDays;
+
+            document.getElementById('bk-days-label').textContent = `Durasi (${diffDays} hari)`;
+            document.getElementById('bk-subtotal').textContent = formatIDR(total);
+            document.getElementById('bk-total').textContent = formatIDR(total);
+        }
+
+        function handleBookingSim(e) {
+            e.preventDefault();
+            const code = 'SWG-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('bk-code').textContent = code;
+            document.getElementById('bk-result').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           AUTH MODE SWITCHER
+           ========================================================= */
+        function switchAuthMode(mode) {
+            const isReg = mode === 'register';
+            document.getElementById('auth-name-wrap').classList.toggle('hidden', !isReg);
+            document.getElementById('auth-submit-btn').textContent = isReg ? 'Buat Akun Baru' : 'Masuk ke Dashboard';
+            document.getElementById('auth-feedback').classList.add('hidden');
+
+            document.getElementById('auth-tab-login').className = !isReg
+                ? 'flex-1 py-2.5 text-xs font-bold rounded-lg bg-white text-obsidian shadow-sm transition-all min-h-[42px]'
+                : 'flex-1 py-2.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-obsidian transition-all min-h-[42px]';
+            document.getElementById('auth-tab-register').className = isReg
+                ? 'flex-1 py-2.5 text-xs font-bold rounded-lg bg-white text-obsidian shadow-sm transition-all min-h-[42px]'
+                : 'flex-1 py-2.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-obsidian transition-all min-h-[42px]';
+        }
+
+        window.onload = function () {
+            renderLandingFeatured();
+            renderCatalog();
+            recalcPrice();
+            initCarouselInteractions();
+        };
+    </script>
+</body>
+</html>

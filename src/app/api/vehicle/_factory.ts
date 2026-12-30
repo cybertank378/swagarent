@@ -4,7 +4,7 @@
 import { VehicleService } from "@/modules/vehicle/application/services/VehicleService";
 import { VehicleController } from "@/modules/vehicle/infrastructure/http/VehicleController";
 import { VehicleRepository } from "@/modules/vehicle/infrastructure/repo/VehicleRepository";
-import { LocalStorageService } from "@/shared/storage";
+import { createStorageService } from "@/shared/storage";
 
 /**
  * =========================================================
@@ -21,7 +21,7 @@ export function buildVehicleController(): VehicleController {
 
     const repository = new VehicleRepository();
 
-    const storage = new LocalStorageService();
+    const storage = createStorageService();
 
     /**
      * =====================================================

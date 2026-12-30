@@ -53,16 +53,31 @@ import {
 
 export class VehicleRepository implements VehicleRepositoryInterface {
     /* =====================================================
+     RESTORE
+    ===================================================== */
+
+    async restore(id: string): Promise<{ id: string; isActive: boolean; status: string }> {
+        return prisma.vehicle.update({
+            where: { id },
+            data: {
+                isActive: true,
+                status: "AVAILABLE",
+            },
+            select: {
+                id: true,
+                isActive: true,
+                status: true,
+            },
+        });
+    }
+
+    /* =====================================================
      VEHICLE
     ===================================================== */
 
     async findAll(): Promise<ReadonlyArray<VehicleEntity>> {
         const result: VehiclePayload[] = await prisma.vehicle.findMany({
             select: VehicleQueryBuilder.vehicleSelect(),
-
-            where: {
-                deletedAt: null,
-            },
 
             orderBy: {
                 createdAt: "desc",

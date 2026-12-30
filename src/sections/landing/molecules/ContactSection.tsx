@@ -1,86 +1,37 @@
-// File: src/sections/landing/molecules/ContactSection.tsx
-
-"use client";
+// Files: src/sections/landing/molecules/ContactSection.tsx
 
 import Link from "next/link";
-
-import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
-
-import { COMPANY } from "@/libs/company/company.config";
-
-import Heading from "@/sections/landing/atomic/Heading";
-
-import Button from "@/shared/component/Button";
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function ContactSection() {
     return (
-        <section className="bg-gray-50 py-10">
-            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 md:grid-cols-2">
-                {/* =====================================
-                    CONTACT INFO
-                ===================================== */}
-
-                <div className="space-y-6">
-                    <p className="text-sm font-medium uppercase tracking-wider text-blue-600">
-                        Hubungi Kami
-                    </p>
-
-                    <Heading level={2} className="text-left">
-                        Informasi Kontak
-                    </Heading>
-
-                    <p className="max-w-md text-gray-500">
-                        Jika Anda memerlukan konsultasi dengan kami, silakan kirim pesan atau
-                        hubungi kami. Kami akan merespons secepat mungkin.
-                    </p>
-
-                    <div className="space-y-4">
-                        {COMPANY.email && (
-                            <div className="flex items-center space-x-3 text-gray-600">
-                                <FaEnvelope className="text-blue-600" />
-
-                                <span>{COMPANY.email}</span>
-                            </div>
-                        )}
-
-                        <div className="flex items-center space-x-3 text-gray-600">
-                            <FaPhone className="text-blue-600" />
-
-                            <span>{COMPANY.phone}</span>
-                        </div>
-
-                        <div className="flex items-start space-x-3 text-gray-600">
-                            <FaMapMarkerAlt className="mt-1 text-blue-600" />
-
-                            <div className="leading-tight">
-                                {COMPANY.address}
-                                <br />
-                                {COMPANY.city}, {COMPANY.province} {COMPANY.postalCode}
-                            </div>
-                        </div>
+        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-obsidian px-6 py-10 text-white sm:px-10 sm:py-12">
+                <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+                    <div className="max-w-2xl">
+                        <h2 className="text-2xl font-bold sm:text-3xl">
+                            Siap Merencanakan Perjalanan Berikutnya?
+                        </h2>
+                        <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                            Pilih armada yang sesuai kebutuhan Anda atau hubungi tim kami untuk
+                            konsultasi rute, jadwal penjemputan, dan kebutuhan perjalanan rombongan.
+                        </p>
                     </div>
-
-                    <Link href="/contact">
-                        <Button variant="filled" color="primary" size="md" className="mt-6">
-                            Lihat Lokasi Kantor
-                        </Button>
-                    </Link>
-                </div>
-
-                {/* =====================================
-                    MAP
-                ===================================== */}
-
-                <div className="h-80 w-full overflow-hidden rounded-lg border border-gray-300 shadow-sm">
-                    <iframe
-                        title={`${COMPANY.name} Location`}
-                        className="h-full w-full"
-                        src={COMPANY.mapEmbedUrl}
-                        loading="lazy"
-                        allowFullScreen
-                        referrerPolicy="no-referrer-when-downgrade"
-                        style={{ border: 0 }}
-                    />
+                    <div className="flex flex-wrap items-center gap-3">
+                        <Link
+                            href="/vehicle"
+                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-amber-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-amber-700"
+                        >
+                            Pilih Armada Sekarang
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                        >
+                            <FaWhatsapp className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                            Hubungi Tim Kami
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>

@@ -1,4 +1,4 @@
-// Files: src/core/utils/http/HttpResultHandler.ts
+// Files: src/core/utils/HttpResultHandler.ts
 
 import { NextResponse } from "next/server";
 import type { Result } from "@/core/base/Result";

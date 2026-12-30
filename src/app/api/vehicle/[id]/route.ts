@@ -4,6 +4,8 @@ import { NextRequest } from "next/server";
 
 import { buildVehicleController } from "@/app/api/vehicle/_factory";
 import { RouteParamHelper } from "@/core/utils/RouteParamHelper";
+import { requireAdmin } from "@/modules/auth/infrastructure/http/authGuard";
+import { logSecurityEvent } from "@/security/auditLogger";
 
 const controller = buildVehicleController();
 
@@ -44,6 +46,9 @@ export async function PUT(
         }>;
     }
 ): Promise<Response> {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     const id = await RouteParamHelper.id(params);
 
     const body = await request.json();
@@ -65,7 +70,7 @@ export async function PUT(
 ========================================================= */
 
 export async function DELETE(
-    _request: NextRequest,
+    request: NextRequest,
 
     {
         params,
@@ -75,9 +80,12 @@ export async function DELETE(
         }>;
     }
 ): Promise<Response> {
+    const auth = await requireAdmin(request);
+    if (!auth.ok) return auth.response;
+
     const id = await RouteParamHelper.id(params);
 
-    const request = new NextRequest("http://localhost/api/vehicle", {
+    const nextRequest = new NextRequest("http://localhost/api/vehicle", {
         method: "DELETE",
 
         body: JSON.stringify({
@@ -85,5 +93,17 @@ export async function DELETE(
         }),
     });
 
-    return controller.deleteVehicle(request);
+    const response = await controller.deleteVehicle(nextRequest);
+
+    if (response.ok) {
+        await logSecurityEvent({
+            userId: auth.user.sub,
+            action: "DELETE_VEHICLE",
+            module: "vehicle",
+            entityId: id,
+            userAgent: request.headers.get("user-agent"),
+        });
+    }
+
+    return response;
 }

@@ -6,7 +6,7 @@ import { Result } from "@/core/base/Result";
 
 import { handleZodError } from "@/core/errors/handleZodError";
 
-import { HttpResultHandler } from "@/core/utils/http/HttpResultHandler";
+import { HttpResultHandler } from "@/core/utils/HttpResultHandler";
 
 import type { VehicleService } from "@/modules/vehicle/application/services/VehicleService";
 

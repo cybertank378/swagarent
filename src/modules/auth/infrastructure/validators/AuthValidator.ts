@@ -133,3 +133,31 @@ export const RevokeSessionSchema = z.object({
         error: "Format session id tidak valid",
     }),
 });
+
+/* =========================================================
+ CHANGE PASSWORD
+ ========================================================= */
+
+export const ChangePasswordSchema = z
+    .object({
+        currentPassword: z.string().min(1, {
+            error: "Password saat ini wajib diisi",
+        }),
+
+        newPassword: z
+            .string()
+            .min(6, {
+                error: "Password baru minimal 6 karakter",
+            })
+            .max(100, {
+                error: "Password baru maksimal 100 karakter",
+            }),
+
+        confirmNewPassword: z.string().min(1, {
+            error: "Konfirmasi password baru wajib diisi",
+        }),
+    })
+    .refine((data) => data.newPassword === data.confirmNewPassword, {
+        path: ["confirmNewPassword"],
+        error: "Konfirmasi password baru tidak cocok",
+    });

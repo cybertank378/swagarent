@@ -3,38 +3,21 @@
 import type { Metadata } from "next";
 
 import { generateSeo } from "@/libs/seo/seo.config";
-
+import { getSiteSetting } from "@/modules/settings/presentation/server/getSiteSetting";
 import LandingPage from "@/sections/landing/pages/LandingPage";
 
-/* =========================================================
- METADATA
-========================================================= */
+export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = generateSeo({
-    title: "Rental Mobil Jakarta & Jabodetabek",
+export async function generateMetadata(): Promise<Metadata> {
+    const setting = await getSiteSetting();
 
-    description:
-        "Swaga Rent menyediakan layanan rental mobil Jakarta, Bekasi, Depok, Tangerang, dan Bogor dengan armada lengkap, harga transparan, driver profesional, serta proses booking cepat.",
-
-    path: "/",
-
-    keywords: [
-        "Rental Mobil Jakarta",
-        "Sewa Mobil Jakarta",
-        "Rental Mobil Bekasi",
-        "Rental Mobil Depok",
-        "Rental Mobil Tangerang",
-        "Rental Mobil Bogor",
-        "Rental Mobil Jabodetabek",
-        "Sewa Mobil Harian",
-        "Sewa Mobil Bulanan",
-        "Rental Kendaraan Jakarta",
-    ],
-});
-
-/* =========================================================
- HOME PAGE
-========================================================= */
+    return generateSeo({
+        title: setting.seoTitle,
+        description: setting.seoDescription,
+        path: "/",
+        keywords: setting.seoKeywords,
+    });
+}
 
 export default function HomePage() {
     return <LandingPage />;
