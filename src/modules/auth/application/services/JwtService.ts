@@ -1,4 +1,5 @@
-//Files: src/modules/auth/application/services/JwtService.ts
+// Files: src/modules/auth/application/services/JwtService.ts
+
 import { jwtVerify, SignJWT } from "jose";
 
 import { getRequiredEnv } from "@/core/env";
@@ -9,18 +10,23 @@ import type {
 } from "@/modules/auth/domain/interfaces/JwtInterfaces";
 
 export class JwtService implements JwtInterface {
-    private readonly accessSecret: Uint8Array;
+    private accessSecretCache: Uint8Array | null = null;
+    private refreshSecretCache: Uint8Array | null = null;
 
-    private readonly refreshSecret: Uint8Array;
+    private getAccessSecret(): Uint8Array {
+        if (!this.accessSecretCache) {
+            this.accessSecretCache = new TextEncoder().encode(getRequiredEnv("JWT_ACCESS_SECRET"));
+        }
+        return this.accessSecretCache;
+    }
 
-    constructor() {
-        const accessSecret = getRequiredEnv("JWT_ACCESS_SECRET");
-
-        const refreshSecret = getRequiredEnv("JWT_REFRESH_SECRET");
-
-        this.accessSecret = new TextEncoder().encode(accessSecret);
-
-        this.refreshSecret = new TextEncoder().encode(refreshSecret);
+    private getRefreshSecret(): Uint8Array {
+        if (!this.refreshSecretCache) {
+            this.refreshSecretCache = new TextEncoder().encode(
+                getRequiredEnv("JWT_REFRESH_SECRET")
+            );
+        }
+        return this.refreshSecretCache;
     }
 
     async generateAccessToken(payload: JwtPayload): Promise<string> {
@@ -32,7 +38,7 @@ export class JwtService implements JwtInterface {
             })
             .setIssuedAt()
             .setExpirationTime("1d")
-            .sign(this.accessSecret);
+            .sign(this.getAccessSecret());
     }
 
     async generateRefreshToken(payload: JwtPayload): Promise<string> {
@@ -44,11 +50,11 @@ export class JwtService implements JwtInterface {
             })
             .setIssuedAt()
             .setExpirationTime("7d")
-            .sign(this.refreshSecret);
+            .sign(this.getRefreshSecret());
     }
 
     async verifyAccessToken<T = JwtPayload>(token: string): Promise<JwtVerifyResult<T>> {
-        const { payload } = await jwtVerify(token, this.accessSecret);
+        const { payload } = await jwtVerify(token, this.getAccessSecret());
 
         return {
             payload: payload as T,
@@ -56,7 +62,7 @@ export class JwtService implements JwtInterface {
     }
 
     async verifyRefreshToken<T = JwtPayload>(token: string): Promise<JwtVerifyResult<T>> {
-        const { payload } = await jwtVerify(token, this.refreshSecret);
+        const { payload } = await jwtVerify(token, this.getRefreshSecret());
 
         return {
             payload: payload as T,
