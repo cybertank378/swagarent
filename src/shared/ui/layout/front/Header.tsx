@@ -1,21 +1,22 @@
-//File: src/shared/ui/layout/front/Header.tsx
+// Files: src/shared/ui/layout/front/Header.tsx
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiUser } from "react-icons/fi";
 
 interface HeaderProps {
     scroll?: boolean;
     isMobileMenuOpen?: boolean;
-    handleMobileMenuAction: () => void;
+    handleMobileMenuAction?: () => void;
 }
 
 const NAV_ITEMS = [
     { href: "/", label: "Beranda" },
     { href: "/vehicle", label: "Armada" },
     { href: "/destination", label: "Destinasi" },
+    { href: "/contact", label: "Kontak" },
 ] as const;
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -23,13 +24,13 @@ function isActivePath(pathname: string, href: string): boolean {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function Header({ isMobileMenuOpen = false, handleMobileMenuAction }: HeaderProps) {
+export default function Header(_props: HeaderProps) {
     const pathname = usePathname();
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-obsidian/95 text-white backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-                {/* Brand Logo */}
+        <header className="sticky top-0 z-50 w-full border-b border-slate-800 bg-obsidian/95 pt-[env(safe-area-inset-top)] text-white backdrop-blur-md">
+            <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-16 lg:px-8">
+                {/* Brand Logo (tetap memakai logo asli) */}
                 <Link
                     href="/"
                     className="flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amberaccent"
@@ -40,7 +41,7 @@ export default function Header({ isMobileMenuOpen = false, handleMobileMenuActio
                         alt="Swaga Rent"
                         width={120}
                         height={40}
-                        className="h-9 w-auto object-contain"
+                        className="h-8 w-auto object-contain md:h-9"
                         priority
                     />
                 </Link>
@@ -69,7 +70,7 @@ export default function Header({ isMobileMenuOpen = false, handleMobileMenuActio
                     })}
                 </nav>
 
-                {/* Desktop Right Action + Mobile Hamburger */}
+                {/* Right Actions: Desktop CTA + Mobile Native App Account Pill */}
                 <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                     <Link
                         href="/login"
@@ -78,19 +79,14 @@ export default function Header({ isMobileMenuOpen = false, handleMobileMenuActio
                         Masuk / Daftar
                     </Link>
 
-                    <button
-                        type="button"
-                        onClick={handleMobileMenuAction}
-                        aria-label={isMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-                        aria-expanded={isMobileMenuOpen}
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-white transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amberaccent md:hidden"
+                    <Link
+                        href="/login"
+                        aria-label="Masuk ke Akun"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 text-xs font-semibold text-white transition-colors hover:bg-amberaccent active:scale-95 md:hidden"
                     >
-                        {isMobileMenuOpen ? (
-                            <FiX className="h-5 w-5" aria-hidden="true" />
-                        ) : (
-                            <FiMenu className="h-5 w-5" aria-hidden="true" />
-                        )}
-                    </button>
+                        <FiUser className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Masuk</span>
+                    </Link>
                 </div>
             </div>
         </header>

@@ -4,6 +4,7 @@
 import type React from "react";
 import { useEffect, useState } from "react";
 import type { SiteSettingDTO } from "@/modules/settings/domain/dto/SiteSettingDTO";
+import FloatingMobileNav from "@/shared/ui/layout/front/FloatingMobileNav";
 import Footer from "@/shared/ui/layout/front/Footer";
 import Header from "@/shared/ui/layout/front/Header";
 import BackToTop from "@/shared-ui/components/BackToTop";
@@ -45,7 +46,9 @@ export default function Layout({ children, siteSetting }: LayoutProps) {
             <main className="w-full flex-1 overflow-x-hidden">{children}</main>
 
             <Footer siteSetting={siteSetting} />
-            <div className="fixed right-4 bottom-4 z-40 flex items-center gap-3 sm:right-6 sm:bottom-6">
+            <div className="pb-20 md:hidden" aria-hidden="true" />
+            <FloatingMobileNav whatsappNumber={siteSetting?.whatsapp} />
+            <div className="fixed right-4 bottom-4 z-40 hidden items-center gap-3 sm:right-6 sm:bottom-6 md:flex">
                 <BackToTop target="#top" />
                 <WhatsAppFloatingButton phoneNumber={siteSetting?.whatsapp} />
             </div>

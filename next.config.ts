@@ -164,9 +164,17 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: "https",
-
                 hostname: "lh3.googleusercontent.com",
-
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "cdn.swagarent.id",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "**.r2.dev",
                 pathname: "/**",
             },
         ],
