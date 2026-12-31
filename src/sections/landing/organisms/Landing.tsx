@@ -3,6 +3,7 @@
 import { getDestinations } from "@/modules/destination/presentation/server/getDestinations";
 import { getHeroes } from "@/modules/hero/presentation/server/getHeroes";
 import { getSiteSetting } from "@/modules/settings/presentation/server/getSiteSetting";
+import ContactSection from "@/sections/landing/molecules/ContactSection";
 import DestinationSection from "@/sections/landing/molecules/DestinationSections";
 import HeroCarousel from "@/sections/landing/molecules/HeroCarousel";
 import QuickSearchWidget from "@/sections/landing/molecules/QuickSearchWidget";
@@ -27,6 +28,7 @@ export default async function Landing() {
                 whatsappNumber={siteSetting.whatsapp}
             />
             <DestinationSection packages={destinations} />
+            <ContactSection siteSetting={siteSetting} />
         </>
     );
 }
