@@ -14,6 +14,7 @@ const MOBILE_NAV_ITEMS = [
     { href: "/", label: "Beranda" },
     { href: "/vehicle", label: "Armada" },
     { href: "/destination", label: "Destinasi" },
+    { href: "/contact", label: "Kontak" },
 ] as const;
 
 function isActivePath(pathname: string, href: string): boolean {

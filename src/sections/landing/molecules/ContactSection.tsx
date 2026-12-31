@@ -1,37 +1,158 @@
 // Files: src/sections/landing/molecules/ContactSection.tsx
 
 import Link from "next/link";
-import { FaWhatsapp } from "react-icons/fa";
+import {
+    FiArrowRight,
+    FiClock,
+    FiInstagram,
+    FiMail,
+    FiMapPin,
+    FiMessageCircle,
+    FiPhone,
+} from "react-icons/fi";
 
-export default function ContactSection() {
+import { COMPANY } from "@/libs/company/company.config";
+import type { SiteSettingDTO } from "@/modules/settings/domain/dto/SiteSettingDTO";
+
+interface ContactSectionProps {
+    siteSetting: SiteSettingDTO;
+}
+
+export default function ContactSection({ siteSetting }: ContactSectionProps) {
+    const waDigits = siteSetting.whatsapp.replace(/\D/g, "");
+    const waHref = waDigits
+        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
+              `Halo Admin ${siteSetting.companyName}, saya ingin bertanya mengenai layanan sewa kendaraan.`
+          )}`
+        : "/contact";
+
     return (
-        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-obsidian px-6 py-10 text-white sm:px-10 sm:py-12">
-                <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-                    <div className="max-w-2xl">
-                        <h2 className="text-2xl font-bold sm:text-3xl">
-                            Siap Merencanakan Perjalanan Berikutnya?
-                        </h2>
-                        <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                            Pilih armada yang sesuai kebutuhan Anda atau hubungi tim kami untuk
-                            konsultasi rute, jadwal penjemputan, dan kebutuhan perjalanan rombongan.
+        <section
+            id="contact-section"
+            className="mx-auto max-w-7xl px-4 py-12 pb-16 sm:px-6 lg:px-8"
+        >
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                    <span className="text-xs font-bold tracking-wider text-amberaccent uppercase">
+                        Hubungi Kami
+                    </span>
+                    <h2 className="mt-1 font-display text-2xl font-extrabold text-obsidian sm:text-3xl">
+                        Siap Membantu Perjalanan Anda
+                    </h2>
+                </div>
+
+                <Link
+                    href="/contact"
+                    className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-obsidian transition-colors hover:text-amberaccent"
+                >
+                    Kirim pesan lewat formulir
+                    <FiArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                {/* LEFT: CONTACT CARD (Obsidian) */}
+                <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-obsidian p-6 text-white sm:p-8 lg:col-span-5">
+                    <div>
+                        <h3 className="font-display text-xl font-extrabold text-white">
+                            {siteSetting.companyName}
+                        </h3>
+                        <p className="mt-1 text-sm text-slate-400">
+                            Konsultasi jadwal armada, penjemputan bandara, atau paket wisata.
                         </p>
+
+                        <ul className="mt-6 space-y-4 text-sm text-slate-300">
+                            <li className="flex items-start gap-3">
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amberaccent/15 text-amberaccent">
+                                    <FiPhone className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <div>
+                                    <p className="text-xs font-semibold text-slate-400">
+                                        Telepon / WhatsApp
+                                    </p>
+                                    <p className="font-semibold text-white">
+                                        {siteSetting.whatsapp || siteSetting.phone}
+                                    </p>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amberaccent/15 text-amberaccent">
+                                    <FiMail className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <div className="min-w-0">
+                                    <p className="text-xs font-semibold text-slate-400">Email</p>
+                                    <p className="break-all font-semibold text-white">
+                                        {siteSetting.email}
+                                    </p>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amberaccent/15 text-amberaccent">
+                                    <FiClock className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <div>
+                                    <p className="text-xs font-semibold text-slate-400">
+                                        Jam Operasional
+                                    </p>
+                                    <p className="font-semibold text-amberaccent">
+                                        {siteSetting.operatingHours}
+                                    </p>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amberaccent/15 text-amberaccent">
+                                    <FiMapPin className="h-4 w-4" aria-hidden="true" />
+                                </span>
+                                <div>
+                                    <p className="text-xs font-semibold text-slate-400">
+                                        Alamat Kantor
+                                    </p>
+                                    <p className="leading-relaxed text-white">
+                                        {siteSetting.address}
+                                        {siteSetting.city || siteSetting.province
+                                            ? `, ${[siteSetting.city, siteSetting.province]
+                                                  .filter(Boolean)
+                                                  .join(", ")}`
+                                            : ""}
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
                     </div>
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Link
-                            href="/vehicle"
-                            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-amber-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-amber-700"
+
+                    <div className="mt-7 flex flex-wrap gap-3">
+                        <a
+                            href={waHref}
+                            target={waDigits ? "_blank" : undefined}
+                            rel={waDigits ? "noopener noreferrer" : undefined}
+                            className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-xl bg-amberaccent px-4 font-display text-sm font-bold text-white transition-colors hover:bg-amberhover"
                         >
-                            Pilih Armada Sekarang
-                        </Link>
-                        <Link
-                            href="/contact"
-                            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                            <FiMessageCircle className="h-4 w-4" aria-hidden="true" />
+                            Chat WhatsApp
+                        </a>
+                        <a
+                            href={COMPANY.socialMedia.instagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram Swaga Rent"
+                            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-4 text-sm font-semibold text-white transition-colors hover:border-amberaccent hover:text-amberaccent"
                         >
-                            <FaWhatsapp className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                            Hubungi Tim Kami
-                        </Link>
+                            <FiInstagram className="h-4 w-4" aria-hidden="true" />
+                            Instagram
+                        </a>
                     </div>
+                </div>
+
+                {/* RIGHT: MAP EMBED */}
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white lg:col-span-7">
+                    <iframe
+                        title={`Lokasi ${siteSetting.companyName}`}
+                        src={COMPANY.mapEmbedUrl}
+                        className="h-[340px] w-full border-0 lg:h-full lg:min-h-[380px]"
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                    />
                 </div>
             </div>
         </section>

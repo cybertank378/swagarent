@@ -1,6 +1,6 @@
 //Files : src/app/layout.tsx
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import type React from "react";
@@ -18,6 +18,7 @@ import { OfflineBanner } from "@/sections/error/organisms/OfflineBanner";
 import GoogleAnalyticsProvider from "@/shared-ui/components/GoogleAnalyticsProvider";
 import GoogleTagManagerProvider from "@/shared-ui/components/GoogleTagManagerProvider";
 import JsonLd from "@/shared-ui/components/JsonLd";
+import { PwaRegister } from "@/shared-ui/components/PwaRegister";
 
 /* =========================================================
  FONTS
@@ -40,6 +41,14 @@ const inter = Inter({
 /* =========================================================
  METADATA
 ========================================================= */
+
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    viewportFit: "cover",
+    themeColor: "#0F172A",
+};
 
 export async function generateMetadata(): Promise<Metadata> {
     const setting = await getSiteSetting();
@@ -176,6 +185,7 @@ export default async function RootLayout({ children }: Props) {
                     </div>
 
                     <OfflineBanner />
+                    <PwaRegister />
 
                     <Toaster
                         position="top-right"

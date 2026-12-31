@@ -1,0 +1,3713 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-31T16:38:48.616Z",
+  "counts": {
+    "roles": 2,
+    "permissions": 0,
+    "rolePermissions": 0,
+    "menus": 12,
+    "menuPermissions": 0,
+    "users": 2,
+    "sessions": 1,
+    "verificationRequests": 0,
+    "customerProfiles": 0,
+    "vehicles": 18,
+    "vehicleGalleries": 54,
+    "vehicleTerms": 198,
+    "vehicleExcluded": 72,
+    "vehicleFaqs": 36,
+    "rentals": 0,
+    "destinations": 0,
+    "heroes": 3,
+    "tourDestinations": 3,
+    "siteSettings": 1,
+    "bookings": 0,
+    "payments": 0,
+    "auditLogs": 1
+  },
+  "data": {
+    "roles": [
+      {
+        "id": "72673394-5a27-49eb-b3fd-ffb9e4bd6d77",
+        "code": "ADMIN",
+        "name": "Administrator",
+        "description": "Akses penuh manajemen armada, destinasi, booking, user, dan pengaturan.",
+        "createdAt": "2026-12-30T16:19:05.711Z",
+        "updatedAt": "2026-12-30T16:19:05.711Z"
+      },
+      {
+        "id": "e5ab88cc-bdb9-46e8-a33c-de63efacb022",
+        "code": "CUSTOMER",
+        "name": "Customer",
+        "description": "Akses pelanggan untuk booking, profil, dan dokumen verifikasi pribadi.",
+        "createdAt": "2026-12-30T16:19:05.746Z",
+        "updatedAt": "2026-12-30T16:19:05.746Z"
+      }
+    ],
+    "permissions": [],
+    "rolePermissions": [],
+    "menus": [
+      {
+        "id": "2ef5fecc-b631-4795-af5f-57ba69d20b96",
+        "code": "overview",
+        "label": "Ringkasan",
+        "path": "/dashboard",
+        "icon": "FiHome",
+        "parentId": null,
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T17:19:19.830Z",
+        "updatedAt": "2026-12-30T17:19:19.830Z"
+      },
+      {
+        "id": "b7855f5c-3b7f-496a-8fa5-1eb67295b8d5",
+        "code": "bookings",
+        "label": "Booking",
+        "path": "/dashboard/bookings",
+        "icon": "FiCalendar",
+        "parentId": null,
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T17:19:19.846Z",
+        "updatedAt": "2026-12-30T17:19:19.846Z"
+      },
+      {
+        "id": "c2652471-f56b-41eb-9185-7ba4d8df2148",
+        "code": "vehicles",
+        "label": "Armada Kendaraan",
+        "path": "/dashboard/vehicles",
+        "icon": "FiTruck",
+        "parentId": null,
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T17:19:19.852Z",
+        "updatedAt": "2026-12-30T17:19:19.852Z"
+      },
+      {
+        "id": "5477b38f-125e-4bff-bbb1-b6dd26fc066b",
+        "code": "heroes",
+        "label": "Hero Carousel",
+        "path": "/dashboard/heroes",
+        "icon": "FiImage",
+        "parentId": null,
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T17:19:19.856Z",
+        "updatedAt": "2026-12-30T17:19:19.856Z"
+      },
+      {
+        "id": "76f16513-0993-4878-9479-2097e0b5dc5d",
+        "code": "destinations",
+        "label": "Destinasi",
+        "path": "/dashboard/destinations",
+        "icon": "FiMapPin",
+        "parentId": null,
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T17:19:19.861Z",
+        "updatedAt": "2026-12-30T17:19:19.861Z"
+      },
+      {
+        "id": "e6c64525-7372-4e05-875c-6e961d32c531",
+        "code": "users",
+        "label": "Pengguna",
+        "path": "/dashboard/users",
+        "icon": "FiUsers",
+        "parentId": null,
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T17:19:19.865Z",
+        "updatedAt": "2026-12-30T17:19:19.865Z"
+      },
+      {
+        "id": "4dd0ca50-43e6-4b88-aa55-baf647b848c6",
+        "code": "roles",
+        "label": "Role & Permission",
+        "path": "/dashboard/roles",
+        "icon": "FiShield",
+        "parentId": null,
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T17:19:19.868Z",
+        "updatedAt": "2026-12-30T17:19:19.868Z"
+      },
+      {
+        "id": "1e4ffe1b-a826-4006-a114-c90b4ccbe02f",
+        "code": "menus",
+        "label": "Menu Navigasi",
+        "path": "/dashboard/menus",
+        "icon": "FiList",
+        "parentId": null,
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T17:19:19.871Z",
+        "updatedAt": "2026-12-30T17:19:19.871Z"
+      },
+      {
+        "id": "2dbc6a38-c17c-4b0d-b9cb-0ee3dd5fc3db",
+        "code": "audit-logs",
+        "label": "Log Audit",
+        "path": "/dashboard/audit-logs",
+        "icon": "FiActivity",
+        "parentId": null,
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T17:19:19.874Z",
+        "updatedAt": "2026-12-30T17:19:19.874Z"
+      },
+      {
+        "id": "cb42baf0-aa46-4279-a615-ea5bb3330f1e",
+        "code": "settings",
+        "label": "Pengaturan",
+        "path": "/dashboard/settings",
+        "icon": "FiSettings",
+        "parentId": null,
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T17:19:19.877Z",
+        "updatedAt": "2026-12-30T17:19:19.877Z"
+      },
+      {
+        "id": "e934aacb-0715-4f4d-99c1-2d3683f22b8c",
+        "code": "my-bookings",
+        "label": "Booking Saya",
+        "path": "/dashboard/bookings",
+        "icon": "FiCalendar",
+        "parentId": null,
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T17:19:19.881Z",
+        "updatedAt": "2026-12-30T17:19:19.881Z"
+      },
+      {
+        "id": "3d8ae981-2331-4b50-8c7f-a907baddce25",
+        "code": "profile",
+        "label": "Profil & Dokumen",
+        "path": "/dashboard/profile",
+        "icon": "FiUser",
+        "parentId": null,
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T17:19:19.884Z",
+        "updatedAt": "2026-12-30T17:19:19.884Z"
+      }
+    ],
+    "menuPermissions": [],
+    "users": [
+      {
+        "id": "bfc2e34d-5bd0-46a7-811c-696b50f50ee7",
+        "name": "Super Admin Swagarent",
+        "email": "admin@swagarent.com",
+        "password": "$2b$10$5GNEFH2Gm1/A555wMcB9EOZnBIzzjAemKjJHybqo3B7jN588d9F0i",
+        "image": null,
+        "roleId": "72673394-5a27-49eb-b3fd-ffb9e4bd6d77",
+        "emailVerified": "2026-12-30T16:19:05.915Z",
+        "resetToken": null,
+        "resetTokenExpires": null,
+        "verifyToken": null,
+        "verifyTokenExpires": null,
+        "failedAttempts": 0,
+        "lockUntil": null,
+        "isActive": true,
+        "createdAt": "2026-12-30T16:19:05.922Z",
+        "createdBy": null,
+        "updatedAt": "2026-12-30T16:19:05.922Z",
+        "updatedBy": null,
+        "deletedAt": null,
+        "deletedBy": null
+      },
+      {
+        "id": "704ee84b-def7-46f2-9d8d-58024bea0e82",
+        "name": "Super Admin Swagarent",
+        "email": "admin@swagarent.id",
+        "password": "$2b$10$GMciDmghgn5rvsrOXYQUa.tVCuptMt4tka/6cEygSlKGhANhwxY.S",
+        "image": null,
+        "roleId": "72673394-5a27-49eb-b3fd-ffb9e4bd6d77",
+        "emailVerified": "2026-12-30T16:22:37.388Z",
+        "resetToken": null,
+        "resetTokenExpires": null,
+        "verifyToken": null,
+        "verifyTokenExpires": null,
+        "failedAttempts": 0,
+        "lockUntil": null,
+        "isActive": true,
+        "createdAt": "2026-12-30T16:22:37.393Z",
+        "createdBy": null,
+        "updatedAt": "2026-12-30T16:23:34.996Z",
+        "updatedBy": null,
+        "deletedAt": null,
+        "deletedBy": null
+      }
+    ],
+    "sessions": [
+      {
+        "id": "cmyacgwa70000rovqv2cyfiul",
+        "userId": "704ee84b-def7-46f2-9d8d-58024bea0e82",
+        "expires": "2027-01-06T16:23:35.016Z",
+        "sessionToken": "bec94780-868d-49aa-bee2-46e2e9fcd9a7",
+        "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI3MDRlZTg0Yi1kZWY3LTQ2ZjItOWQ4ZC01ODAyNGJlYTBlODIiLCJlbWFpbCI6ImFkbWluQHN3YWdhcmVudC5pZCIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc5ODY0NzgxNSwiZXhwIjoxNzk4NzM0MjE1fQ.BgKJMaeGR3yRFUy4ZNelAeT8ch0y_DC7EUNrou_dm-A",
+        "createdAt": "2026-12-30T16:23:35.023Z",
+        "updatedAt": "2026-12-30T16:23:35.023Z"
+      }
+    ],
+    "verificationRequests": [],
+    "customerProfiles": [],
+    "vehicles": [
+      {
+        "id": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "slug": "avanza",
+        "name": "Avanza",
+        "subtitle": "Avanza pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "MANUAL",
+        "seats": 7,
+        "pricePerDay": "700000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/avanza.png",
+        "mileage": null,
+        "overview": "Avanza adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.141Z",
+        "updatedAt": "2026-12-31T16:31:49.478Z"
+      },
+      {
+        "id": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "slug": "calya",
+        "name": "Calya Facelift",
+        "subtitle": "Mobil 7-seater irit dan stylish, ideal untuk keluarga modern",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "MANUAL",
+        "seats": 7,
+        "pricePerDay": "600000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/calya.png",
+        "mileage": null,
+        "overview": "Toyota Calya Facelift merupakan mobil LCGC 7-seater yang dirancang untuk efisiensi dan kenyamanan. Ditenagai mesin 1.2L dengan tenaga 88 PS pada 6000 rpm, mobil ini cocok untuk penggunaan harian maupun perjalanan luar kota bersama keluarga. Calya juga memiliki kabin lega, fitur keamanan lengkap, dan konsumsi bahan bakar yang irit.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.184Z",
+        "updatedAt": "2026-12-31T16:31:49.520Z"
+      },
+      {
+        "id": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "slug": "xenia",
+        "name": "Xenia",
+        "subtitle": "Xenia pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "MANUAL",
+        "seats": 7,
+        "pricePerDay": "700000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/xenia.png",
+        "mileage": null,
+        "overview": "Xenia adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.222Z",
+        "updatedAt": "2026-12-31T16:31:49.523Z"
+      },
+      {
+        "id": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "slug": "ertiga",
+        "name": "Ertiga",
+        "subtitle": "Ertiga pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "MANUAL",
+        "seats": 7,
+        "pricePerDay": "700000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/ertiga.png",
+        "mileage": null,
+        "overview": "Ertiga adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.263Z",
+        "updatedAt": "2026-12-31T16:31:49.525Z"
+      },
+      {
+        "id": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "slug": "sigra",
+        "name": "Sigra",
+        "subtitle": "MPV murah, irit, dan nyaman untuk keluarga aktif",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "MANUAL",
+        "seats": 7,
+        "pricePerDay": "600000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/sigra.png",
+        "mileage": null,
+        "overview": "Daihatsu Sigra Facelift hadir sebagai solusi kendaraan keluarga yang ekonomis dan handal. Dilengkapi mesin 1.2L 3NR-VE bertenaga 88 PS, Sigra mampu menampung hingga 7 penumpang dengan kabin lega dan efisien dalam konsumsi BBM. Ideal untuk kebutuhan harian maupun perjalanan luar kota.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.306Z",
+        "updatedAt": "2026-12-31T16:31:49.527Z"
+      },
+      {
+        "id": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "slug": "xpander",
+        "name": "Xpander",
+        "subtitle": "Xpander pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "750000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/xpander.png",
+        "mileage": null,
+        "overview": "Xpander adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.352Z",
+        "updatedAt": "2026-12-31T16:31:49.529Z"
+      },
+      {
+        "id": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "slug": "xl7",
+        "name": "XL7",
+        "subtitle": "XL7 pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "750000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/xl7.png",
+        "mileage": null,
+        "overview": "XL7 adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.394Z",
+        "updatedAt": "2026-12-31T16:31:49.532Z"
+      },
+      {
+        "id": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "slug": "rush",
+        "name": "Rush",
+        "subtitle": "Rush pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "750000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/rush.png",
+        "mileage": null,
+        "overview": "Rush adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.433Z",
+        "updatedAt": "2026-12-31T16:31:49.534Z"
+      },
+      {
+        "id": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "slug": "terios",
+        "name": "Terios",
+        "subtitle": "Terios pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "750000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/terios.png",
+        "mileage": null,
+        "overview": "Terios adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.464Z",
+        "updatedAt": "2026-12-31T16:31:49.536Z"
+      },
+      {
+        "id": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "slug": "veloz",
+        "name": "Veloz",
+        "subtitle": "Veloz pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "750000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/veloz.png",
+        "mileage": null,
+        "overview": "Veloz adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.517Z",
+        "updatedAt": "2026-12-31T16:31:49.538Z"
+      },
+      {
+        "id": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "slug": "innova-reborn",
+        "name": "Innova Reborn",
+        "subtitle": "Innova Reborn pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "MANUAL",
+        "seats": 7,
+        "pricePerDay": "1000000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/innova-reborn.png",
+        "mileage": null,
+        "overview": "Nikmati kenyamanan dan gaya maksimal bersama Toyota Innova Reborn yang siap disewa.\nSangat cocok untuk perjalanan keluarga atau rombongan, kendaraan yang luas dan andal ini akan menjadikan setiap perjalanan terasa mulus dan menyenangkan. Dengan kualitas dan performa unggulan dari Toyota, Anda bisa mempercayakan perjalanan Anda pada Innova untuk pengalaman yang lebih berkelas.\n\nBersiaplah untuk petualangan seru bersama Toyota Innova, mobil jarak jauh terbaik untuk disewa.\nDengan jangkauan luar biasa dan kabin yang lega, Innova akan membawa Anda menjelajahi pengalaman tak terlupakan. Jangan tunggu lagi, pesan sekarang juga!",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.556Z",
+        "updatedAt": "2026-12-31T16:31:49.539Z"
+      },
+      {
+        "id": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "slug": "innova-zenix",
+        "name": "Innova Zenix",
+        "subtitle": "Innova Zenix pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "1250000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/innova-zenix.png",
+        "mileage": null,
+        "overview": "Innova Zenix adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.596Z",
+        "updatedAt": "2026-12-31T16:31:49.541Z"
+      },
+      {
+        "id": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "slug": "innova-venturer",
+        "name": "Innova Venturer",
+        "subtitle": "Innova Venturer pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "1400000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/innova-venturer.png",
+        "mileage": null,
+        "overview": "Innova Venturer adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.634Z",
+        "updatedAt": "2026-12-31T16:31:49.543Z"
+      },
+      {
+        "id": "2f721da3-323b-44bc-a418-e04815560446",
+        "slug": "innova-zenix-hybrid-q",
+        "name": "Innova Zenix Hybrid Q",
+        "subtitle": "Innova Zenix Hybrid Q pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "HYBRID",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "1750000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/innova-zenix-hybrid-q.png",
+        "mileage": null,
+        "overview": "Innova Zenix Hybrid Q adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.684Z",
+        "updatedAt": "2026-12-31T16:31:49.544Z"
+      },
+      {
+        "id": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "slug": "hiace",
+        "name": "Hiace",
+        "subtitle": "Hiace pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "DIESEL",
+        "transmission": "MANUAL",
+        "seats": 15,
+        "pricePerDay": "2150000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/hiace.png",
+        "mileage": null,
+        "overview": "Hiace adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.731Z",
+        "updatedAt": "2026-12-31T16:31:49.546Z"
+      },
+      {
+        "id": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "slug": "fortuner",
+        "name": "Fortuner",
+        "subtitle": "Fortuner pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "DIESEL",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "2450000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/fortuner.png",
+        "mileage": null,
+        "overview": "Fortuner adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.771Z",
+        "updatedAt": "2026-12-31T16:31:49.547Z"
+      },
+      {
+        "id": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "slug": "pajero",
+        "name": "Pajero",
+        "subtitle": "Pajero pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "DIESEL",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "2450000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/pajero.png",
+        "mileage": null,
+        "overview": "Pajero adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.805Z",
+        "updatedAt": "2026-12-31T16:31:49.549Z"
+      },
+      {
+        "id": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "slug": "alphard",
+        "name": "Alphard",
+        "subtitle": "Alphard pilihan tepat untuk kenyamanan dan fleksibilitas perjalanan",
+        "type": "CAR",
+        "location": "Jakarta, Indonesia",
+        "fuel": "BENSIN",
+        "transmission": "AUTOMATIC",
+        "seats": 7,
+        "pricePerDay": "3850000",
+        "imageBanner": "https://cdn.swagarent.id/assets/images/cars/alphard.png",
+        "mileage": null,
+        "overview": "Alphard adalah pilihan rental mobil yang ideal di Jakarta, menggabungkan efisiensi bahan bakar dan kenyamanan untuk penggunaan harian maupun perjalanan liburan.",
+        "status": "AVAILABLE",
+        "isFeatured": false,
+        "isActive": true,
+        "createdAt": "2026-05-07T21:19:14.835Z",
+        "updatedAt": "2026-12-31T16:31:49.551Z"
+      }
+    ],
+    "vehicleGalleries": [
+      {
+        "id": "a56248d6-be9e-44fe-91db-4c0fca229fbd",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/alphard1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.637Z"
+      },
+      {
+        "id": "53ea4dc9-722f-421d-81b1-618ee4875818",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/hiace1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.624Z"
+      },
+      {
+        "id": "a3e3d713-2173-4812-a131-c3c9e26714f7",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/terios1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.598Z"
+      },
+      {
+        "id": "ea37b3b2-33a3-440e-82e0-912c38c3a5ba",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-zenix-hybrid-q1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.619Z"
+      },
+      {
+        "id": "b2482151-e921-48af-b252-3be4167fa158",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/veloz1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.602Z"
+      },
+      {
+        "id": "6ac8bc42-a261-4d60-bb9e-054bd74736fa",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/ertiga1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.578Z"
+      },
+      {
+        "id": "e239cf9e-ad87-43c9-b19f-db7ec92c4151",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-venturer1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.614Z"
+      },
+      {
+        "id": "45e01b64-ad78-4871-95cf-c5d8cc06f3db",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/avanza1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.554Z"
+      },
+      {
+        "id": "aba12b29-86cc-4c52-9427-63bde5e99f13",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-zenix1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.610Z"
+      },
+      {
+        "id": "4dbdedde-4b66-4c11-9c10-4f0a54b7686f",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/sigra1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.582Z"
+      },
+      {
+        "id": "6bd6c8fc-2c7a-4112-9aee-78b34f5ee222",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/calya1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.569Z"
+      },
+      {
+        "id": "f0089286-c073-4430-9a96-1b421f62b21c",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/pajero1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.633Z"
+      },
+      {
+        "id": "0d665852-df24-4073-bb69-51f84280f5cb",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xpander1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.585Z"
+      },
+      {
+        "id": "242d8c2f-80bf-4793-8243-fb54c76e2a6e",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-reborn1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.606Z"
+      },
+      {
+        "id": "0ce0c67a-2011-42d7-bf06-7af6ade25381",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xl71.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.589Z"
+      },
+      {
+        "id": "9ee36fc4-e0fd-4234-98d3-47c91686154a",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xenia1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.573Z"
+      },
+      {
+        "id": "a43d8666-dfdc-4c0f-b61e-ab2052b7b4ce",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/fortuner1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.629Z"
+      },
+      {
+        "id": "b3230790-702f-4379-9de7-4ecb5957c72c",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/rush1.png",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.594Z"
+      },
+      {
+        "id": "dffbf78c-977f-4b34-bd6a-508fc2b40a9f",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/pajero2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.634Z"
+      },
+      {
+        "id": "2d139f09-cc3d-4ba7-b2ea-a94fa04e4343",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xenia2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.575Z"
+      },
+      {
+        "id": "3e4754aa-e741-4956-9226-8cce8bc3f239",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/sigra2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.583Z"
+      },
+      {
+        "id": "bde8293c-6a25-4ae2-a12e-6644770f5bd3",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xpander2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.587Z"
+      },
+      {
+        "id": "092ed344-e2cc-49f6-bd82-257d1cb7a369",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xl72.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.591Z"
+      },
+      {
+        "id": "00982503-942b-40c2-a742-b80f4eb70e84",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/rush2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.595Z"
+      },
+      {
+        "id": "0b472d1f-da35-47ae-898c-ced531934b40",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/terios2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.599Z"
+      },
+      {
+        "id": "9c4c3804-d5a6-4626-8586-b64b55f1d9c1",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/veloz2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.603Z"
+      },
+      {
+        "id": "1fa6a129-2581-4162-b01f-a9bfc4960680",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-reborn2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.607Z"
+      },
+      {
+        "id": "5d83355c-08cd-4d75-9bfb-8bf244eacb56",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-zenix2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.611Z"
+      },
+      {
+        "id": "aac23dec-c4a7-459e-86d0-edee3348bf04",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-zenix-hybrid-q2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.621Z"
+      },
+      {
+        "id": "2a512b64-d5ac-4aaa-8c95-e1aef98ea85c",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/hiace2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.625Z"
+      },
+      {
+        "id": "a001e13e-8787-47ab-94a9-551c756096fe",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/fortuner2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.630Z"
+      },
+      {
+        "id": "22e1c63c-7d4a-4504-80e4-5f49103cf89c",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/avanza2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.566Z"
+      },
+      {
+        "id": "8499828a-2a49-4ceb-9325-c074a2d53c55",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/calya2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.570Z"
+      },
+      {
+        "id": "695f274f-5df8-45cc-8687-6debbf24d2ed",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/ertiga2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.579Z"
+      },
+      {
+        "id": "addf1dc4-acaa-4822-b646-819c821dadd3",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-venturer2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.616Z"
+      },
+      {
+        "id": "1bb3c86f-f472-408a-93d5-ccf8a39338ae",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/alphard2.png",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.638Z"
+      },
+      {
+        "id": "03562588-ce13-4273-b8c2-6e7d60b1e534",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/calya3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.571Z"
+      },
+      {
+        "id": "fb725675-52fa-4f68-883c-a42a0a3467d3",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xl73.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.592Z"
+      },
+      {
+        "id": "6d3fb385-1261-4cb6-ad47-5ee1b02d730f",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/alphard3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.639Z"
+      },
+      {
+        "id": "a3a62ab2-ff24-49e9-bcec-2f87b5bbc9ce",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/fortuner3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.632Z"
+      },
+      {
+        "id": "b9970acd-9306-4571-8c90-34c7ec2f03f4",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/sigra3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.584Z"
+      },
+      {
+        "id": "5cddf8cc-c704-40c1-96fd-4a2252a78e66",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/hiace3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.627Z"
+      },
+      {
+        "id": "34408abb-7d4a-4abd-aeff-2133d3bf19a3",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/ertiga3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.581Z"
+      },
+      {
+        "id": "65b214e9-eadb-4700-ab1e-cf18f89f1146",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/pajero3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.636Z"
+      },
+      {
+        "id": "6c8494a6-3163-4402-9d5e-d5ab0d363f62",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/avanza3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.567Z"
+      },
+      {
+        "id": "b237ef0a-1e81-4a33-8c6e-9b5716d0d2da",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-reborn3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.609Z"
+      },
+      {
+        "id": "4dc55e62-0261-45be-944c-0a4c2c008025",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xpander3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.588Z"
+      },
+      {
+        "id": "b2ce713e-15fb-474b-9f65-01dc80f5362b",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-zenix3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.613Z"
+      },
+      {
+        "id": "01e5f83a-ff69-4a33-b833-6878034520d6",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/veloz3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.604Z"
+      },
+      {
+        "id": "98eb2d21-d52c-4f47-8ed0-8497c9a7f811",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-venturer3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.618Z"
+      },
+      {
+        "id": "a3a7b6c9-958c-4654-8bde-6136da5cdb24",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/terios3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.600Z"
+      },
+      {
+        "id": "00e87285-743e-4f89-b4de-910caf188e37",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/xenia3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.576Z"
+      },
+      {
+        "id": "9117d9e2-3a7e-421e-a7ca-e750a5702f7c",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/innova-zenix-hybrid-q3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.622Z"
+      },
+      {
+        "id": "994e27f7-efa0-4146-ba7a-87f546e7865a",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "imageUrl": "https://cdn.swagarent.id/assets/images/gallery/rush3.png",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-31T16:31:49.596Z"
+      }
+    ],
+    "vehicleTerms": [
+      {
+        "id": "40b6ba07-bd51-43fa-8916-34a7a59f4c73",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c3511d90-3405-4a72-a7ae-fc7f295fe0db",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1b68fcb8-ae28-4c58-aef5-3c2c901d73b9",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d29fa020-32e1-431d-938e-c848e89f729e",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "abb31baa-165d-469a-ab22-79c173a5a64b",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Pembatalan maksimal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "91edf92d-9bdc-4857-8ef2-da0693b283aa",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "cb47caf7-ef9c-4f83-af55-4b05aa0bbd4d",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6daa74ba-9375-435a-97d9-900c25d1b03c",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "60d3054a-fefe-40bf-8b68-c809e9939d78",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b35d0ce2-add4-432c-a53c-cac581ee07ac",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a70f4907-7fb0-4150-9956-c2c38af3b00b",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b585f071-c5b7-4b7e-ba4d-2f4777698eaf",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "55f549da-ec46-465b-86bd-892d427c83ed",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "05367617-28a9-4603-8682-c5137659ebdf",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f9379fa8-b3f3-4b9d-b82a-1695e83b7f6d",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ed4b9e24-5a1a-462d-a93b-0177b0daf02a",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Pembatalan maksimal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "dc62a65b-bcb1-4b45-bb60-1ce8da3a7c8e",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d6f8b1d9-937e-4cfa-9e5a-a0aaf6cb98f5",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Pembatalan maximal H-1 dari tanggal pemesanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "97edad0c-4ece-4531-8db1-c58a9446ecb4",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "af3e9e96-291a-4ede-a9e9-9240d59ab53e",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5636bec3-7a9e-4ebf-a9c1-801b0a30da13",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "2b07226e-87ee-492e-8ba5-b33b5071a5d1",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7fad8831-8d8e-4adc-8278-ddfa21e412ae",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "0f1aff92-3fc1-423c-a2f3-2b50e33b055b",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bb0428a8-4b26-46cc-96d7-75ba9f1ce320",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d23df143-2794-46cf-933f-f867a516f46d",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "2203733c-a1e3-44c9-b057-5a086aee634b",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6f848c32-6db8-4a3a-b295-d668aad37a10",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a2d86e04-edac-45f9-9750-5fd3c590b9ee",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "71c1211e-3ee2-4bb5-b931-d17694b295cf",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d5078802-eebc-4f65-95b3-8b6c596298bd",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f7cc2201-16d2-4ed8-9d43-301b9b11046b",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9be8cff4-9cef-43e3-ac48-ab1ebc8d570c",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f5e0dc37-88f8-47d0-b3f1-25a772e251b1",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "20858c91-28d5-4849-baf9-0b4e06d6892b",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9e3ad4c6-14d9-4758-8ae0-50a16c5732ba",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Perlindungan tabrakan (CDW) & asuransi kendaraan dasar",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d93d37a9-0a37-4bd8-8004-f7661feb8569",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "65a4aba5-e058-490e-b307-8681ab34c09b",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "930ab1f5-2f5a-44c3-9032-4bb575977a06",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a1930c1c-78de-43e6-9f7c-9edda1fd6581",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5de4ef30-291c-4655-ab85-f3adab923292",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "620c489e-e6c4-44b4-8a4c-d65b3e0cfa1e",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4882c9e8-0770-4766-ab19-5840a6b9b0df",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "239545c4-c62e-430e-9631-9ee36775d5ec",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "35a03add-94f2-4c96-8461-4d01a7cac13a",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "75a700b8-f313-4907-be99-d50b98f26a20",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c4e7f982-27cd-4f9a-94b0-5f2ca6ac8289",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "79ed2c8c-3d16-4b1b-928f-58e33b9aa075",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bc311d4e-bb8a-41b2-b0b9-1c094ec6c926",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a50b7e43-973e-4b67-81ab-a69dafaf7095",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fcd93db9-89ef-4dfa-9a38-46b34023db5c",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c0664969-b03c-4faa-8875-08e9b5d9dfc5",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "20091f7b-6c9e-481b-972a-a406885cf300",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "505aa48a-64ab-4a18-8f8d-89892a322424",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Bantuan darurat 24/7",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7e9ee027-17c3-4663-b285-dffe631c6801",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "0d1d6146-59fe-4426-964e-cf2db8d20178",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "73a20622-6227-4b20-9859-a8b753a8db7e",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "dde15938-ff91-45b9-8f7a-8c4cbbe89d26",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a7127f0f-0b1f-4dbb-9420-49c58c70edd5",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6a2813e9-d528-4c9b-a06a-877a21da6f0e",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "30c90709-79d0-4674-9b33-5b7640c4dc43",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ca69f87f-e51b-4d32-8018-dddf4f37e201",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "2dcdfc8f-6957-43d6-a380-f3863014a7b7",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fa02ff12-5708-4b43-b705-696bad110e5e",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "3b8cee67-c04c-4ecd-9c4c-84835183cc09",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "8ed06f7f-d4a4-4198-bbae-e65037cf43e8",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Harga tersebut untuk penggunaan maksimal 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ee0c3218-3bd0-42da-872d-b9f182e43f3e",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e794c698-bc08-481f-bf84-ae0f2fd5e7b8",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "42367380-ca11-4110-ab1a-507fa9860285",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Harga tersebut untuk penggunaan maksimal 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c02af661-b9c9-4a34-a4b4-f01b71a4a940",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ac4f42f0-babe-42af-bdbd-98d279fff735",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "2852b5fe-5b6c-491a-a10b-f8b640d8fc3e",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Harga Tersebut max pemakaian 12 jam",
+        "sortOrder": 5,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fa6d38b5-8640-4674-884f-0ec20e324690",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f6ac698c-add1-4de6-9155-ead652644b49",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f9339f5f-340e-4e08-b743-b4a163b8d8de",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "538eedca-2934-409d-9448-aa78af53ebe5",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5cbe8df5-ad67-48c9-a30a-c771273a885f",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "2ee193f2-d57c-4605-a07f-daf2dc2fe222",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "78b8d7b1-6f3a-43ed-8b58-1747df09b04d",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "015e7905-2ecc-46bc-98e8-aceb2dc2fc4d",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "27e63770-c439-4c89-9ba9-c27906bbc508",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b6161c4d-785b-43c1-851d-a98b8999e537",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7e387724-01cd-4936-b71a-0a1dad100f0d",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "79aa50f1-2941-415f-99af-eb8fedaf7ebb",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "573a2eab-0f50-43f4-9596-ced2e0a6ef57",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "98327b44-a8c5-4aec-b435-3672ba16c72e",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Dilarang mengubah fungsi kendaraan menjadi mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ed25050c-4fe2-448d-aee0-14a5d3003975",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "23e03d7b-ff5a-4e3e-9820-20fc7c02fa78",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Dilarang mengubah fungsi kendaraan menjadi mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "68e1cd84-b411-4577-ab5c-6092d68660f8",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9169ba1a-f835-485d-86f7-c38faed8ab6c",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Dilarang mengubah fungsi kendaraan untuk di jadikan mobil angkut barang",
+        "sortOrder": 6,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e0456ff2-229c-4670-8a5b-64266c4cb179",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5a4658e7-a419-47e2-bc1c-b12268cf1cc9",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b7b4719c-a892-4995-930d-30246a12bccc",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c5046d10-4bb3-430b-b904-a4fdc7f3f759",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a9eebb68-6fb7-48d0-833d-054d0a1e911f",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e8fb0e3a-81c0-432d-91ee-9e9d55a902ce",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4bf23c3f-bfe2-452f-9915-d063364ffff1",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d0e0ee2a-9755-4d62-bfeb-24d6991cfc5f",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "30752786-fd5b-4063-bf0e-bab242d4ff2a",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ce70db5c-0ae9-424f-b76f-620106144c3a",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "3be17629-86fb-48ae-bb71-cfe9df302be9",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "804b5a04-3948-437c-80eb-db936f652792",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1eaa1289-9e59-49a2-b1f8-0606fa448bfd",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5de388f9-d332-4daf-9241-38b5fa382b84",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f5146e75-d351-4cf5-b44b-e89c3f308f14",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "cf8f52da-dcad-4637-855a-ed3dd0fb1a2a",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "89f172ea-971a-4ab9-836d-b9301ec70786",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "89f20775-5766-4218-b2e9-a83b89097c79",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Dilarang membawa hewan peliharaan",
+        "sortOrder": 7,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "0ab825e3-5587-40f6-9d7c-f7cb4f741073",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "735f56de-9ef6-483e-9fb4-59beb7f007aa",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1066b260-f1c5-44d1-b230-3e6e97d7927a",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e61b16d0-7c4c-4cd3-99df-6913bb03424a",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f88a7ee4-b4a2-4a8d-95ef-c70198e6bfd2",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Menjaga kebersihan kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f9966aec-57da-4766-9d22-4e6abd5c6b48",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5ed4deb1-396d-455a-862f-6921566bc05b",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "89b0d081-f533-47ff-97da-2ef68162c8c5",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e288d8fd-bdfb-42af-82db-884ac901a2fb",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "70dac0f4-fd2d-45ec-b772-5431b3f9b4b1",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "57d349fc-4a3d-44ce-89b0-3d710482dc78",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Menjaga kebersihan kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "30b06518-b39a-4d70-8e1f-d1e255c1ab6b",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b738e721-1e41-43c5-a7c9-a348a518ec70",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "95b377cd-e7a7-4f84-9835-59b8bbc98ed1",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "321bde54-7a98-4e6e-8748-8d2bbd59cfd9",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ce94aafc-c27a-4260-af1d-19e8cb02ebee",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d016aa54-335e-4dc1-a81e-59704a3bb087",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "816e6637-e8b1-47e4-b9b1-32c4e63fb943",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Menjaga Kebersihan Kendaraan",
+        "sortOrder": 8,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "407b6e49-333b-4506-8a6d-135c47e3cf30",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "25719b79-c6ca-4bf5-9f4d-891e9031aae1",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "2c7315e0-dea9-466f-babc-9fa71963382f",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6797ab95-2d5b-46fb-80a5-275f70adc4a6",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "aa1794fc-b523-417e-8512-1c274a2aee65",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "17370136-508c-411e-9e49-68f14550bcdd",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9052f130-3cce-4b5a-b418-a91dd846854d",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f117fab8-786f-4866-8409-846fd4a64986",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c65dad85-621c-48ee-81c7-3b9b73a9e248",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5b23a633-3cc3-4cc0-bfad-4a0e6aefc0cc",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9fafe429-2956-4137-a9af-74a20de06ee5",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "BBM untuk jarak tempuh maksimal 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e430cd9b-116a-44b2-9271-70df7e2118bf",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "582e458f-b718-483a-915c-4b87eb252448",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "88f2cdf4-a7ad-4ede-b3c8-fcb83bacea81",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a2bcfffc-0423-4a6d-a115-bb4eb1c53693",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "BBM untuk jarak tempuh maksimal 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "55137e25-1509-45cf-8f4d-4208092c0aaa",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f7baf1e2-fc7e-42fc-918e-c58d1727223b",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9608827b-2d31-47d3-87f1-0d306aad0e36",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "BBM max 100 km",
+        "sortOrder": 9,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c1daf9f0-32ff-4aeb-85e3-4fecb1c733f8",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4b867265-8b77-4295-ae86-a6c133f80bac",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "90117ce5-7add-4d03-80e8-b9bfee3bbde1",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a302660d-3d47-495c-ab2f-e64fbec5e309",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4791c9dc-ce53-49a8-8923-1d3a118b6c4d",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "87c36a64-0c1b-440e-aa78-b03a14eb031b",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "37b6b18d-1497-4f25-b472-66fffb05a4d4",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "847f7a0a-e55c-411b-a463-bc65b52f054d",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "991008ea-d00a-454b-81fb-cfdbb030bd27",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bb2f886f-28e5-4841-a618-ce093c22981a",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "60f7a5ad-346a-4a7e-bb6f-7b83d08bbee6",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "857aa443-219c-4b74-abbe-2050a3bfe865",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d2c4ebf8-452f-49fa-b9ff-6c83dd2df59b",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "146002d2-852b-4e9d-a70d-b6dcf4a5ab9e",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "72db28f9-c87f-4d84-b45b-2863a52ea30b",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "785d445c-d2f3-44e9-adea-433c42dd7d1f",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "34ebd089-e729-4adb-bfc5-beacb4b95a39",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f52fc12c-9914-4abb-af91-16eaa83cc340",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Zona 0: Jakarta",
+        "sortOrder": 10,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7b586cbb-4949-478b-a56a-a31e640d705b",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "cf09fe77-9a2c-4023-b62a-6d196b7b6a9f",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1c67a5d7-fc07-4321-bbd6-c5ff41f4348e",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6368e5e4-274a-40f6-9e9c-9fdd091357aa",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Zona 1: PIK 2, Tangerang, Karawang, Bogor, Serpong",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "cd932aaf-4a8b-41f7-8467-4738493a4efd",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5e5ac79a-6085-4ca1-899c-8917ecc16b39",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ac265e79-8582-400f-96c5-dd54da1db7f9",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bf824b49-4086-4ce1-891c-d9460550ccda",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1757a8d1-edbb-46bf-ae94-3345c45362b2",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4faa26aa-b83f-4ae0-b9f8-e114448e317e",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1f8099de-c6a2-44b6-92e5-8de7c2f19f42",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ef6e77b3-6ba9-40a6-b9e3-2f6082d94763",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fe16c3bd-c45b-4d21-bf7a-6cde1a0bc2cc",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Zona 1: PIK 2, Tangerang, Karawang, Bogor, Serpong",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6a0f86c1-1180-4bfa-9a60-0654f840f834",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c6c55050-73db-43b7-a3aa-4eefa6a82558",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "de5b3e61-33cd-4fc7-8ea4-665094fd45dd",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "68973992-c233-4441-991b-8fba9faca34a",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a555aed0-d78f-4b4a-ad22-186e20279375",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Zona 1: PIK 2 (Pantjoran, by the sea, Area Tangerang, Karawang, Bogor, Serpong)",
+        "sortOrder": 11,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4dc61a7d-2f45-4830-b6e1-ca0c1c55309c",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "653f5678-ecde-41bd-b713-08efe5cd6a2f",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "24c74e4e-5cc2-4d73-b4d6-dfa834546f15",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ecb95196-ab98-4f8f-95a2-9b354c21fa2e",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "527ee016-dc6e-409d-8959-b981225db3e8",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b3bd5bda-7ecd-43c4-9b38-3cd3bc9cc25e",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7e442856-39a1-44a3-b169-a9a4da85ed55",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fc227152-949b-4a70-a97c-8ba1b0b1a61b",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "28c81aae-173d-4e33-89ae-1efa036ac250",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "34fd8755-7731-4aae-bb62-3c72f978e235",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c0579eb2-34a7-47d7-9565-ef9d5def5812",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "441d50b0-c164-4ab8-b6a2-4236c900702a",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "543fae80-b3ab-4d5e-a491-b4bf9a5f41fd",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "72452c2d-878d-412e-be4d-1804e0c8d6d5",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7b1db477-0c7a-4bcb-9ae1-19817a1e45ee",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "cac94367-4887-48ad-8704-5ef7355d4d22",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7f268282-2c4c-4dde-901f-49d266a48ce0",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "8d5b841f-d2f4-4fcb-aacc-094c5f086100",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Zona 2: Serang, Purwakarta, Bandung, Subang",
+        "sortOrder": 12,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      }
+    ],
+    "vehicleExcluded": [
+      {
+        "id": "ca8eaad5-377e-4bee-9280-dd090ab5f30b",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "697cddf1-e246-40d1-9d9d-05410389bb2c",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9ec5b88e-05c1-48e0-ae49-88ec164fbebe",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1f9dbb35-a3d2-447e-a110-6b3736843fa3",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "3e875591-ca7c-4e5a-b970-fb498d91d9c0",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "045f01a5-e161-42c0-b112-51d97677f8f6",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4a9364c3-7dd7-4267-a58e-94dd7ed7a943",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "15727c59-bf40-40a0-8883-fb88eb46cdde",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "79fb9777-2338-4690-915d-47267434f5f0",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "76aa9867-4132-4f0d-859c-a9848a2a4888",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "eca4c82f-a639-47d0-8b7b-0ba77573ec81",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ce208406-d160-46f7-a344-0e9e08243a3d",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1e59e152-916f-4d78-9f97-5a7a6792d967",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "676f3a00-bb48-49eb-ab7d-0b2e54810e78",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a4591d72-da53-468e-b7a9-e801709ec740",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "267f8c4e-3b4c-4239-b4ca-943ed2f7b8fb",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d589a035-5ce7-410d-81d0-d2725d79d607",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "627567d2-f038-4746-87a6-1d5ff18a7a16",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Biaya tol selama perjalanan",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "4718e266-2782-49c4-b493-6b6f1abefd23",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d1a0f072-869d-490a-a07b-9a650faa5a22",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bd93a6c9-6642-4834-bcab-d6655f775425",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "35464924-1921-435a-bfd0-ba8368d9ae74",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e8855fff-4481-46ca-bd9d-fe9fc38ac027",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f9efb41d-5162-4c3f-a3cd-0cf7276c032d",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "af7685b8-2ad4-4767-9db5-df08deedc149",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6edf2ca3-dd4b-40b3-a459-add3a405d6b2",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5ac9d112-5f32-4f18-96ac-1f3f45b5348d",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ade2b427-37f3-465a-b43d-1e84c9c0be71",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f436dc17-ef98-42c2-b627-ecef360b6dbc",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "306fea5a-84d0-47b2-8636-2fd0a43ce66b",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "646e1b01-d0e6-4e45-86c4-80bfe57c7940",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "218779c3-c9fe-4cef-ab92-651bf226c3f4",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6a6ad002-57cc-4d0f-8544-0c9b4522a684",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b5a7ecb3-8e60-4a64-8be9-deb23c6c71fd",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b732b364-2f27-421c-838f-246eb53739b5",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "38915729-9b89-4662-8398-be0995b2a461",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Biaya parkir di tempat tujuan",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1ae30685-0e54-46b9-9213-245248093cde",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Biaya lembur (jika melewati jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "e4c14be8-d719-4e4c-98fe-0511358ae00b",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9bfe53ad-949b-484e-9619-e288fceb6b9f",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fce84123-142e-4b0a-b92d-617da97ff61a",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "fb46707a-b7b4-4c27-bc2d-ed929b84cac0",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bc619c51-613c-41f9-aa9d-655832288dc7",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a5d5485e-4ec5-4f20-ac4b-f9d982cfaa22",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "11ad0e94-2e3a-4f7c-a7d8-de09262f86b7",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "158bd038-ed8b-419e-8e9f-5b95a13969f9",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1cf138b1-d436-45e0-a18a-a920bb0e5582",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "eaf5468c-9ba5-4fc1-8406-119cbe6902e7",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "a9f94350-c30c-42a5-908c-92580ba5dd00",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f66a26bb-99d1-4247-ab2a-e34083186e66",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Biaya lembur (jika melewati jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "de1a0378-38d3-4b7a-8bf9-8b68b2750042",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f9390e6c-a5b1-4df5-9473-95370337cc73",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bd8e71b9-11ef-4b8a-be55-11f73174832d",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "afdc9e3a-0b34-4298-a780-725751ef12d8",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "bc1f77ba-a606-4f17-9c7a-5a23c722db09",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Biaya lembur (jika lewat jam sewa)",
+        "sortOrder": 3,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c98ac459-839a-44bd-bbfa-3e5fcad49dee",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d9d58ca4-c46a-44e6-a0fb-79cf066c8927",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "be319ca9-3252-41bf-9bf2-a1f2ffda4820",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7e343343-0ec7-47c2-a03d-7dc4f4f2b7be",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9b4bba87-4aaa-43c9-97e1-3544094c3a58",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "3832b58b-afb9-4e67-b681-08b88201f6aa",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "3ed3cfe4-56b8-4ff3-8d49-6e3e3142b5c8",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "content": "Biaya tambahan untuk area tertentu (zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "99b2972d-35c5-4890-ae02-64b0723cf969",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "0af03b95-b32c-4404-afef-8ba14245e64a",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "content": "Biaya tambahan untuk area tertentu (zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "303751b2-752c-401a-9141-90059389cac8",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "01b8847d-3429-4a8b-bc3b-f6b91d88edf2",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "656295ed-0608-4b37-b505-1ffeed805b2e",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5033951f-b195-43e7-ae22-a247abf9a230",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1a1405d9-33bd-47fa-9e54-a45ce5feb3d1",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "5f5e8348-19ef-46ad-9890-9e6151b0da78",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "be7d4c60-c1c4-44d3-bf02-8d11381a240f",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "731dc300-aced-4b9c-8f4e-cb503a126a5c",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "82e12ee6-fea8-4e61-bc0d-213023b9c679",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "content": "Biaya tambahan untuk area tertentu (Zonasi Jabodetabek)",
+        "sortOrder": 4,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      }
+    ],
+    "vehicleFaqs": [
+      {
+        "id": "5729045a-7887-4cf5-a627-e40a548171c8",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "question": "Apakah Avanza cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "cf6644cd-6366-44a4-a62c-340b77372123",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "question": "Apakah Toyota Calya cocok untuk perjalanan jauh?",
+        "answer": "Ya, sangat cocok untuk perjalanan luar kota dengan keluarga karena hemat BBM dan kabin luas.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "8dc50485-b5d6-4e70-a648-35897b07961b",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "question": "Apakah Xenia cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d52c9aef-2b29-4085-86c2-f84570570cbc",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "question": "Apakah Ertiga cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "0d632ddb-431a-4b14-8517-d0553d9f8eb4",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "question": "Apakah Daihatsu Sigra cocok untuk keluarga?",
+        "answer": "Sangat cocok karena memiliki 7 kursi, kabin lega, dan sangat irit bahan bakar.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "785876a9-3d2b-4e8f-9d03-4e69080da5ca",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "question": "Apakah Xpander cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "7b6a7e82-d9b2-43da-9187-b6efcc635fa0",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "question": "Apakah XL7 cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "1898c6ac-b88c-40dd-bd47-825237612186",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "question": "Apakah Rush cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "88f1b83b-ee23-451a-b908-4a68adfdbfc5",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "question": "Apakah Terios cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f3c6f7e9-93a2-4810-a673-72cd4d89718f",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "question": "Apakah Veloz cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c256999c-86f7-4e88-84e6-914a0cd57efc",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "question": "Apakah Innova Reborn cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b4ac491d-ea82-4851-afd1-c26c29b773c0",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "question": "Apakah Innova Zenix cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ccc594a1-9284-428b-9889-a14ee9bd486d",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "question": "Apakah Innova Venturer cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "33e40e99-2847-4710-b96e-6790a16f22ea",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "question": "Apakah Innova Zenix Hybrid Q cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c4457265-b459-4be2-aff1-dddc416ac157",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "question": "Apakah Hiace cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "ae8cbdcc-b4dc-493d-9f65-0637677abbc7",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "question": "Apakah Fortuner cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "89bb09de-6af9-4f7f-9444-713d6574baaf",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "question": "Apakah Pajero cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "8a2b4f52-4c2d-4e96-96ef-c3ea42bea158",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "question": "Apakah Alphard cocok untuk perjalanan jauh?",
+        "answer": "Sangat cocok untuk perjalanan luar kota bersama keluarga atau rombongan.",
+        "sortOrder": 1,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "72828329-a095-41d9-8bd8-9defb6357338",
+        "vehicleId": "2f721da3-323b-44bc-a418-e04815560446",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "20dabd8e-cf7c-4d44-a2d1-f01199ee3a35",
+        "vehicleId": "9ad0577e-31e8-4aac-a330-596414c59e1f",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "06777c63-303f-4761-85b9-ede7f92c6b04",
+        "vehicleId": "4aa400cb-cfa1-48d4-ad7b-1ef555c8edfc",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "f5e5d0d3-8940-4177-b68c-3ff497419c89",
+        "vehicleId": "3e59bba9-edb5-48b1-b36a-7fde065a74eb",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, tersedia opsi tambahan untuk menyewa Calya beserta sopir berpengalaman.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "81368419-4426-4c72-9578-caeb0fad8d5c",
+        "vehicleId": "f59f041f-f899-45ca-80f4-3d964830f4d3",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "457c56f6-0a0d-4e8a-ba5d-414d58e0fa68",
+        "vehicleId": "daa94993-1bfb-4877-ae1f-4438019370e6",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "66cdfad8-ece6-4dd4-b64a-4ba881767132",
+        "vehicleId": "f066a04c-2352-49fc-bf3b-b0a9949a2b80",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "88e505c2-0512-4ba4-a4b1-e7ca00a638aa",
+        "vehicleId": "b27413a5-a16c-4ddd-938b-ac70d8b62ddc",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "61f1594f-0e23-4006-8101-0e0b97090e3e",
+        "vehicleId": "fd2d870e-b37e-4718-964c-324f2072105f",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "3a147e12-1a72-478d-b529-bd8c42c89b99",
+        "vehicleId": "913e4bc9-2048-4ebf-b9b5-8eb0f212f97a",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, tersedia pilihan untuk menyewa Daihatsu Sigra beserta sopir berpengalaman.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "9a45517b-ea50-45f4-a781-beac0c42364b",
+        "vehicleId": "0520cb84-9f73-4d6c-b0c9-da3ddc0a5fbf",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b4cf2ceb-9588-4cbb-8d83-d53f9844ce55",
+        "vehicleId": "52ff5e81-a2f9-460b-ac20-3aa44f5f86ae",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6448251c-1867-4f76-854b-6802354812b9",
+        "vehicleId": "866b7b0c-f83a-4891-bfeb-b4579807a2de",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "d761e3e9-fcba-48e8-9f2f-3d6d325d117f",
+        "vehicleId": "2e411a53-d32f-4f8d-a403-d48ad499dd39",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "b7c07d61-29ee-4065-bf1e-aad7b2bda2d6",
+        "vehicleId": "a59db81b-3e62-4bdb-996a-0c84dc705903",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "c4d7cf31-85ca-42ba-9e89-5c22e0871e87",
+        "vehicleId": "270cd5da-b665-4470-a560-4b8373530d7d",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "98da639b-64aa-49cc-a007-2b12bcee552a",
+        "vehicleId": "9a9c3328-69ac-42b1-a210-ccb2b65870fb",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      },
+      {
+        "id": "6295403b-3d48-4fa2-bba4-8acea00b0ce3",
+        "vehicleId": "ce9f4bb5-4059-4ad3-acea-f4a201d5e590",
+        "question": "Apakah tersedia pilihan dengan sopir?",
+        "answer": "Ya, Anda bisa memilih opsi tambahan untuk menyewa mobil beserta sopir.",
+        "sortOrder": 2,
+        "createdAt": "2026-12-30T22:21:04.948Z",
+        "updatedAt": "2026-12-30T22:21:04.948Z"
+      }
+    ],
+    "rentals": [],
+    "destinations": [],
+    "heroes": [
+      {
+        "id": "f37954ea-cd3c-4f70-a97f-fe2089d60309",
+        "title": "Armada Keluarga Premium untuk Setiap Rute.",
+        "subtitle": "Kabin lapang, suspensi nyaman, dan inspeksi berkala resmi. Tersedia lepas kunci maupun dengan supir profesional.",
+        "imageFront": "https://cdn.swagarent.id/assets/images/background/bg-car-hero2.webp",
+        "imageBack": "Mulai Rp 600rb / hari",
+        "ctaLabel": "Lihat Armada MPV",
+        "ctaUrl": "/vehicle",
+        "createdAt": "2026-12-30T17:08:04.161Z",
+        "updatedAt": "2026-12-31T16:31:49.641Z"
+      },
+      {
+        "id": "d35943a9-e788-4029-93fa-0998abd7275c",
+        "title": "Mobilitas Bisnis & Antar-Jemput Bandara CGK.",
+        "subtitle": "Tepat waktu 24 jam dengan layanan profesional. Invoice resmi siap untuk kebutuhan operasional perusahaan Anda.",
+        "imageFront": "https://cdn.swagarent.id/assets/images/background/bg-services.webp",
+        "imageBack": "Mulai Rp 1 Jt / hari",
+        "ctaLabel": "Jelajahi Unit Executive",
+        "ctaUrl": "/vehicle",
+        "createdAt": "2026-12-30T17:08:04.172Z",
+        "updatedAt": "2026-12-31T16:31:49.642Z"
+      },
+      {
+        "id": "b1136e7a-bead-4f1d-8dcd-df1ec621c880",
+        "title": "Paket Wisata & City Tour Tanpa Ribet.",
+        "subtitle": "Nikmati akhir pekan ke Bandung, Anyer, atau Puncak dengan harga transparan dan rekomendasi rute terbaik dari tim kami.",
+        "imageFront": "https://cdn.swagarent.id/assets/images/headers/paket-wisata.webp",
+        "imageBack": "Paket Wisata & City Tour",
+        "ctaLabel": "Lihat Destinasi Wisata",
+        "ctaUrl": "/destination",
+        "createdAt": "2026-12-30T17:08:04.177Z",
+        "updatedAt": "2026-12-31T16:31:49.644Z"
+      }
+    ],
+    "tourDestinations": [
+      {
+        "id": "5308705c-6ba7-4c74-96f3-480fbf5dfabb",
+        "title": "Paket Tour A",
+        "image": "https://cdn.swagarent.id/assets/images/destinasi/borobudur.jpg",
+        "highlights": [
+          "Borobudur Temple",
+          "Lava Tour Merapi",
+          "Prambanan Temple"
+        ],
+        "sortOrder": 0,
+        "isActive": true,
+        "createdAt": "2026-12-30T15:22:15.076Z",
+        "updatedAt": "2026-12-31T16:31:49.646Z",
+        "deletedAt": null,
+        "deletedBy": null
+      },
+      {
+        "id": "e644d18f-628f-4498-aaaa-6845f2c2f290",
+        "title": "Paket Tour B",
+        "image": "https://cdn.swagarent.id/assets/images/destinasi/bali.jpg",
+        "highlights": [
+          "Tanah Lot",
+          "Uluwatu Temple",
+          "Tegallalang Rice Terrace"
+        ],
+        "sortOrder": 1,
+        "isActive": true,
+        "createdAt": "2026-12-30T15:22:15.087Z",
+        "updatedAt": "2026-12-31T16:31:49.650Z",
+        "deletedAt": null,
+        "deletedBy": null
+      },
+      {
+        "id": "2fc9d5e5-0367-4b56-b6c7-7c8ec48d3e96",
+        "title": "Paket Tour C",
+        "image": "https://cdn.swagarent.id/assets/images/destinasi/lombok.jpg",
+        "highlights": [
+          "Gili Trawangan",
+          "Mount Rinjani",
+          "Senggigi Beach"
+        ],
+        "sortOrder": 2,
+        "isActive": true,
+        "createdAt": "2026-12-30T15:22:15.092Z",
+        "updatedAt": "2026-12-31T16:31:49.651Z",
+        "deletedAt": null,
+        "deletedBy": null
+      }
+    ],
+    "siteSettings": [
+      {
+        "id": "default",
+        "companyName": "Swaga Rent",
+        "email": "costumerservice@tara.com",
+        "phone": "+62 852 8102 9678",
+        "whatsapp": "+62 852 8102 9678",
+        "address": "JL H. Nawawi RT 02 RW 02 No 107 Cirimekar, Cibinong",
+        "city": "Bogor",
+        "province": "Jawa Barat",
+        "operatingHours": "08:00 - 22:00 WIB",
+        "siteUrl": "https://swagarent.id",
+        "seoTitle": "Swaga Rent - Rental Mobil Jabodetabek",
+        "seoTitleTemplate": "%s | Swaga Rent",
+        "seoDescription": "Swaga Rent adalah platform rental mobil terpercaya di Jabodetabek dengan layanan sewa kendaraan harian, mingguan, hingga bulanan. Proses cepat, armada lengkap, harga transparan, dan dukungan customer service profesional.",
+        "seoKeywords": [
+          "Swaga Rent",
+          "Rental Mobil",
+          "Sewa Mobil",
+          "Rental Mobil Jakarta",
+          "Rental Mobil Jabodetabek",
+          "Sewa Mobil Jakarta",
+          "Rental Kendaraan",
+          "Rental Mobil Murah",
+          "Sewa Mobil Harian",
+          "Sewa Mobil Bulanan",
+          "City Car",
+          "Rental Online",
+          "Transportasi",
+          "Penyewaan Kendaraan",
+          "Rental Mobil Terpercaya"
+        ],
+        "ogImage": "",
+        "twitterHandle": "@swagarent",
+        "googleSiteVerification": "",
+        "googleAnalyticsId": "G-CKPMHRXLQB",
+        "googleTagManagerId": "GTM-PM2JHQ9K",
+        "robotsIndex": true,
+        "robotsFollow": true,
+        "createdAt": "2026-12-30T15:22:15.114Z",
+        "updatedAt": "2026-12-30T18:16:56.274Z",
+        "deletedAt": null,
+        "deletedBy": null
+      }
+    ],
+    "bookings": [],
+    "payments": [],
+    "auditLogs": [
+      {
+        "id": "fec962ad-bd46-4676-961d-3198dd85ce69",
+        "userId": "704ee84b-def7-46f2-9d8d-58024bea0e82",
+        "action": "UPDATE_SETTINGS",
+        "module": "settings",
+        "entityId": "default",
+        "oldData": null,
+        "newData": {
+          "city": "Bogor",
+          "email": "costumerservice@tara.com",
+          "phone": "+62 852 8102 9678",
+          "address": "JL H. Nawawi RT 02 RW 02 No 107 Cirimekar, Cibinong",
+          "ogImage": "",
+          "siteUrl": "https://www.swagarent.id",
+          "province": "Jawa Barat",
+          "seoTitle": "Swaga Rent - Rental Mobil Jabodetabek",
+          "whatsapp": "+62 852 8102 9678",
+          "companyName": "Swaga Rent",
+          "robotsIndex": true,
+          "seoKeywords": [
+            "Swaga Rent",
+            "Rental Mobil",
+            "Sewa Mobil",
+            "Rental Mobil Jakarta",
+            "Rental Mobil Jabodetabek",
+            "Sewa Mobil Jakarta",
+            "Rental Kendaraan",
+            "Rental Mobil Murah",
+            "Sewa Mobil Harian",
+            "Sewa Mobil Bulanan",
+            "City Car",
+            "Rental Online",
+            "Transportasi",
+            "Penyewaan Kendaraan",
+            "Rental Mobil Terpercaya"
+          ],
+          "robotsFollow": true,
+          "twitterHandle": "@swagarent",
+          "operatingHours": "08:00 - 22:00 WIB",
+          "seoDescription": "Swaga Rent adalah platform rental mobil terpercaya di Jabodetabek dengan layanan sewa kendaraan harian, mingguan, hingga bulanan. Proses cepat, armada lengkap, harga transparan, dan dukungan customer service profesional.",
+          "seoTitleTemplate": "%s | Swaga Rent",
+          "googleSiteVerification": ""
+        },
+        "ipAddress": null,
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "createdAt": "2026-12-30T17:32:19.175Z"
+      }
+    ]
+  }
+}
