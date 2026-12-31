@@ -6,6 +6,8 @@ import { SITE_URL } from "@/libs/seo/seo.config";
 import { getSiteSetting } from "@/modules/settings/presentation/server/getSiteSetting";
 import { getVehicles } from "@/modules/vehicle/presentation/server/getVehicles";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [setting, vehicles] = await Promise.all([getSiteSetting(), getVehicles()]);
     const baseUrl = (setting.siteUrl || SITE_URL).replace(/\/$/, "");

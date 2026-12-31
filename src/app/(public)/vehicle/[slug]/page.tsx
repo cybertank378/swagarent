@@ -5,9 +5,10 @@ import type { Metadata } from "next";
 import { buildKeywords, generateSeo, SITE_URL } from "@/libs/seo/seo.config";
 import { getSiteSetting } from "@/modules/settings/presentation/server/getSiteSetting";
 import { getVehicle } from "@/modules/vehicle/presentation/server/getVehicle";
-import { getVehicles } from "@/modules/vehicle/presentation/server/getVehicles";
 import VehicleDetailPage from "@/sections/vehicle/pages/VehicleDetailPage";
 import JsonLd from "@/shared-ui/components/JsonLd";
+
+export const dynamic = "force-dynamic";
 
 interface Props {
     params: Promise<{
@@ -19,14 +20,6 @@ function toAbsoluteUrl(baseUrl: string, pathOrUrl: string): string {
     if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
     const normalizedPath = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
     return `${baseUrl}${normalizedPath}`;
-}
-
-export async function generateStaticParams() {
-    const vehicles = await getVehicles();
-
-    return vehicles.map((vehicle) => ({
-        slug: vehicle.slug,
-    }));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
