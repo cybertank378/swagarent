@@ -15,7 +15,7 @@ export default function Footer({ siteSetting }: FooterProps) {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="border-t border-slate-800 bg-obsidian text-slate-300">
+        <footer className="border-t border-slate-800 bg-obsidian pb-20 text-slate-300 md:pb-0">
             <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
                     {/* Brand & Operational Info */}
